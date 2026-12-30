@@ -85,9 +85,9 @@ function studioLight(){
  const hdr=new T.DataTexture(texels,width,height,T.RGBAFormat,T.FloatType);hdr.mapping=T.EquirectangularReflectionMapping;hdr.needsUpdate=true;
  // PMREM itself requires half-float color attachments even in the RGBA8 path.
  if(qualityAllowed&&renderer.extensions.has('EXT_color_buffer_float')){
-  const pm=new T.PMREMGenerator(renderer);studio=pm.fromEquirectangular(hdr).texture;pm.dispose();
-  window._evStudioHdr=hdr;
- }else{studio=null;hdr.dispose()}
+  const pm=new T.PMREMGenerator(renderer);studio=pm.fromEquirectangular(hdr).texture;pm.dispose()
+ }else studio=null;
+ hdr.dispose();
  let seed=363;
  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  function texture(w,h,srgb,paint){
@@ -732,8 +732,8 @@ const TUNE={
  lug:{c:0xC8D0D8,r:.31,m:.92,e:1.32},steel:{c:0xC5CDD4,r:.32,m:.93,e:1.54},
  boot:{r:.94,e:.44},'shrink.black':{c:0x131518,r:.88,e:.42},'shrink.yellow':{c:0xE0B618,r:.84,e:.46},
  'bullet.red':{c:0xB8201E,r:.80,e:.44},ice:{c:0x4FA4D4,r:.48,e:.52},
- slate:{c:0x42474E,r:.74,e:.5},al:{c:0xCCD1D6,m:.92,r:.40,e:1.48},
- copper:{c:0xDA8958,m:.95,r:.37,e:1.28},brass:{c:0xE6B662,m:.96,r:.31,e:1.38},gold:{c:0xEAB035,m:0,r:.735,e:.32}
+ slate:{c:0x42474E,r:.74,e:.5},al:{c:0xC8CDD2,m:.9,r:.44,e:1.42},
+ copper:{c:0xD89062,m:.9,r:.46,e:1.18},brass:{c:0xE4B261,m:.94,r:.36,e:1.29},gold:{c:0xEAB035,m:0,r:.735,e:.32}
 };
 function finishMaterial(geometry,name,col,metal,glass,button){
  const isKelly=name.endsWith('.kelly'),rawName=isKelly?name.slice(0,-6):name;
@@ -792,9 +792,7 @@ function finishMaterial(geometry,name,col,metal,glass,button){
  else if(isKellyIo){opts.color=new T.Color(0x14161a);opts.roughness=.40;opts.envMapIntensity=.94}
  const coat=isKellyLead?.40:isKellyIo?.50:skin?skin[1]:lens?.47:0;
  const coatR=isKellyLead?.30:isKellyIo?.24:skin?skin[2]:lens?.18:.04;
- const anisoAl=metal&&(name==='al'||name==='brushed.al');
- const hi=(coat>0||anisoAl)?new T.MeshPhysicalMaterial({...opts,...(coat>0?{clearcoat:coat,clearcoatRoughness:coatR}:{}),...(anisoAl?{anisotropy:.48,anisotropyRotation:0}:{})}):new T.MeshStandardMaterial(opts);
- if(anisoAl)hi.userData.anisoMetal=true;
+ const hi=coat>0?new T.MeshPhysicalMaterial({...opts,clearcoat:coat,clearcoatRoughness:coatR}):new T.MeshStandardMaterial(opts);
  if(glass)hi.forceSinglePass=true;
  if(metal||polymer){
   // Three caches by callback source, which cannot distinguish closure values.
@@ -839,12 +837,12 @@ function finishMaterial(geometry,name,col,metal,glass,button){
  // Crystal-clear injection-molded polycarbonate (IOR ~1.585): near-transparent straight through flat tops
  // so dark bases/brass/fuses stay rich & sharp, with crisp refractive Fresnel edges & specular studio glints.
  float ndv=clamp(abs(normal.z),0.,1.);
- float fres=pow(1.-ndv,3.05);
- float edge=smoothstep(.26,.78,1.-ndv);
+ float fres=pow(1.-ndv,2.85);
+ float edge=smoothstep(.24,.76,1.-ndv);
  vec3 spec=reflectedLight.directSpecular+reflectedLight.indirectSpecular;
  float glint=smoothstep(.04,.38,max(spec.r,max(spec.g,spec.b)));
- outgoingLight=vec3(.20,.24,.28)+min(spec,vec3(1.30))*.94+vec3(.62,.68,.74)*fres+vec3(.22,.26,.30)*edge;
- diffuseColor.a=clamp(opacity/.22,0.,1.)*min(.56,.050+.31*fres+.14*edge+.24*glint);
+ outgoingLight=vec3(.20,.24,.28)+min(spec,vec3(1.25))*.92+vec3(.58,.64,.70)*fres+vec3(.20,.24,.28)*edge;
+ diffuseColor.a=clamp(opacity/.22,0.,1.)*min(.56,.055+.30*fres+.13*edge+.24*glint);
  #include <opaque_fragment>` )};
  // Pushbutton faces are moulded matte plastic (fine spark-eroded texture), not glossy.
  if(button){hi.roughness=.74;hi.roughnessMap=hi.bumpMap=pebble;hi.bumpScale=.055;hi.envMapIntensity=.42}

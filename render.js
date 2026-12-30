@@ -19,10 +19,10 @@ let graphicsLastQuality=quality,postReady=false,postHDR=false,postMaxSamples=0;
 function graphicsSpec(){
  const tier=quality?graphicsCfg.qualityTier:'low';
  return {
-  low:{ao:0,samples:0,shadow:768,cap:1,floor:0,pixels:650000,accum:0,bloomPy:false,probe:false},
-  med:{ao:4,samples:0,shadow:1536,cap:1.45,floor:1,pixels:1800000,accum:4,bloomPy:false,probe:false},
-  high:{ao:12,samples:compact?0:Math.min(4,postMaxSamples),shadow:compact?2048:3584,cap:compact?2.4:2.2,floor:compact?1.65:1.45,pixels:4500000,accum:6,bloomPy:true,probe:false},
-  ultra:{ao:12,samples:compact?0:Math.min(4,postMaxSamples),shadow:compact?2560:4096,cap:compact?3:2.4,floor:compact?2:1.65,pixels:5600000,accum:10,bloomPy:true,probe:!compact}
+  low:{ao:0,samples:0,shadow:768,cap:1,floor:0,pixels:650000},
+  med:{ao:4,samples:0,shadow:1536,cap:1.45,floor:1,pixels:1800000},
+  high:{ao:8,samples:compact?0:Math.min(2,postMaxSamples),shadow:compact?1792:2560,cap:2,floor:compact?1.5:1.25,pixels:3400000},
+  ultra:{ao:12,samples:compact?0:Math.min(4,postMaxSamples),shadow:compact?2048:3584,cap:compact?3:2.2,floor:compact?2:1.5,pixels:4500000}
  }[tier]
 }
 function syncPostTarget(){
@@ -55,13 +55,13 @@ function preparePost(){
  quality=graphicsLastQuality=graphicsCfg.qualityTier!=='low';
  syncPostTarget();
  quadCam=new T.OrthographicCamera(-1,1,1,-1,0,1);post=new T.Scene();
- const mat=new T.ShaderMaterial({precision:'highp',uniforms:{frame:{value:rt?.texture||null},dep:{value:rt?.depthTexture||null},bloomTexQ:{value:null},bloomTexE:{value:null},useBloomPy:{value:0},inv:{value:new T.Vector2()},edgeMix:{value:1},turn:{value:0},weight:{value:1},sharp:{value:.16},aoGain:{value:1.45},aoTaps:{value:graphicsSpec().ao},bloomGain:{value:1},vigGain:{value:.082},exposure:{value:1},contrast:{value:1},temp:{value:0},pitch:{value:1},glow:{value:0},dim:{value:0}},depthTest:false,depthWrite:false,vertexShader:'precision highp float; varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ const mat=new T.ShaderMaterial({precision:'highp',uniforms:{frame:{value:rt?.texture||null},dep:{value:rt?.depthTexture||null},inv:{value:new T.Vector2()},edgeMix:{value:1},turn:{value:0},weight:{value:1},sharp:{value:.16},aoGain:{value:1.45},aoTaps:{value:graphicsSpec().ao},bloomGain:{value:1},vigGain:{value:.082},exposure:{value:1},contrast:{value:1},temp:{value:0},pitch:{value:1},glow:{value:0},dim:{value:0}},depthTest:false,depthWrite:false,vertexShader:'precision highp float; varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
  fragmentShader:`
  precision highp float;
  varying vec2 v;
- uniform highp sampler2D frame,dep,bloomTexQ,bloomTexE;
+ uniform highp sampler2D frame,dep;
  uniform vec2 inv;
- uniform float dim,pitch,glow,edgeMix,turn,weight,sharp,aoGain,aoTaps,bloomGain,useBloomPy,vigGain,exposure,contrast,temp;
+ uniform float dim,pitch,glow,edgeMix,turn,weight,sharp,aoGain,aoTaps,bloomGain,vigGain,exposure,contrast,temp;
  float depth(vec2 p){return texture2D(dep,p).x*7999.;}
  vec3 tap(vec2 p){return textureLod(frame,p,0.).rgb;}
  // Perceptual brightness: a dark wire on a light panel and a glint on a dark one weigh the same.
@@ -101,9 +101,7 @@ function preparePost(){
    }
    occ*=smoothstep(12.,1050.,min(z,7999.-z))/aoTaps;
   }
-  if(useBloomPy>.5){
-   if(useBloom)bloom=texture2D(bloomTexQ,v).rgb*2.4+texture2D(bloomTexE,v).rgb*2.1;
-  }else if(useBloom||aoTaps>=8.&&bloomGain>0.){
+  if(useBloom||aoTaps>=8.&&bloomGain>0.){
    vec2 dir=seed;
    for(int i=0;i<8;i++){
     if(i>=4&&!useBloom)break;
@@ -187,190 +185,8 @@ function preparePost(){
  screen.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
  screen.setAttribute('uv',new T.Float32BufferAttribute([0,0,2,0,0,2],2));
  post.add(new T.Mesh(screen,mat));
- prepareBloom(screen);
- prepareSamples(screen,mat);
- initGpuProfiler()
+ prepareSamples(screen,mat)
 }
-// ---- Multiscale 2-level HDR Bloom pyramid (1/4 + 1/8 separable Gaussian) ----
-let bloomQ1=null,bloomQ2=null,bloomE1=null,bloomE2=null,bloomPre=null,bloomBlur=null,bloomReady=false;
-window.EV_BLOOM_PYRAMID=true;
-function prepareBloom(screen){
- const vs='precision highp float;varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
- const preMat=new T.ShaderMaterial({precision:'highp',depthTest:false,depthWrite:false,uniforms:{src:{value:null},inv:{value:new T.Vector2()}},vertexShader:vs,fragmentShader:`
-  precision highp float;varying vec2 v;uniform sampler2D src;uniform vec2 inv;
-  vec3 filt(vec2 p){
-   vec3 c=texture2D(src,p).rgb;
-   float pk=max(c.r,max(c.g,c.b));
-   float k=smoothstep(1.04,1.95,pk);
-   return min(max(c-1.0,vec3(0.)),vec3(5.))*k;
-  }
-  void main(){
-   vec3 s=.25*(filt(v+vec2(-inv.x,-inv.y))+filt(v+vec2(inv.x,-inv.y))+filt(v+vec2(-inv.x,inv.y))+filt(v+vec2(inv.x,inv.y)));
-   gl_FragColor=vec4(s,1.);
-  }`});
- const blurMat=new T.ShaderMaterial({precision:'highp',depthTest:false,depthWrite:false,uniforms:{src:{value:null},step:{value:new T.Vector2()}},vertexShader:vs,fragmentShader:`
-  precision highp float;varying vec2 v;uniform sampler2D src;uniform vec2 step;
-  void main(){
-   vec3 c=texture2D(src,v).rgb*.227027;
-   c+=(texture2D(src,v+step*1.3846).rgb+texture2D(src,v-step*1.3846).rgb)*.316216;
-   c+=(texture2D(src,v+step*3.2308).rgb+texture2D(src,v-step*3.2308).rgb)*.070270;
-   gl_FragColor=vec4(c,1.);
-  }`});
- bloomPre=new T.Scene();bloomPre.add(new T.Mesh(screen,preMat));
- bloomBlur=new T.Scene();bloomBlur.add(new T.Mesh(screen,blurMat));
- bloomReady=true;
-}
-function disposeBloom(){
- for(const t of [bloomQ1,bloomQ2,bloomE1,bloomE2])if(t){if(renderer.getRenderTarget()===t)renderer.setRenderTarget(null);t.dispose();}
- bloomQ1=bloomQ2=bloomE1=bloomE2=null;
-}
-function ensureBloomTargets(w,h){
- const qw=Math.max(4,w>>2),qh=Math.max(4,h>>2),ew=Math.max(4,w>>3),eh=Math.max(4,h>>3);
- const mk=(tw,th)=>new T.WebGLRenderTarget(tw,th,{type:postHDR?T.HalfFloatType:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false,generateMipmaps:false});
- if(!bloomQ1||bloomQ1.width!==qw||bloomQ1.height!==qh){
-  disposeBloom();
-  bloomQ1=mk(qw,qh);bloomQ2=mk(qw,qh);bloomE1=mk(ew,eh);bloomE2=mk(ew,eh);
- }
-}
-function runBloomPyramid(){
- const u=post?.children[0]?.material.uniforms;
- if(!u)return;
- const spec=graphicsSpec();
- const want=bloomReady&&window.EV_BLOOM_PYRAMID!==false&&quality&&postHDR&&spec.bloomPy&&u.glow.value>.5&&u.bloomGain.value>.005&&rt;
- if(!want){u.useBloomPy.value=0;return}
- ensureBloomTargets(rt.width,rt.height);
- const pm=bloomPre.children[0].material.uniforms,bm=bloomBlur.children[0].material.uniforms;
- pm.src.value=rt.texture;pm.inv.value.set(1/rt.width,1/rt.height);
- if(!freshPass(bloomQ1,bloomPre,quadCam)){u.useBloomPy.value=0;return}
- bm.src.value=bloomQ1.texture;bm.step.value.set(1/bloomQ1.width,0);
- freshPass(bloomQ2,bloomBlur,quadCam);
- bm.src.value=bloomQ2.texture;bm.step.value.set(0,1/bloomQ1.height);
- freshPass(bloomQ1,bloomBlur,quadCam);
- // Eighth-res wide optical scatter
- bm.src.value=bloomQ1.texture;bm.step.value.set(1.5/bloomE1.width,0);
- freshPass(bloomE2,bloomBlur,quadCam);
- bm.src.value=bloomE2.texture;bm.step.value.set(0,1.5/bloomE1.height);
- freshPass(bloomE1,bloomBlur,quadCam);
- u.bloomTexQ.value=bloomQ1.texture;u.bloomTexE.value=bloomE1.texture;u.useBloomPy.value=1;
-}
-// ---- Local Reflection Probe (Ultra only, deferred 128px 1-bounce bake — never stalls first paint or camera orbit) ----
-let probeCubeRT=null,probeCam=null,localProbeTex=null,probeDirty=true,probeBakedVer=-1,probeTimer=0,probeFirstDone=false;
-window.EV_PROBE_ENABLED=true;
-function disposeLocalProbe(){
- if(probeTimer){clearTimeout(probeTimer);probeTimer=0}
- if(scene&&scene.environment===localProbeTex)scene.environment=quality?studio:null;
- if(localProbeTex){localProbeTex.dispose();localProbeTex=null}
- if(probeCubeRT){probeCubeRT.dispose();probeCubeRT=null}
- probeCam=null;probeDirty=true;probeBakedVer=-1;
-}
-function invalidateLocalProbe(){probeDirty=true}
-function scheduleLocalProbe(){
- const spec=graphicsSpec();
- const want=quality&&postHDR&&spec.probe&&window.EV_PROBE_ENABLED!==false&&studio&&typeof scene!=='undefined'&&scene;
- if(!want){
-  if(localProbeTex)disposeLocalProbe();
-  return;
- }
- const ver=sceneVersion-footVersion;
- if(!probeDirty&&localProbeTex&&probeBakedVer===ver)return;
- if(probeTimer)return;
- const delay=probeFirstDone?180:350;
- probeTimer=setTimeout(()=>{probeTimer=0;bakeLocalProbeNow()},delay);
-}
-function bakeLocalProbeNow(){
- const spec=graphicsSpec();
- const want=quality&&postHDR&&spec.probe&&window.EV_PROBE_ENABLED!==false&&studio&&typeof scene!=='undefined'&&scene;
- if(!want)return;
- probeDirty=false;probeBakedVer=sceneVersion-footVersion;probeFirstDone=true;
- if(!probeCubeRT){
-  probeCubeRT=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
-  probeCam=new T.CubeCamera(12,3200,probeCubeRT);
-  probeCam.position.set(380,-680,145);
- }
- const wasBg=scene.background,wasRT=renderer.getRenderTarget(),wasAuto=renderer.autoClear,wasSh=renderer.shadowMap.enabled;
- try{
-  if(window._evStudioHdr)scene.background=window._evStudioHdr;
-  scene.environment=studio;
-  renderer.autoClear=true;
-  renderer.shadowMap.enabled=false;
-  probeCam.update(renderer,scene);
-  const pm=new T.PMREMGenerator(renderer);
-  const nextTex=pm.fromCubemap(probeCubeRT.texture).texture;
-  pm.dispose();
-  if(localProbeTex)localProbeTex.dispose();
-  localProbeTex=nextTex;
-  scene.environment=localProbeTex;
-  dirty=true;
- }catch{
-  scene.environment=studio;
- }finally{
-  scene.background=wasBg;
-  renderer.shadowMap.enabled=wasSh;
-  renderer.autoClear=wasAuto;
-  renderer.setRenderTarget(wasRT);
- }
-}
-function syncLocalProbe(){scheduleLocalProbe()}
-// ---- Non-blocking WebGL2 GPU Timer Query & Frame Profiler ----
-let gpuExt=null,gpuQPool=[],gpuMsHist=[],cpuMsHist=[],frameStartT=0;
-function initGpuProfiler(){
- try{
-  const gl=renderer?.getContext?.();
-  if(gl&&renderer.capabilities.isWebGL2)gpuExt=gl.getExtension('EXT_disjoint_timer_query_webgl2');
- }catch{gpuExt=null}
-}
-function pollGpuQueries(){
- if(!gpuExt||!gpuQPool.length)return;
- const gl=renderer.getContext();
- if(gl.getParameter(gpuExt.GPU_DISJOINT_EXT)){
-  while(gpuQPool.length)gl.deleteQuery(gpuQPool.pop());
-  return;
- }
- while(gpuQPool.length){
-  const q=gpuQPool[0];
-  if(!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE))break;
-  gpuQPool.shift();
-  const ns=gl.getQueryParameter(q,gl.QUERY_RESULT);
-  gl.deleteQuery(q);
-  if(ns>0&&ns<5e8){gpuMsHist.push(ns/1e6);if(gpuMsHist.length>60)gpuMsHist.shift()}
- }
-}
-function beginGpuFrame(){
- frameStartT=performance.now();
- pollGpuQueries();
- if(!gpuExt||gpuQPool.length>=4)return null;
- const gl=renderer.getContext(),q=gl.createQuery();
- if(!q)return null;
- gl.beginQuery(gpuExt.TIME_ELAPSED_EXT,q);
- return q;
-}
-function endGpuFrame(q){
- const dt=performance.now()-frameStartT;
- if(dt>=0&&dt<500){cpuMsHist.push(dt);if(cpuMsHist.length>60)cpuMsHist.shift()}
- if(!q||!gpuExt)return;
- const gl=renderer.getContext();
- gl.endQuery(gpuExt.TIME_ELAPSED_EXT);
- gpuQPool.push(q);
-}
-window.EV_PERF_STATS=()=>{
- pollGpuQueries();
- const pct=(arr,p)=>{if(!arr.length)return null;const s=[...arr].sort((a,b)=>a-b);return +s[Math.min(s.length-1,Math.floor(s.length*p))].toFixed(2)};
- const spec=graphicsSpec(),info=renderer?.info||{};
- return {
-  tier:quality?graphicsCfg.qualityTier:'low',
-  effectiveSpec:spec,
-  gpuTimerSupported:!!gpuExt,
-  gpuMsP50:pct(gpuMsHist,.5),gpuMsP95:pct(gpuMsHist,.95),gpuSamples:gpuMsHist.length,
-  cpuMsP50:pct(cpuMsHist,.5),cpuMsP95:pct(cpuMsHist,.95),
-  bloomPyramidActive:!!(post?.children[0]?.material.uniforms.useBloomPy.value>.5),
-  localProbeActive:!!(localProbeTex&&scene?.environment===localProbeTex),
-  accumCount:sampleCount,accumMax:spec.accum,
-  canvas:renderer?[renderer.domElement.width,renderer.domElement.height]:[],
-  shadowMap:lamp?.shadow.mapSize.x||0,
-  msaaSamples:rt?.samples||0,
-  render:info.render||{},memory:info.memory||{}
- };
-};
 function fitPixels(){
  if(typeof renderer==='undefined'||!renderer||typeof cv==='undefined'||!cv)return;
  const area=Math.max(1,cv.clientWidth*cv.clientHeight);
@@ -395,13 +211,8 @@ function qualityMode(fromConfig=false){
  if(button)button.textContent='Graphics · '+({low:'Low',med:'Medium',high:'High',ultra:'Ultra'}[quality?graphicsCfg.qualityTier:'low']);
  // Without HDR reflections, use the existing specular materials on metals.
  // Their diffuse component keeps screws and brass readable in the LDR path.
- for(const [mesh,hi,lo] of catalog){
-  mesh.material=quality&&(studio||!(hi.metalness>.5))?hi:lo;
-  if(hi.userData?.anisoMetal&&'anisotropy' in hi)hi.anisotropy=quality?(graphicsCfg.qualityTier==='ultra'?.65:graphicsCfg.qualityTier==='high'?.48:0):0;
- }
- if(!spec.bloomPy)disposeBloom();
- if(!spec.probe)disposeLocalProbe();else invalidateLocalProbe();
- scene.environment=quality?(localProbeTex||studio):null;renderer.shadowMap.type=T.PCFShadowMap;
+ for(const [mesh,hi,lo] of catalog)mesh.material=quality&&(studio||!(hi.metalness>.5))?hi:lo;
+ scene.environment=quality?studio:null;renderer.shadowMap.type=T.PCFShadowMap;
  if(typeof window._evSyncWorkbench==='function')window._evSyncWorkbench();
  window._evApplyGraphics(undefined,true);
  lamp.shadow.needsUpdate=renderer.shadowMap.needsUpdate=shadowDirty=dirty=true;
@@ -476,7 +287,6 @@ window._evApplyGraphics=function(cfg,fromMode=false){
  fuseFx?.optics(cfgNow.bloomLevel);
  // qualityMode already synced materials through _evSyncWorkbench on tier changes.
  if(!fromMode)syncBenchQuality(false);
- invalidateLocalProbe();
  dirty=true;
  return window._evGetGraphicsState()
 };
@@ -536,20 +346,17 @@ function syncShadows(){
  if(map.needsUpdate){shadowDirty=false;shadowAt=now}
 }
 function drawFrame(){
- const q=beginGpuFrame();
- try{
-  fuseFx?.optics(graphicsCfg.bloomLevel);
-  syncShadows();syncBatches();prepareScenery();syncLocalProbe();
-  restartSamples();
-  if(!quality){freshPass(null,scene,cam);return}
-  // Same projection, depth grid, AO footprint and transfer function even on release.
-  const w=Math.max(1,cv.width),h=Math.max(1,cv.height);
-  if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
-  if(freshPass(rt,scene,cam))composite()
- }finally{endGpuFrame(q)}
+ fuseFx?.optics(graphicsCfg.bloomLevel);
+ syncShadows();syncBatches();prepareScenery();
+ restartSamples();
+ if(!quality){freshPass(null,scene,cam);return}
+ // Same projection, depth grid, AO footprint and transfer function even on release.
+ const w=Math.max(1,cv.width),h=Math.max(1,cv.height);
+ if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
+ if(freshPass(rt,scene,cam))composite()
 }
 function composite(){
- lookOfFrame();runBloomPyramid();freshPass(null,post,quadCam)
+ lookOfFrame();freshPass(null,post,quadCam)
 }
 // The close-up windows share these uniforms and set their own, so every pass over the main picture sets them again.
 function lookOfFrame(){
@@ -563,8 +370,7 @@ function lookOfFrame(){
 // finished frame is averaged with four more, each shifted by a part of a pixel (rotated grid), one per tick. A sixth
 // pass puts the unshifted frame back into rt: depth look-ups, outlines and shaft patches need the exact grid. After
 // that nothing is drawn. Every new frame starts over, so nothing old is ever mixed into it.
-// 10-point subpixel grid: first 4 match the classic rotated grid (Med), 6 for High, 10 for Ultra.
-const SAMPLE_GRID=[[-.375,-.125],[.125,-.375],[.375,.125],[-.125,.375],[-.25,.25],[.25,-.25],[-.42,.32],[.42,-.32],[.06,.44],[-.06,-.44]];
+const SAMPLE_GRID=[[-.375,-.125],[.125,-.375],[.375,.125],[-.125,.375]];
 let accum=null,gather=null,present=null,sampleCount=0,sampleShifted=false,sampleOff=false;
 let sampleAt=0,sampleView='',sampleChange=-1e9,sampleHold=120;
 function prepareSamples(screen,mat){
@@ -603,7 +409,7 @@ function sampleTarget(){
  renderer.setRenderTarget(null);return accum
 }
 function gatherSample(){
- const u=lookOfFrame();runBloomPyramid();u.weight.value=1/++sampleCount;u.turn.value=(sampleCount-1)*.618;
+ const u=lookOfFrame();u.weight.value=1/++sampleCount;u.turn.value=(sampleCount-1)*.618;
  // The samples themselves resolve what is thinner than a pixel; only a trace of the spread is needed on top.
  u.edgeMix.value=.3;
  try{freshPass(accum,gather,quadCam)}finally{u.weight.value=u.edgeMix.value=1;u.turn.value=0}
@@ -750,9 +556,7 @@ function spinFrame(edge,turned=true,foot=false){
 // ui.js calls this on clean frames, one sample at a time. True when the canvas has been drawn again.
 function refineFrame(){
  if(!quality||!rt||sampleOff||rt.width!==cv.width||rt.height!==cv.height)return false;
- const maxSamples=Math.min(SAMPLE_GRID.length,graphicsSpec().accum||0);
- if(maxSamples<=0)return false;
- const full=sampleCount>maxSamples;
+ const full=sampleCount>SAMPLE_GRID.length;
  if(full&&!sampleShifted)return false;
  if(!full&&(performance.now()<sampleAt||document.hidden||shadowDirty||footShadow||renderer.shadowMap.needsUpdate||sceneInMotion())){
   // Interrupted halfway: the exact frame goes back before anyone reads its depth.

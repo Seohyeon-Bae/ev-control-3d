@@ -3,20 +3,6 @@
  // Electrical & Electronics Principles: list, lab shell, shared ctx.ui kit, labs 1-10.
  // The later labs register themselves on the same window.EV_PRINCIPLES_LABS from principles_labs_b.js.
  const REG=window.EV_PRINCIPLES_LABS=window.EV_PRINCIPLES_LABS||{};
- // One namespace per drawing, including repeat mounts of the same lab.
- let svgSerial=0;
- const SvgKit=window.EV_SVG_KIT=Object.freeze({
-  uid(prefix='diagram'){return 'ev-'+prefix.replace(/[^a-zA-Z0-9_-]/g,'')+'-'+(++svgSerial)+'-'},
-  defs(p){
-   const arrow=c=>'<marker id="'+p+c+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="var(--'+c+')" stroke="none" d="M0 0L8 4L0 8Z"/></marker>';
-   const contact=(kind,d)=>'<symbol id="'+p+kind+'" viewBox="0 0 32 20"><path d="M0 15H6M26 15H32'+d+'" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="6" cy="15" r="2" fill="currentColor"/><circle cx="26" cy="15" r="2" fill="currentColor"/></symbol>';
-   return '<defs>'+['good','warn','danger','info'].map(arrow).join('')+contact('NO','M6 15L25 5')+contact('NC','M6 15H26V9')+'</defs>';
-  },
-  contact(p,kind,x,y){return '<use href="#'+p+kind+'" x="'+x+'" y="'+y+'" width="32" height="20"/>'},
-  junction(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="currentColor"/>'},
-  wire(d,kind='power',extra=''){return '<path class="evWire '+kind+'" d="'+d+'" '+extra+'/>'},
-  arrow(p,c='good'){return 'url(#'+p+c+')'}
- });
  const LIVE=()=>window.EV_PRINCIPLES_LIVE;
  const T={
   ko:{title:'전기·전자 원리',sub:'보드에 쓰인 부품을 직접 움직여 원리를 확인해 보세요.',all:'전체',
@@ -174,7 +160,7 @@
    svgDefs(p){
     // Glow filters are kept for principles_labs_b.js.
     const glow=(n,c)=>'<filter id="'+p+'Glow'+n+'" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-opacity=".6" style="flood-color:var(--'+c+')"/></filter>';
-    return SvgKit.defs(p)+'<defs><pattern id="'+p+'Grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" style="fill:none;stroke:var(--grid);stroke-width:1"/></pattern>'+
+    return '<defs><pattern id="'+p+'Grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" style="fill:none;stroke:var(--grid);stroke-width:1"/></pattern>'+
      glow('Warn','warn')+glow('Danger','danger')+'</defs>';
    },
    hook(text){put(shell.hook,nb(text))},
@@ -332,15 +318,11 @@
    },
    // One managed rAF per call. fn returns false to pause; wake() resumes. Stops itself with the view.
    loop(fn){
-    let raf=0,last=0,dead=false,visible=true;
-    const observer=window.IntersectionObserver&&new IntersectionObserver(([entry])=>{
-     visible=entry.isIntersecting;
-     if(visible)api.wake();
-    });
+    let raf=0,last=0,dead=false;
     const own=S;
     function frame(now){
      raf=0;
-     if(dead||S!==own||!visible)return;
+     if(dead||S!==own)return;
      if(!own.root.isConnected||own.pane.closest('dialog:not([open])'))return dispose();
      if(document.hidden)return;
      const dt=last?Math.min(.1,Math.max(0,(now-last)/1000)):.016;
@@ -349,9 +331,8 @@
     }
     const api={
      wake(){if(!dead&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}},
-     stop(){dead=true;observer?.disconnect();cancelAnimationFrame(raf);raf=0}
+     stop(){dead=true;cancelAnimationFrame(raf);raf=0}
     };
-    observer?.observe(ctx.stage);
     own.loops.push(api);
     api.wake();
     return api;
@@ -399,11 +380,11 @@
   let off=0,v=0;
   const gap=els[0].classList.contains('fine')?10:14;
   return (dt,amps)=>{
-   v=still()?pace(amps):ease(v,pace(amps),dt,.09);
+   v=ease(v,pace(amps),dt,.09);
    if(Math.abs(v)<.6&&!amps)v=0;
    for(const n of els)show(n,Math.abs(v)>.5);
    if(!still()&&v){off=(off-v*dt)%(gap*20);for(const n of els)n.setAttribute('stroke-dashoffset',off.toFixed(2))}
-   return !still()&&v!==0;
+   return v!==0;
   };
  }
  const reg=l=>{REG[l.id]=l};
@@ -416,7 +397,7 @@
   title:{ko:'배터리를 두 개 묶었는데 왜 전압이 두 배가 아닐까?',en:'Two batteries, so why isn’t the voltage doubled?'},
   sub:{ko:'배터리 병렬 연결 · 내부저항과 전원 유지',en:'Parallel packs · Internal resistance and supply continuity'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl1_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl1_',{ui}=ctx;
    const pack=(x,n)=>'<g data-e="pk'+n+'" class="fade"><g data-e="spin'+n+'">'+cutBatt(x-23,96,46,108,36)+'</g>'+tx(x+15,118,'R','sub','r'+n)+tx(x,147,'48 V','mid')+tx(x,163,'','sub','amp'+n)+'</g>';
    const diode=(x,e)=>'<g data-e="'+e+'"><rect x="'+(x-9)+'" y="58" width="18" height="20" fill="var(--stage)"/><path d="M'+x+' 78V58" /><path class="fInk" d="M'+(x-7)+' 74H'+(x+7)+'L'+x+' 62Z" stroke="none"/><path d="M'+(x-7)+' 61H'+(x+7)+'" stroke="var(--ink)" stroke-width="1.6"/></g>';
    const ang=v=>Math.PI*(1-v/120),pt=(v,r)=>[(212+r*Math.cos(ang(v))).toFixed(1),(134-r*Math.sin(ang(v))).toFixed(1)];
@@ -508,7 +489,7 @@
   title:{ko:'배터리를 인버터에 바로 안 꽂고 왜 저항을 거칠까?',en:'Why charge the inverter through a resistor first?'},
   sub:{ko:'프리차지 저항 · 커패시터 돌입 전류 방지',en:'Precharge resistor · Limiting capacitor inrush'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl2_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl2_',{ui}=ctx;
    const X0=40,X1=348,Y0=264,Y1=188,yv=v=>Y0-(Y0-Y1)*v/50;
    const E=scene(ctx,p,L('프리차지 저항을 거친 커패시터 충전 회로와 파형','Capacitor charging through the precharge resistor, with waveforms'),
     // battery
@@ -619,7 +600,7 @@
   title:{ko:'모터 퓨즈가 끊어졌는데 왜 전조등과 PLC는 살아 있을까?',en:'The motor fuse blew. Why are the lights and PLC still on?'},
   sub:{ko:'DC-DC 컨버터 · 구동·제어 전원 분리',en:'DC/DC converter · Separate drive and control supplies'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl3_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl3_',{ui}=ctx;
    const rows=[['plc','PLC'],['lamp',L('전조등','Lights')],['mc',L('접촉기','MC coil')],['ssr','SSR'],['fl',L('비상등','Hazard')]];
    const icon={plc:'<rect x="-8" y="-6" width="16" height="12" rx="2" class="ic"/><path d="M-4 0H4" class="ic"/>',lamp:'<path d="M-6-6V6C2 6 6 3 6 0S2-6-6-6Z" class="ic"/><path d="M9-4H12M9 0H13M9 4H12" class="ic ray"/>',
     mc:'<rect x="-7" y="-3" width="14" height="9" rx="1.5" class="ic"/><path d="M-6-6H6" class="ic"/>',ssr:'<rect x="-7" y="-7" width="14" height="14" rx="2" class="ic"/><path d="M-3 3V-3L3 0Z" class="ic"/>',fl:'<path d="M0-7 8 6H-8Z" class="ic"/><path d="M0-2V2" class="ic"/>'};
@@ -712,7 +693,7 @@
   title:{ko:'작은 PLC 신호로 어떻게 전자접촉기 주전원을 켤까?',en:'How can a small PLC signal switch main power?'},
   sub:{ko:'전자접촉기(MC) · 코일 전자석과 주접점',en:'Contactor (MC) · Coil magnet and main contacts'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl4_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl4_',{ui}=ctx;
    // Winding cut through: dots carry current toward the reader, crosses away.
    const coil=(x,out)=>{let s='';for(let i=0;i<5;i++)for(let j=0;j<2;j++){const a=x+4.5+j*9,b=192+i*9;s+=dot(a,b,3.6,'pt')+(out?dot(a,b,1.1,'fInk'):ln('M'+(a-1.6)+' '+(b-1.6)+'l3.2 3.2M'+(a+1.6)+' '+(b-1.6)+'l-3.2 3.2','','','stroke-width="1"'))}return box(x-1,186,20,48,1,'fWell')+s};
    const lam=(a,b,y0,y1)=>{let d='';for(let x=a;x<=b;x+=4)d+='M'+x+' '+y0+'V'+y1;return ln(d,'hair')};
@@ -794,14 +775,12 @@
   title:{ko:'회생 충전이 막히는데도 왜 역전류 방지 다이오드를 달았을까?',en:'If a blocking diode stops regen charging, why fit one?'},
   sub:{ko:'역전류·역극성 보호 · 병렬 배터리 순환 전류 차단',en:'Reverse-current & polarity protection · Preventing pack circulation'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl5_'),{ui}=ctx,PX=[76,186],BUS=46,RET=262;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl5_',{ui}=ctx,PX=[76,186],BUS=46,RET=262;
    const pack=(x,n)=>'<g data-e="spin'+n+'">'+cutBatt(x-27,150,54,92,29)+'</g>'+tx(x+17,169,'R','sub','r'+n)+tx(x,194,'','mid','v'+n)+tx(x,209,'','sub','a'+n)+tx(x,280,L('배터리 ','Battery ')+n,'sub');
    // Diode symbol: arrow and bar point the one way current may leave the pack.
    const valve=(x,n)=>'<g data-e="gate'+n+'"><rect class="box" x="'+(x-19)+'" y="78" width="38" height="36" rx="6"/>'+ln('M'+x+' 114V78')+'<path data-e="tri'+n+'" d="M'+(x-9)+' 104H'+(x+9)+'L'+x+' 90Z"/>'+ln('M'+(x-9)+' 89H'+(x+9),'','leaf'+n,'style="stroke-width:2.4;stroke-linecap:butt"')+'</g>'+
      box(x-4,78,8,36,1,'cu','data-e="bar'+n+'"')+tx(x+25,100,'','start','vt'+n);
    const E=scene(ctx,p,L('배터리 두 개와 역전류 방지 다이오드, 모터측 전원선','Two batteries, their blocking diodes and the motor-side supply'),
-    tx(28,25,L('배터리','Pack'),'num')+tx(103,25,'','num','diodeMode')+tx(182,25,'CTRL','num')+tx(255,25,L('모터','Motor'),'num')+tx(332,25,L('축 부하','Load'),'num')+
-    [52,127,206,279].map((x,i)=>SvgKit.wire('M'+x+' 21h27','power','data-e="energy'+i+'"')).join('')+
     ln('M'+PX[0]+' 143V'+BUS+'H308V128M308 192V'+RET+'H'+PX[0]+'V247M'+PX[1]+' 143V'+BUS+'M'+PX[1]+' 247V'+RET)+
     '<circle cx="'+PX[1]+'" cy="'+BUS+'" r="3" class="fWire"/><circle cx="'+PX[1]+'" cy="'+RET+'" r="3" class="fWire"/>'+
     ln('M'+PX[0]+' 143V'+BUS+'H'+PX[1],'','up1')+ln('M'+PX[1]+' '+RET+'H'+PX[0]+'V247','','dn1')+ln('M'+PX[1]+' 143V'+BUS,'','up2')+ln('M'+PX[1]+' '+RET+'V247','','dn2')+ln('M'+PX[1]+' '+BUS+'H308V128','','upL')+ln('M308 192V'+RET+'H'+PX[1],'','dnL')+
@@ -830,16 +809,6 @@
     r=get(on);
     const short=r.diag==='short',regen=sc==='regen',back=r.diag==='backfeed';
     attr(E.r2,sc==='reverse'?{x:169,y:232}:{x:203,y:169});
-    put(E.diodeMode,on?'−D1':L('직결','Link'));
-    const blocked=regen&&on;
-    tone(E.diodeMode,blocked?'warn':'');
-    for(let i=0;i<4;i++){
-     const idle=short||(blocked&&i===0),color=blocked?'warn':'good';
-     attr(E['energy'+i],{stroke:idle?'var(--wire)':'var(--'+color+')',
-      'marker-end':!idle&&!regen?SvgKit.arrow(p,color):'none',
-      'marker-start':!idle&&regen?SvgKit.arrow(p,color):'none',
-      'stroke-dasharray':idle?'3 4':blocked?'5 2':'none'});
-    }
     f=regen?[0,0]:sc==='normal'?[1,1]:[1,0];
     [1,2].forEach((n,i)=>{
      show(E['gate'+n],on);show(E['bar'+n],!on);
@@ -888,7 +857,7 @@
   title:{ko:'배터리는 + − 뿐인데 모터는 왜 U·V·W일까?',en:'A battery has + and −. Why does the motor have U, V, W?'},
   sub:{ko:'3상 BLDC 모터 · 홀 센서 위치 감지와 정류',en:'3-phase BLDC motor · Hall sensing and commutation'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl6_'),{ui}=ctx,cx=104,cy=122,SLOW=250;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl6_',{ui}=ctx,cx=104,cy=122,SLOW=250;
    const pol=(r,deg)=>[(cx+r*Math.cos((deg-90)*Math.PI/180)).toFixed(1),(cy+r*Math.sin((deg-90)*Math.PI/180)).toFixed(1)];
    const ring=(r1,r2,a,b)=>'M'+pol(r2,a)+'A'+r2+' '+r2+' 0 0 1 '+pol(r2,b)+'L'+pol(r1,b)+'A'+r1+' '+r1+' 0 0 0 '+pol(r1,a)+'Z';
    let teeth='',mags='',halls='';
@@ -902,23 +871,19 @@
    ['A','B','C'].forEach((n,i)=>{const [x,y]=pol(62,-30+60*i);halls+='<rect data-e="h'+i+'" class="hall" x="'+(x-6)+'" y="'+(y-5)+'" width="12" height="10" rx="2" transform="rotate('+(-30+60*i)+' '+x+' '+y+')"/>'});
    const X0=228,X1=332,rowsY=[34,60,86,124,150,176],xe=d=>X0+(X1-X0)*d/720;
    const E=scene(ctx,p,L('BLDC 모터 단면과 홀 센서, 3상 통전 파형','BLDC motor cross-section with Hall sensors and phase waveforms'),
-    ln('M65 27Q104 8 143 27','evWire power sGood','torque')+
-    tx(104,13,'','num','torqueLabel')+
     dot(cx,cy,90,'hs')+dot(cx,cy,85,'fe')+dot(cx,cy,76,'fWell')+dot(cx,cy,80.5,'hair','fill="none"')+teeth+
     '<g data-e="rot">'+mags+dot(cx,cy,25,'fe')+dot(cx,cy,9,'pt')+box(cx-2.5,cy-11,5,5,0,'fInk')+'</g>'+halls+
     '<g data-e="vec">'+ln('M'+cx+' '+cy+'V'+(cy-41),'sGood',null,'style="stroke-width:1.8"')+'<path d="M'+(cx-7)+' '+(cy-37)+'L'+cx+' '+(cy-49)+'L'+(cx+7)+' '+(cy-37)+'Z" class="fGood"/></g>'+
-    ['A','B','C'].map((n,i)=>{const [x,y]=pol(80,-30+60*i);return tx(x,+y+4,n,'num')}).join('')+
-    tx(104,277,'','num','mechanical')+
     tx(104,238,L('화살표: 코일이 당기는 방향','Arrow: pull of the coils'),'sub')+tx(104,256,'','sub','slow')+
     '<rect class="scope" x="206" y="14" width="142" height="180" rx="6"/>'+
     rowsY.map((y,i)=>tx(218,y+3,'ABCUVW'[i],'num'+(i<3?'':' sub'))+ln('M'+X0+' '+(i<3?y+8:y)+'H'+X1,'tick')+ln('',i<3?'sInfo':'sGood','w'+i,'style="stroke-width:1.6"')+tx(341,y+4,'','num','b'+i)).join('')+
     ln('M'+X0+' 105H'+X1,'axis','','stroke-dasharray="2 4"')+ln('','sInk','cur','stroke-width="1.4"')+
     tx(206,216,L('홀 코드','Hall code'),'sub start')+tx(348,218,'','big end info','code')+tx(206,240,L('흐르는 상','Active pair'),'sub start')+tx(348,242,'','mid end good','pair')+tx(206,264,L('전기각','Electrical'),'sub start')+tx(348,265,'','mid end','deg'));
    attr(E.cur,{d:'M0 20V188'});
-   let rpm=1500,mode=ctx.still()?'step':'auto',fault='none',mech=15,goal=15,jit=0,vec=null,sec=-1;
+   let rpm=1500,mode='auto',fault='none',mech=0,goal=0,jit=0,vec=null,sec=-1;
    const k=ui.kpis(ctx.side,[{label:L('회전수','Speed'),unit:'RPM'},{label:L('전기 주파수','Elec. freq.'),unit:'Hz'},{label:L('홀 신호 전환','Hall edges'),unit:L('회/초','/s')}]);
-   ui.slider(ctx.side,{label:L('목표 회전수','Target speed'),min:300,max:5000,step:100,value:rpm,fmt:v=>kilo(v)+' RPM',onInput:v=>{rpm=v;sync()},actionBtn:{text:L('한 칸 돌리기','Step 30°'),onClick:()=>{if(mode==='auto')setMode('step');goal+=30*(dir()||1);say();ani.wake()}}});
-   const ms=ui.seg(ctx.side,{label:L('회전 방식','Rotation'),value:mode,options:[{v:'auto',text:L('연속 회전','Continuous')},{v:'step',text:L('일시정지 · 단계별','Pause / step')}],onChange:v=>setMode(v)});
+   ui.slider(ctx.side,{label:L('목표 회전수','Target speed'),min:300,max:5000,step:100,value:rpm,fmt:v=>kilo(v)+' RPM',onInput:v=>{rpm=v;sync()},actionBtn:{text:L('한 칸 돌리기','Step 30°'),onClick:()=>{if(mode==='auto')setMode('step');else{goal+=30*(dir()||1);say()}ani.wake()}}});
+   const ms=ui.seg(ctx.side,{label:L('회전 방식','Rotation'),value:mode,options:[{v:'auto',text:L('연속 회전','Continuous')},{v:'step',text:L('30°씩 멈춰 보기','Stop every 30°')}],onChange:v=>setMode(v)});
    let segOk,segErr;
    const setFault=v=>{
     fault=v;
@@ -954,9 +919,6 @@
     }
     put(E.slow,mode==='auto'?L('화면 속도는 실제의 1/'+SLOW,'Shown at 1/'+SLOW+' speed'):L('한 칸 = 30° · 한 바퀴 12칸','One step = 30° · 12 per turn'));
     const real=rpm*r.speedMult,ok=fault==='none'||fault==='reverse';
-    show(E.torque,ok);
-    attr(E.torque,{'marker-start':real<0?SvgKit.arrow(p):'none','marker-end':real>0?SvgKit.arrow(p):'none'});
-    put(E.torqueLabel,ok?(real>0?'τ  ↻':'τ  ↺'):fault==='open'?'τ = 0':'τ  ±');
     k.set(0,kilo(real),ok?'good':'danger');
     k.set(1,nf(real?Math.abs(r.elecHz):0));k.set(2,kilo(real?r.elecHz*6:0));
     note.set(...text[fault]);
@@ -978,8 +940,8 @@
     if(mode==='auto')mech+=ctx.still()?0:mult*rpm*6/SLOW*dt;
     else{const g=goal;mech=ctx.still()?g:ease(mech,g,dt,.09)}
     const w=q(mech);
-    jit=w.jitter&&mode==='auto'&&!ctx.still()?(jit+dt*1)%60:0;
-    const shake=w.jitter&&mode==='auto'&&!ctx.still()?5*Math.sin(jit*38)+3*Math.sin(jit*61):0;
+    jit=w.jitter&&!ctx.still()?(jit+dt*1)%60:0;
+    const shake=w.jitter&&!ctx.still()?5*Math.sin(jit*38)+3*Math.sin(jit*61):0;
     // The rotor's N pole trails the coil field by 60 to 120 electrical degrees.
     const north=(mech*2-150)/2;
     attr(E.rot,{transform:'rotate('+((north+shake)%360).toFixed(2)+' '+cx+' '+cy+')'});
@@ -989,23 +951,22 @@
      // Two pole pairs pull at once: draw the one nearest the last arrow.
      let a=target;
      if(vec!==null)a=target+180*Math.round((vec-target)/180);
-     vec=mode==='step'||ctx.still()||vec===null?a:ease(vec,a,dt,.045);
+     vec=ctx.still()||vec===null?a:ease(vec,a,dt,.045);
      attr(E.vec,{transform:'rotate('+vec.toFixed(1)+' '+cx+' '+cy+')'});
     }
     const e=((mech*2)%720+720)%720;
     attr(E.cur,{transform:'translate('+xe(e).toFixed(1)+' 0)'});
-    put(E.mechanical,L('기계각 ','Mechanical ')+Math.floor((mech%360+360)%360)+'°');
     put(E.deg,Math.floor(w.elecDeg)+'°');
     const key=w.sector+fault;
     if(sec!==key){
      sec=key;
      w.hall.forEach((h,i)=>{E['h'+i].dataset.on=h;put(E['b'+i],String(h))});
-     w.phases.forEach((v,i)=>{put(E['b'+(i+3)],v>0?'+':v<0?'\u2212':'0');for(const j of [i,i+3]){E['c'+j].dataset.v=E['cl'+j].dataset.v=v;put(E['cl'+j],'UVW'[i]+(v>0?'+':v<0?'−':''))}});
+     w.phases.forEach((v,i)=>{put(E['b'+(i+3)],v>0?'+':v<0?'\u2212':'0');for(const j of [i,i+3])E['c'+j].dataset.v=E['cl'+j].dataset.v=v});
      put(E.code,w.bits);
      const from='UVW'[w.phases.indexOf(1)],to='UVW'[w.phases.indexOf(-1)];
      put(E.pair,live?from+' → '+to:L('없음','None'));
     }
-    return mode==='auto'?!ctx.still()&&(mult!==0||w.jitter):mech!==goal||mech!==was;
+    return mode==='auto'?!ctx.still()&&(mult!==0||w.jitter):mech!==goal||w.jitter&&!ctx.still()||mech!==was;
    });
    sync();
    ui.clips(ctx.side,[{key:'load_none',cap:L('축만 있는 상태의 회전','Bare shaft turning')},{key:'hall_wiring_clip',cap:L('상선·홀 배선과 역회전','Phase · Hall wiring & reverse')}]);
@@ -1018,20 +979,18 @@
   title:{ko:'배터리 전압은 그대로인데 인버터는 속도를 어떻게 바꿀까?',en:'The voltage is fixed. How does the inverter change speed?'},
   sub:{ko:'PWM 듀티비 · 3상 인버터 스위칭',en:'PWM duty cycle · 3-phase inverter switching'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl7_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl7_',{ui}=ctx;
    const lx=[82,134,186],oy=[68,84,100],X0=44,X1=348,W=250; // scope window in microseconds
    const tr=(i,up)=>{const x=lx[i],y=up?38:104;return '<g data-e="q'+(up?'u':'d')+i+'" class="fet"><rect x="'+(x-15)+'" y="'+y+'" width="30" height="26" rx="5"/><path d="M'+(x-8)+' '+(y+7)+'V'+(y+19)+'M'+(x-3)+' '+(y+6)+'V'+(y+20)+'M'+(x-3)+' '+(y+8)+'H'+(x+7)+'M'+(x-3)+' '+(y+18)+'H'+(x+7)+'"/></g>'};
    const legs=[0,1,2].map(i=>ln('M'+lx[i]+' 22V38M'+lx[i]+' 64V104M'+lx[i]+' 130V146')).join('');
    const outs=[0,1,2].map(i=>ln('M'+lx[i]+' '+oy[i]+'H'+(i===1?262:266),'',null,'stroke="var(--stage)" stroke-width="6"')+ln('M'+lx[i]+' '+oy[i]+'H'+(i===1?262:266),'lead','o'+i)+'<circle cx="'+lx[i]+'" cy="'+oy[i]+'" r="3" class="fInk"/>').join('');
    const E=scene(ctx,p,L('3상 인버터 회로와 PWM 전압·전류 파형','3-phase inverter bridge with PWM voltage and current waveforms'),
-    SvgKit.wire('M30 60V22H186M30 108V146H186')+lx.slice(0,2).map(x=>SvgKit.junction(x,22)+SvgKit.junction(x,146)).join('')+batt(15,60,30,48)+tx(30,88.5,'48 V','num')+legs+outs+[0,1,2].map(i=>tr(i,1)+tr(i,0)).join('')+
-    motor(304,84,42)+tx(180,15,'','num','switchState')+
-    ln('','evWire power sGood','arrows','marker-end="'+SvgKit.arrow(p)+'"')+
+    ln('M30 60V22H186M30 108V146H186','lead')+batt(15,60,30,48)+tx(30,88.5,'48 V','num')+legs+outs+[0,1,2].map(i=>tr(i,1)+tr(i,0)).join('')+
+    motor(304,84,42)+
     ['U','V','W'].map((n,i)=>tx(232,oy[i]-3.5,n,'num sub')).join('')+
     ln('','dots sGood fine','path')+
     '<rect class="scope" x="'+X0+'" y="166" width="'+(X1-X0)+'" height="50" rx="4"/><rect x="'+X0+'" y="166" width="'+(X1-X0)+'" height="50" fill="url(#'+p+'Grid)"/><path data-e="fill" fill="var(--good-bg)" stroke="none"/>'+ln('','sGood','volt','style="stroke-width:1.6"')+ln('','sInfo','avg','style="stroke-width:1.6;stroke-dasharray:5 4"')+
     '<rect class="scope" x="'+X0+'" y="222" width="'+(X1-X0)+'" height="42" rx="4"/><rect x="'+X0+'" y="222" width="'+(X1-X0)+'" height="42" fill="url(#'+p+'Grid)"/>'+ln('','sWarn','amp','style="stroke-width:1.6"')+
-    '<circle data-e="sample" r="4" class="fWarn"/>'+
     ln('M0 166V264','sInk','cur','stroke-width="1.2" opacity=".7"')+
     tx(40,176,'48 V','end sub')+tx(40,215,'0','end sub')+tx(40,247,L('전류','Amps'),'end warn')+tx(X0,161,L('평균 전압','Average voltage'),'info start')+tx(X0,280,'0','sub start')+tx(X1,280,W+' µs','sub end')+tx(196,280,'','sub','per'));
    const combos=[[0,1],[0,2],[1,2],[1,0],[2,0],[2,1]];
@@ -1040,14 +999,6 @@
    const k=ui.kpis(ctx.side,[{label:L('평균 전압','Average'),unit:'V'},{label:L('예상 회전수','Speed est.'),unit:'RPM'},{label:L('ON 시간','ON time'),unit:'µs'},{label:L('전류 출렁임','Ripple'),unit:'A'}]);
    ui.slider(ctx.side,{label:L('듀티비 (켜진 시간의 비율)','Duty cycle (share of time ON)'),min:0,max:100,step:1,value:duty,fmt:v=>v+'%',onInput:v=>{duty=v;sync()}});
    ui.slider(ctx.side,{label:L('스위칭 주파수','Switching frequency'),min:4,max:20,step:1,value:freq,fmt:v=>v+' kHz',onInput:v=>{freq=v;sync()}});
-   let paused=ctx.still();
-   const pauseText=()=>paused?L('재생','Play'):L('멈춤','Pause');
-   const cursor=ui.slider(ctx.side,{label:L('파형 커서','Cursor'),min:0,max:W,step:.1,value:0,fmt:v=>nf(v,1)+' µs',
-    onInput:v=>{cur=v;paused=true;put(cursor.btn,pauseText());ani.wake()},
-    actionBtn:{text:pauseText(),onClick:()=>{paused=!paused;put(cursor.btn,pauseText());ani.wake()}}});
-   cursor.out.setAttribute('aria-live','off');
-   const probe=make(ctx.side,'div','evProbe');
-   make(ctx.side,'div','evCaption',L('교육용 모델 · 전류 리플은 삼각파로 근사합니다.','Teaching model · triangular current ripple.'));
    const cmp=ui.compare(ctx.side,L('주파수에 따른 차이','What the frequency changes'),[]);
    const note=ui.insight(ctx.side,'','');
    const sx=u=>X0+(X1-X0)*u/W,vy=v=>210-38*v/48,ay=a=>259-32*a/30;
@@ -1082,27 +1033,19 @@
     ani.wake();
    }
    const ani=ui.loop(dt=>{
-    const calm=paused;
-    if(!calm&&duty){
+    const calm=ctx.still();
+    if(!calm){
      cur=(cur+dt*62.5)%W;
      acc+=dt*(.25+duty/100*1.4);
      if(acc>1){acc=0;step=(step+1)%6}
     }
     w=ease(w,r.estRpm/5000*260,dt,.35);
-    ang=(ang+(calm||ctx.still()?0:w*dt))%360;
+    ang=(ang+(calm?0:w*dt))%360;
     attr(E.rot,{transform:'rotate('+ang.toFixed(1)+' 304 84)'});
     attr(E.cur,{transform:'translate('+sx(cur).toFixed(1)+' 0)'});
     const on=duty>0&&(duty===100||cur%r.periodUs<r.onUs),[a,b]=combos[step],key=step+'/'+on+duty;
-    if(!paused&&Math.abs(+cursor.input.value-cur)>=.1)cursor.set(cur.toFixed(1));
-    const t=cur%r.periodUs;
-    const fraction=(duty===0||duty===100) ? .5 : on ? t/r.onUs : 1-(t-r.onUs)/(r.periodUs-r.onUs);
-    const amps=duty?6+24*duty/100+r.rippleA*(fraction-.5):0;
-    attr(E.sample,{cx:sx(cur).toFixed(1),cy:ay(amps).toFixed(1)});
-    put(probe,(on?'48':'0')+' V  ·  '+nf(amps,2)+' A  ·  ΔI '+nf(r.rippleA,2)+' A');
     if(was!==key){
      was=key;
-     put(E.switchState,duty?('UVW'[a]+' → '+'UVW'[b]+'   /   '+(on?'PWM ON':L('OFF · 환류','OFF · freewheel'))):'OFF · 0 A');
-     attr(E.arrows,{d:duty?'M201 '+oy[a]+'h17M218 '+oy[b]+'h-17':''});
      for(let i=0;i<3;i++){
       E['qu'+i].dataset.on=+(duty>0&&i===a&&on);
       E['qd'+i].dataset.on=duty>0&&i===b?1:duty>0&&i===a&&!on?2:0;
@@ -1112,9 +1055,8 @@
      const end=i=>i===1?262:266;
      attr(E.path,{d:(on?'M30 60V22H'+lx[a]+'V'+oy[a]:'M'+lx[b]+' 146H'+lx[a]+'V'+oy[a])+'H'+end(a)+'M'+end(b)+' '+oy[b]+'H'+lx[b]+'V146'+(on?'H30V108':'')});
     }
-    const m1=fl(paused?0:dt,duty?4+duty/5:0);
-    if(paused||!duty)show(E.path,!!duty);
-    return !calm&&(duty>0||(!ctx.still()&&(w>1||m1)));
+    const m1=fl(dt,duty?4+duty/5:0);
+    return !calm&&(duty>0||w>1||m1);
    });
    sync();
    ui.clips(ctx.side,[{key:'drive_clip',cap:L('페달을 밟았다 놓을 때의 모터 회전','The motor as the pedal is pressed and released')}]);
@@ -1127,7 +1069,7 @@
   title:{ko:'가속 페달을 안 밟았는데 왜 전압이 0 V가 아닐까?',en:"Why isn't the throttle pedal at 0 V when released?"},
   sub:{ko:'스로틀 홀 센서 원리 · 단선·합선 구분과 응답 곡선',en:'Hall pedal sensing · 0.8–4.2 V fault bands & response curves'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl8_'),{ui}=ctx;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl8_',{ui}=ctx;
    const X0=44,X1=346,Y0=252,Y1=152,vx=v=>X0+(X1-X0)*v/5,ry=n=>Y0-(Y0-Y1-6)*n/5000,sv=x=>.8+.034*x;
    const names={eco:L('에코','Eco'),linear:L('선형','Linear'),sport:L('스포츠','Sport')};
    let ribs='';
@@ -1210,7 +1152,7 @@
   title:{ko:'같은 속도인데 축에 단 부하마다 왜 전류가 다를까?',en:'Same speed, so why does each load draw a different current?'},
   sub:{ko:'모터 부하 6종 · 관성과 토크 차이',en:'Six motor loads · Inertia and torque'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl9_'),{ui}=ctx,cx=82,cy=80;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl9_',{ui}=ctx,cx=82,cy=80;
    const LD=[['none',L('무부하','No load')],['fan',L('냉각 팬','Cooling fan')],['flywheel',L('플라이휠','Flywheel')],['wheel',L('EV 휠','EV wheel')],['dyno45',L('다이노 25 A','Dyno 25 A')],['dyno60',L('다이노 45 A','Dyno 45 A')]],name=Object.fromEntries(LD);
    const spin=(n,f)=>Array.from({length:n},(_,i)=>'<g transform="rotate('+(360/n*i).toFixed(2)+' '+cx+' '+cy+')">'+f(i)+'</g>').join('');
    const hub=dot(cx,cy,8,'pt')+box(cx-2,cy-9,4,4,0,'fInk');
@@ -1350,7 +1292,7 @@
   title:{ko:'모터가 최고속도로 도는데 왜 오히려 전류가 적을까?',en:'Why does the motor draw less current at top speed?'},
   sub:{ko:'역기전력과 출발 전류 · 속도별 전류 변화',en:'Back-EMF & startup inrush · Current vs. RPM'},
   mount(ctx){
-   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p=SvgKit.uid('pl10_'),{ui}=ctx,KT=.089;
+   const L=(k,e)=>ctx.ko?k:e,P=ctx.live.physics,p='pl10_',{ui}=ctx,KT=.089;
    const B0=16,BW=328,X0=44,X1=312,Y0=254,Y1=134,gx=n=>X0+(X1-X0)*n/5000,gy=v=>Y0-(Y0-Y1)*v/66;
    const LD=[['none',L('무부하','No load')],['flywheel',L('플라이휠','Flywheel')],['dyno45',L('다이노 25 A','Dyno 25 A')]];
    const E=scene(ctx,p,L('배터리 전압과 역기전력의 차이, 회전수에 따른 모터 전류','Battery voltage against back-EMF, and motor current by speed'),

@@ -386,20 +386,3 @@ html.themeLight #plLiveBar .plLiveBtn:last-child{color:#4b5565}
 @media(max-height:520px) and (max-width:640px){.plCards{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:520px) and (min-width:840px){.plLiveBar{bottom:8px}}
 @media(prefers-reduced-motion:reduce){.plRoot *{transition:none!important}}
-
-/* Shared electrical drawings */
-:is(.plSvg,.evGuide svg){font-variant-numeric:tabular-nums}
-.evWire{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.evWire.power{stroke-width:2.4}
-.evWire.signal{stroke-width:1.5;stroke-dasharray:5 3}
-.evWire.leader,.plSvg .tick{stroke-width:1}
-.evProbe,.evCaption{font-size:13px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
-.evProbe{font-weight:600;color:var(--ink);text-align:center;padding:6px;background:var(--well);border-radius:6px}
-.evCharacteristic{background:var(--well);border:var(--b);border-radius:8px;padding:6px}
-@media(pointer:coarse){
- #modal .plRoot :is(button,.plMain .auRange){min-height:44px;min-width:44px}
- #modal .plRoot .plSeg button{height:auto;min-height:44px;white-space:normal}
-}
-@media(prefers-reduced-motion:reduce){
- .plRoot *, .evGuide *{animation:none!important;transition:none!important}
-}
