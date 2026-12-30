@@ -5,7 +5,6 @@
 - **바로 체험하기:** https://ev-control-3d.vercel.app/
 - **시연 영상 · 오프라인 실행본:** [Releases v1.0.0](https://github.com/Seohyeon-Bae/ev-control-3d/releases/tag/v1.0.0)
 - **회로도 · PLC 시퀀스도:** [EV_Circuit.pdf](./EV_Circuit.pdf)
-- **변경 이력:** [CHANGELOG.md](./CHANGELOG.md) · [patch_notes.html](./patch_notes.html)
 
 <p align="center">
   <img src="photos/02_Perspective.webp" alt="EV Control Simulator 3D 제어반 전경" width="49%">
