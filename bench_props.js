@@ -1295,6 +1295,9 @@ function taperBush(k,g,front){
   if(i)socketScrew(k,g,x,front+1.6,z,3.1,6,3.2);
   else k.turn(g,0x08090b,x,front+12,z,[[.01,0],[3.4,0]],24);
  });
+ // DIN 6885-B 6x6 mm parallel steel key seated in both the recessed shaft keyway (z=6..9.5) and bush slot (z=9.5..12.3).
+ const keySteel=machined(0xd6dce2,.24,.92);
+ k.put(g,solid(softened([[-2.95,6.02],[2.95,6.02],[2.95,12.02],[-2.95,12.02]],.22,2),[],22.0,.32,'y'),keySteel,0,front+11.05,0);
 }
 function wheel(g,k){
  // Account for LOAD_STANDOFF=7 so total offset remains 8 mm off the motor and the shaft end seats cleanly inside the centre lock.
