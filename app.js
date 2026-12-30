@@ -104,8 +104,41 @@ function creaseNormals(geom,deg){
 }
 async function init(){
  const yieldInit=()=>new Promise(r=>setTimeout(r,0));
- const raw=Uint8Array.fromBase64?null:atob(DATA),data=raw?new Uint8Array(raw.length):Uint8Array.fromBase64(DATA);if(raw)for(let i=0;i<data.length;i++)data[i]=raw.charCodeAt(i);
- const buf=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const ldEl=$('load'),ldCap=ldEl?.querySelector('.ldCap'),ldBar=ldEl?.querySelector('.ldRail i');
+ const isKo=()=>typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
+ const setLd=(pct,msg)=>{if(!ldEl)return;if(pct!=null){ldEl.classList.add('ldDet');if(ldBar)ldBar.style.setProperty('--p',Math.max(2,Math.min(100,pct))+'%')}if(ldCap&&msg)ldCap.textContent=msg};
+ let data;
+ if(typeof DATA==='string'&&DATA.startsWith('url:')){
+  setLd(4,isKo()?'3D 모델 불러오는 중…':'Loading 3D scene…');
+  const resp=await fetch(DATA.slice(4));
+  if(!resp.ok)throw new Error('Scene load failed: '+resp.status);
+  const total=+(resp.headers.get('content-length')||0);
+  if(resp.body&&resp.body.getReader&&total>0){
+   const reader=resp.body.getReader(),chunks=[];let got=0,lastTick=0;
+   for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    chunks.push(value);got+=value.byteLength;
+    const now=performance.now();
+    if(now-lastTick>70||got>=total){
+     lastTick=now;
+     const p=Math.min(76,Math.round(got/total*76)),pct=Math.min(100,Math.round(got/total*100));
+     setLd(p,isKo()?`3D 모델 불러오는 중… ${pct}% (${(got/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`:`Loading 3D scene… ${pct}% (${(got/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`);
+    }
+   }
+   data=new Uint8Array(got);let off=0;for(const c of chunks){data.set(c,off);off+=c.byteLength}
+  }else{
+   data=new Uint8Array(await resp.arrayBuffer());
+  }
+  setLd(84,isKo()?'3D 제어반 구성 중…':'Building 3D control bench…');
+ }else{
+  const raw=Uint8Array.fromBase64?null:atob(DATA);
+  data=raw?new Uint8Array(raw.length):Uint8Array.fromBase64(DATA);
+  if(raw)for(let i=0;i<data.length;i++)data[i]=raw.charCodeAt(i);
+ }
+ const isGz=data.length>=2&&data[0]===0x1f&&data[1]===0x8b;
+ const buf=isGz?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);
+ setLd(94,isKo()?'재질 및 셰이더 준비 중…':'Preparing materials & shaders…');
  await yieldInit();
  renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -122,6 +155,7 @@ async function init(){
    if(typeof syncBenchQuality==='function')syncBenchQuality();
   }
   if(stage)stage.style.background='#'+hex.toString(16).padStart(6,'0');
+  if(typeof invalidateLocalProbe==='function')invalidateLocalProbe();
   dirty=true;
  };
  window._evSyncWorkbench();

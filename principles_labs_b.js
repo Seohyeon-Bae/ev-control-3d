@@ -3,6 +3,12 @@
  // Labs 11-20. Shell, controls and theme tokens come from principles.js through ctx.ui.
  const LABS = window.EV_PRINCIPLES_LABS = window.EV_PRINCIPLES_LABS || {};
 
+ function protectionNote(ctx) {
+  const note = document.createElement('div');
+  note.className = 'evCaption';
+  note.textContent = ctx.ko ? '교육용 근사 곡선입니다. 제조사 시험값과 다를 수 있습니다.' : 'Approximate teaching curves. Actual device test data may differ.';
+  ctx.side.append(note);
+ }
  // ---------- Numbers ----------
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const num = (v, d = 0) => Number.isFinite(v) ? v : d;
@@ -37,7 +43,7 @@
  // Stage: draws once and returns the elements that move. Its only shared def is the plot grid, so every fill is flat.
  function draw(ctx, p, aria, body) {
   const grid = '<defs><pattern id="' + p + 'Grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" style="fill:none;stroke:var(--grid);stroke-width:1"/></pattern></defs>';
-  ctx.stage.innerHTML = '<svg class="plSvg" viewBox="0 0 360 288" role="img" aria-label="' + ctx.esc(aria) + '">' + grid + body + '</svg>';
+  ctx.stage.innerHTML = '<svg class="plSvg" viewBox="0 0 360 288" role="img" aria-label="' + ctx.esc(aria) + '">' + window.EV_SVG_KIT.defs(p) + grid + body + '</svg>';
   const R = {};
   for (const n of ctx.stage.querySelectorAll('[data-r]')) R[n.dataset.r] = n;
   return R;
@@ -130,8 +136,9 @@
     load: ['Why does the flywheel return more charge?', 'At the same speed, a heavier load stores more rotational energy. The flywheel returns dozens of times as much charge as the bare shaft.']}
   }
  }, (ctx, t, ui) => {
-  const say = teller(ui), BASE = 190, PX = 2.75, CEIL = 48, RPM = 5000, yc = BASE - CEIL * PX, p = 'pl11_', MODE = ['coast', 'normal', 'strong'], LOAD = ['none', 'wheel', 'flywheel'];
-  const specs = (m = mode, l = load) => ({diodeInstalled: false, shaftLoad: LOAD[l], brakeAction: 'regen', brakeType: 'analog', regenMode: MODE[m], batteryV: 48});
+  const say = teller(ui), BASE = 190, PX = 2.75, CEIL = 48, RPM = 5000, yc = BASE - CEIL * PX, p = window.EV_SVG_KIT.uid('pl11_'), MODE = ['coast', 'normal', 'strong'], LOAD = ['none', 'wheel', 'flywheel'];
+  let diodeInstalled = false;
+  const specs = (m = mode, l = load) => ({diodeInstalled, shaftLoad: LOAD[l], brakeAction: 'regen', brakeType: 'analog', regenMode: MODE[m], batteryV: 48});
   const SX = r => 20 + 320 * Math.sqrt(clamp(r / RPM, 0, 1));     // square-root axis keeps the low-speed limits readable
   let mode = 1, load = 2, topic = 'boost', brake = 0, cruise = true, snap = null, txtAt = 0, chop = 0, ang = 0, pulse = 0;
   const lev = {VB: 0, VS: 0, VE: 0}, trials = {};
@@ -169,6 +176,18 @@
 
   // ---- controls ----
   const kpi = ui.kpis(ctx.side, t.kpi.map(label => ({label, value: '0'})));
+  const kit = window.EV_SVG_KIT;
+  const strip = document.createElement('div');
+  strip.className = 'evCharacteristic';
+  strip.innerHTML = '<svg class="plSvg" viewBox="0 0 360 52" role="img" aria-label="'+t.aria+'">'+
+   [t.bat,'−D1','CTRL',t.motor,ctx.ko?'축 부하':'Load'].map((s,i)=>tx(27+76*i,20,s,{b:600,r:'label'+i})).join('')+
+   [53,129,205,281].map(x=>kit.wire('M'+x+' 16h24','power')).join('')+tx(180,43,'',{r:'state'})+'</svg>';
+  ctx.side.append(strip);
+  const links = [...strip.querySelectorAll('.evWire')], status = strip.querySelector('[data-r="state"]');
+  const valve = strip.querySelector('[data-r="label1"]');
+  ui.seg(ctx.side,{label:ctx.ko?'역전류 방지 다이오드 −D1':'Blocking diode −D1',value:0,
+   options:[{v:0,text:ctx.ko?'직결':'Bypass'},{v:1,text:ctx.ko?'장착':'Installed'}],
+   onChange:v=>{diodeInstalled=!!+v;pick()}});
   const slider = ui.slider(ctx.side, {id: 'plBrake', label: t.brake, min: 0, max: 100, step: 1, value: 0, fmt: v => v + '%',
    onInput: v => { brake = +v; if (brake) cruise = false; loop.wake(); }, actionBtn: {text: t.spin, onClick: () => spin()}});
   const segs = ui.row(ctx.side, 'plSegs');
@@ -187,7 +206,7 @@
   function media() { return [{key: 'load_' + LOAD[load], cap: t.load + ' · ' + t.lOpt[load]}, {key: 'drive_clip', cap: t.run}]; }
   // One full stop on a second private simulator, so every row quotes a computed result.
   function trial(m, l) {
-   const key = m + '/' + l;
+   const key = diodeInstalled + '/' + m + '/' + l;
    if (trials[key]) return trials[key];
    const s = ctx.live.createMiniSim(specs(m, l));
    let r = s.spinUp(RPM), sec = 0;
@@ -205,7 +224,9 @@
    show(R.l2, load === 2);
    W(R.tL, t.lOpt[load]);
    table.update(rows());
-   tip.set(...t.tip[topic]);
+   W(valve,diodeInstalled?'−D1':ctx.ko?'직결':'Link');
+   if(diodeInstalled)tip.set(ctx.ko?'회생 전류는 어디서 막힐까?':'Where does charging stop?',ctx.ko?'−D1이 배터리 쪽으로 흐르는 전류를 막습니다. 부하가 무거워도 충전량은 0입니다.':'−D1 blocks current into the pack. Even a heavy flywheel cannot charge it.');
+   else tip.set(...t.tip[topic]);
    clips.set(media());
   }
   function spin() {
@@ -249,21 +270,35 @@
    gated(R.lo, conv && !hi);
    pulse = state === 'regen' && hi ? 1 : ease(pulse, 0, dt, .08);
    C(R.kick, 'opacity', (pulse * .9).toFixed(2));
-   if (stopped) say(m.stop(fx(s.chargeAs)), 'good');
+   const blocked=state==='dynbrake', returning=state==='regen'||blocked;
+   const blockedText=ctx.ko?'−D1 역전류 차단 · 충전 0 A':'−D1 blocks return · 0 A charge';
+   W(status,blocked?blockedText:state==='regen'?t.flow.chg:state==='drive'?t.leg.drive:stopped?t.leg.stop:t.leg.coast);
+   ink(status,blocked?'warn':'ink');
+   links.forEach((link,i)=>{
+    const active=state==='drive'||(returning&&(!blocked||i>0)),color=blocked?'warn':'good';
+    A(link,'stroke',active?'var(--'+color+')':'var(--wire)');
+    A(link,'marker-start',active&&returning?kit.arrow(p,color):'none');
+    A(link,'marker-end',active&&!returning?kit.arrow(p,color):'none');
+    A(link,'stroke-dasharray',active?'none':'3 4');
+   });
+   show(R.arrow,!blocked&&!stopped);
+   if(blocked)say(blockedText,'warn');
+   else if (stopped) say(m.stop(fx(s.chargeAs)), 'good');
    else if (cruise) say(m.drive);
    else if (zone < 2) say(zone ? m.fade : m.cut, 'warn');
+   else if(state!=='regen')say(m.free);
    else say(brake > 10 ? m.brake(brake) : mode ? m.lift : m.free, brake > 10 || mode ? 'good' : '');
    const flow = s.packA < -.05 ? 'chg' : Math.abs(s.packA) < 1 ? 'aux' : 'dis', chg = flow === 'chg';
-   W(R.leg, t.leg[state] || t.leg.coast);
+   W(R.leg, blocked?'−D1 ×':t.leg[state] || t.leg.coast);
    ink(R.leg, state === 'regen' ? 'good' : 'ink');
-   W(R.flow, t.flow[flow]);
+   W(R.flow, blocked?'0 A':t.flow[flow]);
    ink(R.flow, chg ? 'good' : 'ink');
    A(R.arrow, 'transform', chg ? '' : 'rotate(180 97 88)');
    for (const n of R.arrow.children || []) { pen(n, chg ? 'good' : 'ink'); ink(n, chg ? 'good' : 'ink'); }
    pen(R.d1, chg ? 'good' : 'ink');
    pen(R.d2, chg ? 'good' : 'ink');
    A(R.mark, 'transform', 'translate(' + SX(s.rpm).toFixed(1) + ' 0)');
-   for (let i = 0; i < 3; i++) { const on = i === zone && !cruise && !stopped, c = i === 2 ? 'good' : 'warn'; ink(R['z' + i], on ? tint(c) : 'card2'); ink(R['n' + i], on ? c : 'sub'); }
+   for (let i = 0; i < 3; i++) { const on = i === zone && !cruise && !stopped && !blocked, c = i === 2 ? 'good' : 'warn'; ink(R['z' + i], on ? tint(c) : 'card2'); ink(R['n' + i], on ? c : 'sub'); }
    if (slider.btn) slider.btn.classList.toggle('hot', stopped);
    if (stopped || !txtAt || now - txtAt > 80) {
     txtAt = now;
@@ -323,7 +358,7 @@
     an: ['Why does it start at 0.8 V instead of 0 V?', 'A released pedal sends 0.8 V, which distinguishes it from the 0 V of a broken wire; 4.2 V is full braking. The first 10% is ignored as jitter. Proportional braking requires controller regen mode with the contactor closed.']}
   }
  }, (ctx, t, ui, phys) => {
-  const say = teller(ui), p = 'pl12_', RPM = 3000, THR = 61.6, SPAN = 8, GX = 46, GW = 304, GY = 160, GH = 98;
+  const say = teller(ui), p = window.EV_SVG_KIT.uid('pl12_'), RPM = 3000, THR = 61.6, SPAN = 8, GX = 46, GW = 304, GY = 160, GH = 98;
   let analog = 1, regen = 1, brake = 0, cruise = true, snap = null, time = 0, trace = [], txtAt = 0, ang = 0, arm = 0, mcOpen = 0, trip = 0;
   const which = () => regen ? analog ? 'an' : 'sw' : 'cut';
   const specs = (a = analog, r = regen) => ({brakeType: a ? 'analog' : 'switch', brakeAction: r ? 'regen' : 'mc', regenMode: 'normal', shaftLoad: 'wheel', diodeInstalled: false, batteryV: 48});
@@ -501,7 +536,7 @@
     drive: ['Why release the brake to move off?', 'The contactor coil rung includes a brake condition. It is open while the pedal is down and closes on release, so no current reaches the motor during a gear change.']}
   }
  }, (ctx, t, ui, phys) => {
-  const say = teller(ui), p = 'pl13_', KEYS = ['start', 'brake', 'd', 'n', 'r'], ROWS = [26, 62, 98, 134, 170], N = 40, TX = 94, TW = 250;
+  const say = teller(ui), p = window.EV_SVG_KIT.uid('pl13_'), KEYS = ['start', 'brake', 'd', 'n', 'r'], ROWS = [26, 62, 98, 134, 170], N = 40, TX = 94, TW = 250;
   const RUNGS = [
    [['start', t.c.start, 'edge']],
    [['m0', t.c.start], ['brake', t.c.brake], ['d', 'D', 'edge']],
@@ -724,7 +759,7 @@
     open: ['Why does the blinking stop if a lamp wire is off?', 'The flasher times only while current flows to a lamp. When the turn signals do not blink, check the lamps and their wiring first.']}
   }
  }, (ctx, t, ui, phys) => {
-  const p = 'pl14_', say = teller(ui), CAP = 100e-6, DROP = 1, R_CONTACT = .001;   // teaching values: 100 µF timing capacitor, 1 V SSR drop, 1 mΩ contact
+  const p = window.EV_SVG_KIT.uid('pl14_'), say = teller(ui), CAP = 100e-6, DROP = 1, R_CONTACT = .001;   // teaching values: 100 µF timing capacitor, 1 V SSR drop, 1 mΩ contact
   const TX = 80, TW = 262, SPAN = 3, kohm = s => s / 2 / Math.LN2 / CAP / 1000;
   let view = 0, ssr = 1, amp = 30, topic = 'ssr', k = 0, glow = 0, chan = 0, warm = 0, period = .72, lampOk = 1, ph = 0, now = 0, hist = [];
   const CTRL = 'M10 44H92V92H10';
@@ -922,7 +957,7 @@
     loadShort: ['Can a load short damage the PLC?', 'No. A short or overvoltage on the load side has no wire back to the coil. The PLC output goes on driving only the coil.']}
   }
  }, (ctx, t, ui, phys) => {
-  const p = 'pl15_', CH = ['turn', 'dir', 'brk'], ST = ['none', 'loadOpen', 'loadShort'], BX = 96, BW = 250, FULL = 20;
+  const p = window.EV_SVG_KIT.uid('pl15_'), CH = ['turn', 'dir', 'brk'], ST = ['none', 'loadOpen', 'loadShort'], BX = 96, BW = 250, FULL = 20;
   const say = teller(ui), own = phys.relayIsolation, probe = own && own({plcOut: true, channel: 'dir', fault: 'none', rail24Ok: true});
   const model = probe && probe.signalV === 5 ? own : relayIsolation;
   let on = true, ch = 0, st = 0, r = null, pull = 0, arc = 0, wP = 0, wL = 0, clock = 0;
@@ -1065,7 +1100,7 @@
     short: ['Why does a short blow it within milliseconds?', 'The current is several times the rating. The heat has no time to reach the blades, so the narrow neck melts first.']}
   }
  }, (ctx, t, ui, phys) => {
-  const say = teller(ui), p = 'pl16_', GX = 50, GW = 296, GY = 12, GH = 146, RATES = [30, 50, 80], I0 = 30, I1 = 500;
+  const say = teller(ui), p = window.EV_SVG_KIT.uid('pl16_'), GX = 50, GW = 296, GY = 12, GH = 146, RATES = [30, 50, 80], I0 = 30, I1 = 500;
   const X = a => GX + GW * clamp(log10(a / I0) / log10(I1 / I0), 0, 1), Y = s => GY + GH * (1 - clamp((log10(s) + 3) / 5, 0, 1));
   let amp = 75, rating = 50, on = true, blown = false, q = 0, el = 0, arc = 0, warm = 0, txtAt = 0, state = '';
   const melt = (a = amp, r = rating) => lim(phys.fuseTrip({currentA: a, fuseRating: r, breakerRating: 63, preHeat: 0}).fuseTimeS);
@@ -1094,6 +1129,7 @@
    tx(180, 196, '', {r: 'stamp', b: 600}) + tx(180, 276, '', {r: 'stat', c: 'sub'}));
 
   const kpi = ui.kpis(ctx.side, t.kpi.map(label => ({label, value: ''})));
+  protectionNote(ctx);
   const slider = ui.slider(ctx.side, {id: 'plAmp', label: t.amp, min: 30, max: 500, step: 5, value: amp, fmt: v => v + ' A', onInput: v => { amp = +v; refresh(); }, actionBtn: {text: t.stop, onClick: act}});
   ui.seg(ctx.side, {label: t.rate, options: RATES.map(v => ({v, text: v + ' A'})), value: rating, onChange: v => { rating = +v; renew(); }});
   const rows = () => RATES.map(r => { const s = melt(amp, r); return {label: r + ' A', desc: t.desc(fx(amp / r)), val: Number.isFinite(s) ? dur(s) : t.never, active: r === rating, tone: Number.isFinite(s) ? s < .1 ? 'danger' : 'warn' : 'good'}; });
@@ -1134,8 +1170,8 @@
     q = over ? q + h / tm : q * Math.exp(-h / 7);
     if (q >= 1) { q = 1; blown = true; arc = calm ? 0 : .55; refresh(); }
    } else if (!blown) q *= Math.exp(-dt / 7);
-   const base = flowing ? Math.min(.22, (amp / rating) ** 2 * .14) : 0;
-   warm = calm ? Math.max(q, base) : ease(warm, blown ? 0 : Math.max(q, base), dt, blown ? 1.1 : .12);
+   const base = flowing && !blown ? Math.min(.22, (amp / rating) ** 2 * .14) : 0;
+   warm = calm ? (blown ? 0 : Math.max(q, base)) : ease(warm, blown ? 0 : Math.max(q, base), dt, blown ? 1.1 : .12);
    // Heat fills the neck from its centre outwards.
    A(R.hot, 'x', (180 - 14 * warm).toFixed(1));
    A(R.hot, 'width', (28 * warm).toFixed(1));
@@ -1164,13 +1200,12 @@
     if (cur !== state) { state = cur; tip.set(...t.tip[blown ? tm < .003 ? 'short' : 'blown' : over ? tm < .003 ? 'short' : 'heat' : 'hold']); }
     const line = t.say[cur];
     say(typeof line === 'function' ? line(fx(amp / rating), dur(tm)) : line, {hold: 'good', heat: 'warn', blown: 'danger'}[cur]);
-    W(R.pl, over && !blown ? (ctx.ko ? '남은 ' + dur(s) : dur(s) + ' left') : '');
+    W(R.pl, over && !blown ? (ctx.ko ? '열 등가 ' + dur(s) : 'tₑq ' + dur(s)) : '');
     W(R.stat, flowing && slow < 1 ? t.slow : '');
     kpi.set(0, fx(amp / rating) + '×');
     kpi.set(1, over ? dur(tm) : t.never);
     kpi.set(2, Math.round(q * 100) + '%');
     kpi.set(3, t[cur], cur === 'blown' ? 'danger' : cur === 'heat' ? 'warn' : cur === 'hold' ? 'good' : '');
-    table.update(rows());
    }
    return flowing || arc > 0 || warm > .01 || (!blown && q > .004);
   }
@@ -1215,7 +1250,7 @@
     none: ['Current is flowing. Why does neither device act?', 'Both the fuse and the breaker operate only above 1.1× their rating. Raise the current further.']}
   }
  }, (ctx, t, ui, phys) => {
-  const say = teller(ui), p = 'pl17_', TX = 68, TW = 254, RUN = 1.7;
+  const say = teller(ui), p = window.EV_SVG_KIT.uid('pl17_'), TX = 68, TW = 254, RUN = 1.7;
   let sit = 1, amp = 100, brk = 63, fuse = 50, k = 1, r = null, bend = 0, slam = 0, open = 0, arc = 0, melted = 0;
   const pos = s => TX + TW * clamp((log10(s) + 3) / 5, 0, 1);   // 1 ms to 100 s
   const plates = bx(46, 82, 52, 46, {q: 2, c: 'wire', w: 1}) + [52, 62, 72, 82, 92].map(x => bx(x - 1.2, 86, 2.4, 38, {f: 'fill', c: 'sub', w: .8})).join('');
@@ -1234,7 +1269,7 @@
    ln('', 'sub', 4, {r: 'bi1', raw: 1, s: 'stroke-linecap:butt;'}) + ln('', 'fill', 4, {r: 'bi2', raw: 1, s: 'stroke-linecap:butt;'}) + tx(126, 178, t.bi, {c: 'sub', t: 'end'}) +
    gp(bx(186, 60, 20, 13, {q: 2, f: 'fill', c: 'ink', w: 1}), {r: 'handle'}) +
    // ---- where each device sits ----
-   ln('M236 18V170', 'wire', 2.4) + dots('flow', 'M236 14V170', 'ink', 4.6) + ci(236, 14, 4, {f: 'card', c: 'ink', w: 2}) + tx(248, 18, '48 V', {t: 'start', b: 600}) +
+   ln('M236 18V170', 'wire', 2.4, {raw:1}) + dots('flow', 'M236 14V170', 'ink', 4.6) + ci(236, 14, 4, {f: 'card', c: 'ink', w: 2}) + tx(248, 18, '48 V', {t: 'start', b: 600}) +
    bx(225, 34, 22, 26, {q: 4, f: 'card', c: 'ink', w: 1.6}) + ln('M236 38V56', 'ink', 2.6, {r: 'mB'}) + tx(254, 51, '', {r: 'lB', t: 'start', b: 600}) +
    ln('M236 78H330V86', 'danger', 2.4, {r: 'fU'}) + fl('M322 86H338L330 97Z', 'danger', {r: 'fU2'}) + tx(286, 73, t.up, {r: 'tU', c: 'danger'}) +
    bx(228, 98, 16, 28, {q: 4, f: 'card', c: 'ink', w: 1.6}) + ln('M236 100V124', 'ink', 1.6, {r: 'mF'}) + ln('M232 108L240 116M240 108L232 116', 'danger', 2.2, {r: 'xF', s: HIDE}) + tx(254, 116, '', {r: 'lF', t: 'start', b: 600}) +
@@ -1250,6 +1285,40 @@
   const segs = ui.row(ctx.side, 'plSegs');
   ui.seg(segs, {label: t.brkR, options: [20, 40, 63].map(v => ({v, text: v + ' A'})), value: brk, onChange: v => { brk = +v; start(); }});
   ui.seg(segs, {label: t.fuseR, options: [30, 50, 80].map(v => ({v, text: v + ' A'})), value: fuse, onChange: v => { fuse = +v; start(); }});
+  // Cold-start predictions share the exact trip calculation used by the race above.
+  const chart = document.createElement('div');
+  chart.className = 'evCharacteristic';
+  const gx = a => 46 + 292 * Math.log(a / 20) / Math.log(30);
+  const gy = s => 111 - 18 * (3 + log10(clamp(s, .001, 100)));
+  const title = ctx.ko ? '전류와 차단 시간' : 'Current vs. clearing time';
+  chart.innerHTML = '<svg class="plSvg" viewBox="0 0 360 136" role="img" aria-label="'+title+'">' +
+   tx(110, 13, '━ '+t.brk, {c:'info'}) + tx(247, 13, '┄ '+t.fuse, {c:'warn'}) +
+   [100,1,.01,.001].map(s=>ln('M46 '+gy(s)+'H338','ln2',1)+tx(41,gy(s)+4,s>=1?s+' s':s*1000+' ms',{t:'end',c:'sub'})).join('') +
+   [20,50,100,200,600].map(a=>ln('M'+gx(a)+' 21V111','ln2',1)+tx(gx(a),129,a+' A',{c:'sub'})).join('') +
+   ln('','sub',1,{r:'probe',s:'stroke-dasharray:2 3;'}) +
+   ['mcb','fuse'].map((key,i)=>ln('',i?'warn':'info',1.5,{r:key,s:i?'stroke-dasharray:5 3;':''})+
+    ci(0,0,i?3:5,{r:key+'Point',f:i?'warn':'card',c:i?'warn':'info',w:1.5})).join('')+'</svg>';
+  ctx.side.append(chart);
+  protectionNote(ctx);
+  const plot = Object.fromEntries([...chart.querySelectorAll('[data-r]')].map(n=>[n.dataset.r,n]));
+  function plotTrip(q,current) {
+   const x=gx(current).toFixed(2);
+   A(plot.probe,'d','M'+x+' 21V111');
+   const point=phys.fuseTrip({...q,currentA:current});
+   for(const key of ['mcb','fuse']){
+    const field=key+'TimeS', time=point[field], marker=plot[key+'Point'];
+    let path='';
+    const samples=Array.from({length:151},(_,i)=>20*30**(i/150));
+    if(key==='mcb') samples.push(brk*5-.001,brk*5);
+    for(const a of samples.sort((a,b)=>a-b)){
+     const seconds=phys.fuseTrip({...q,currentA:a})[field];
+     if(seconds!==null)path+=(path?'L':'M')+gx(a).toFixed(2)+' '+gy(seconds).toFixed(2);
+    }
+    A(plot[key],'d',path);
+    show(marker,time!==null);
+    if(time!==null){A(marker,'cx',x);A(marker,'cy',gy(time).toFixed(2));}
+   }
+  }
   const table = ui.compare(ctx.side, t.cap, [{label: t.brk, desc: '', val: '', active: false, tone: ''}, {label: t.fuse, desc: '', val: '', active: false, tone: ''}]);
   const tip = ui.insight(ctx.side, ...t.tip.none);
   ui.clips(ctx.side, [{key: 'fault_fuse', cap: t.sOpt[1]}, {key: 'fault_tb2', cap: t.sOpt[2]}]);
@@ -1264,6 +1333,7 @@
    const m = phys.mcbTrip(q);
    const tB = lim(m.mcbTimeS), tF = sit === 2 ? Infinity : lim(m.fuseTimeS), end = Math.min(tB, tF);
    r = {a: sit ? m.shortA : amp, tB, tF, end, mode: m.tripMode, win: end === Infinity ? 'none' : tF < tB ? 'fuse' : 'mcb'};
+   plotTrip(q,r.a);
    k = ctx.still() ? 1 : 0;
    bend = slam = open = arc = melted = 0;
    for (const [n, s] of [['B', tB], ['F', tF]]) { show(R['g' + n], s < Infinity); A(R['g' + n], 'transform', 'translate(' + pos(Math.min(100, s)).toFixed(1) + ' 0)'); }
@@ -1324,7 +1394,7 @@
    pen(R.flow, sit ? 'danger' : r.end < Infinity ? 'warn' : 'ink');
    const busy = flow(cleared ? 0 : Math.min(40, r.a / 8), dt);
    if (slider.btn) slider.btn.classList.toggle('hot', cleared);
-   return !done || arc > 0 || busy || r.win === 'none' || Math.abs(open - (byMcb ? 1 : 0)) > .01;
+   return !done || arc > 0 || busy || (!calm && r.win === 'none') || Math.abs(open - (byMcb ? 1 : 0)) > .01;
   }
   start();
   return () => loop.stop();
@@ -1361,7 +1431,7 @@
     22: ['What if signal wire carries main power?', 'The insulation melts. The wire’s resistance lowers the fault current and delays clearing, and meanwhile heat builds up in the thin copper.']}
   }
  }, (ctx, t, ui, phys) => {
-  const say = teller(ui), p = 'pl18_', GAUGE = [10, 16, 22], MM = {10: 2.588, 16: 1.291, 22: .644}, PX = 25, CX = {10: 72, 16: 190, 22: 296}, CY = 200, RUN = 1.5;
+  const say = teller(ui), p = window.EV_SVG_KIT.uid('pl18_'), GAUGE = [10, 16, 22], MM = {10: 2.588, 16: 1.291, 22: .644}, PX = 25, CX = {10: 72, 16: 190, 22: 296}, CY = 200, RUN = 1.5;
   let loc = 0, awg = 10, len = 1.2, k = 1, live = false, r = null;
   const calc = g => phys.shortAwg({batteryV: 48, faultLoc: loc ? 'downstream' : 'upstream', awg: g, lengthM: len});
   const rise = s => num(s.tempRiseCPerS) * num(s.clearMs) / 1000;
@@ -1496,7 +1566,7 @@
     ox: ['Why does oxidized copper run hotter?', 'Copper oxide conducts poorly. Covered points carry no current, so the heat concentrates in the ones that remain.']}
   }
  }, (ctx, t, ui, phys) => {
-  const p = 'pl19_', SPOT = [0, 1, 2, 3, 4, 5, 6, 7], TYPE = ['xt90', 'ring', 'bare', 'loose'], TOUCH = [8, 6, 2, 1], ORDER = [3, 6, 1, 4, 0, 7, 2, 5];
+  const p = window.EV_SVG_KIT.uid('pl19_'), SPOT = [0, 1, 2, 3, 4, 5, 6, 7], TYPE = ['xt90', 'ring', 'bare', 'loose'], TOUCH = [8, 6, 2, 1], ORDER = [3, 6, 1, 4, 0, 7, 2, 5];
   const model = phys.contactLug || contactLug, say = teller(ui), SX = i => 201 + i * 19.4, X = c => 20 + 320 * clamp((c - 25) / 225, 0, 1);
   let type = 0, ox = 0, amp = 30, r = null, temp = 25, spots = [];
   const calc = i => model({currentA: amp, termType: TYPE[i], oxidized: !!ox});
@@ -1631,7 +1701,7 @@
    clip: ['The 12 GND slots of TB8', 'Turn signals and hazard']
   }
  }, (ctx, t, ui, phys) => {
-  const p = 'pl20_', say = teller(ui), KEYS = ['head', 'left', 'right', 'aux'], CX = [54, 138, 222, 306], ST = ['none', 'oneOpen', 'commonOpen'], on = [1, 1, 1, 1], model = phys.commonBusbar || commonBusbar;
+  const p = window.EV_SVG_KIT.uid('pl20_'), say = teller(ui), KEYS = ['head', 'left', 'right', 'aux'], CX = [54, 138, 222, 306], ST = ['none', 'oneOpen', 'commonOpen'], on = [1, 1, 1, 1], model = phys.commonBusbar || commonBusbar;
   let st = 0, r = null;
   const calc = s => model({fault: ST[s], headOn: !!on[0], leftOn: !!on[1], rightOn: !!on[2], auxOn: !!on[3]});
   const RET = 'M166 212V264', slot = i => 26 + 28 * i;   // branch and return wires land on slot centres

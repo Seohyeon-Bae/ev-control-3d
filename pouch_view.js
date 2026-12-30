@@ -108,8 +108,30 @@ const CELL={floor:[0,0,2048],carpet:[2048,0,1024],sofa:[3072,0,1024],panel:[2048
 // surface: relief, shine of the highlight, metal
 const FEEL={floor:[.8,.55,0],carpet:[1.5,0,0],sofa:[1.36,.68,0],panel:[1.24,.53,0],plaster:[.8,.03,0],cabinet:[1,.45,0],gclock:[1,.5,0],wood:[.7,.5,0],brick:[1.2,.03,0],marble:[.5,.5,0],bark:[1.3,0,0],velvet:[1.35,.14,0],clock:[1,.6,0],frame:[1,.5,.8],canvas:[1,.15,0],brass1:[1,.9,1],brass2:[1,.9,1],candle:[.6,.25,0],table:[1,.6,0],iron:[.6,.4,0],brass:[.4,.9,1],wicker:[1,.15,0],glow:[0,0,0],dusk:[0,0,0],fire:[0,0,0]};
 async function hall(gl,coarse,dead){
+ const waitTxt=dlg?.querySelector('.pvWait span:last-child');
+ const setWait=msg=>{if(waitTxt&&!dead())waitTxt.textContent=msg};
+ const ko=typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
  const load=async s=>{const i=new Image();i.src=s;await i.decode();return i;},[A,N]=await Promise.all([load(POUCH_ROOM[0]),load(POUCH_ROOM[1])]);if(dead())return null;
- const s=atob(POUCH_ROOM[2].slice(POUCH_ROOM[2].indexOf(',')+1)),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);
+ let b;
+ if(POUCH_ROOM[2].startsWith('data:')){const s=atob(POUCH_ROOM[2].slice(POUCH_ROOM[2].indexOf(',')+1));b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);}
+ else{
+  setWait(ko?'공구 파우치 불러오는 중…':'Loading tool roll…');
+  const r=await fetch(POUCH_ROOM[2]);if(!r.ok)throw new Error('Pouch room load failed: '+r.status);
+  const total=+(r.headers.get('content-length')||0);
+  if(r.body&&r.body.getReader&&total>0){
+   const rd=r.body.getReader(),cs=[];let got=0,lt=0;
+   for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    if(dead()){rd.cancel().catch(()=>{});return null;}
+    cs.push(value);got+=value.byteLength;
+    const now=performance.now();
+    if(now-lt>80||got>=total){lt=now;const pct=Math.min(100,Math.round(got/total*100));setWait(ko?`공구 파우치 불러오는 중… ${pct}%`:`Loading tool roll… ${pct}%`);}
+   }
+   b=new Uint8Array(got);let o=0;for(const c of cs){b.set(c,o);o+=c.byteLength;}
+  }else{b=new Uint8Array(await r.arrayBuffer());}
+  if(dead())return null;
+  setWait(ko?'장면 구성 중…':'Preparing scene…');
+ }
  const len=new Uint32Array(b.buffer,0,1)[0],R=JSON.parse(new TextDecoder().decode(b.subarray(4,4+len))),at=4+len,k=coarse?.5:1,an=Math.min(8,gl.capabilities.getMaxAnisotropy());
  const slice=(img,c,q,srgb)=>{const n=Math.round(c[2]*q*k),v=document.createElement('canvas');v.width=v.height=n;v.getContext('2d').drawImage(img,c[0]*q,c[1]*q,c[2]*q,c[2]*q,0,0,n,n);const t=new T.CanvasTexture(v);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=an;if(srgb)t.colorSpace=T.SRGBColorSpace;return t;};
  const o=new T.Group(),side={},mats={};
