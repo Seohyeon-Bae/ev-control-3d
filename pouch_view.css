@@ -24,11 +24,8 @@
 #pouchView .pvCam button{min-width:32px}
 }
 .pvTip{background:rgba(18,19,22,0.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:5px 9px;color:rgb(237,240,244);box-shadow:rgba(0,0,0,0.38) 0px 6px 18px}
-#pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(208,213,221) 0px -1.5px inset;color:rgb(242,244,247)}
 #pouchView .pvCam button:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:-4px}
-#pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(207,212,220) 0px -1.5px inset;color:rgb(242,244,247)}
 #pouchView button:active{background:var(--raise);color:var(--t1)}
-#pouchView .pvCam button:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:-4px}
 @media (pointer:coarse){
 #pouchView .pvCam button{min-height:44px}
 #pouchView button{min-height:44px}
@@ -84,8 +81,8 @@
 #pouchView .pvCam button svg{width:18px;height:18px;margin:0px;opacity:0.9;transition:transform .16s cubic-bezier(.16,1,.3,1),opacity .15s var(--ease)}
 #pouchView .pvCam button:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.1);color:rgb(255,255,255)}
 #pouchView .pvCam button:hover svg{opacity:1}
-#pouchView .pvCam .pvOrbit[aria-pressed="true"]{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.2);color:rgb(255,255,255);box-shadow:rgba(255,255,255,0.14) 0px 1px 0px inset,rgba(0,0,0,0.32) 0px 3px 10px}
-#pouchView .pvCam .pvOrbit[aria-pressed="true"]:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.28)}
+#pouchView .pvCam button.iconButton.pvOrbit[aria-pressed="true"]{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.2);color:rgb(255,255,255);box-shadow:rgba(255,255,255,0.14) 0px 1px 0px inset,rgba(0,0,0,0.32) 0px 3px 10px}
+#pouchView .pvCam button.iconButton.pvOrbit[aria-pressed="true"]:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.28)}
 @media (max-width:740px), (max-height:520px){
 #pouchView .pvCam{width:42px;padding:3px;gap:4px;border-radius:12px}
 #pouchView .pvCam > div:first-child{border-radius:9px}
@@ -128,11 +125,8 @@ html.themeLight #pouchView .pvCam button{color:rgb(75,85,101);background:none}
 html.themeLight #pouchView .pvCam button[aria-pressed="true"]{color:rgb(20,24,33);background:rgb(255,255,255)}
 }
 html.themeLight .pvTip{background:rgba(246,247,250,0.94);border-color:rgba(15,23,42,0.125);color:rgb(20,24,33);box-shadow:rgba(15,23,42,0.082) 0px 6px 18px}
-html.themeLight #pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(15,23,42) 0px -1.5px inset;color:rgb(20,24,33)}
 html.themeLight #pouchView .pvCam button:focus-visible{outline-color:rgb(28,34,48)}
-html.themeLight #pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(15,23,42) 0px -1.5px inset;color:rgb(20,24,33)}
 html.themeLight #pouchView button:active{background:var(--raise);color:var(--t1)}
-html.themeLight #pouchView .pvCam button:focus-visible{outline-color:rgb(28,34,48)}
 html.themeLight #pouchView .pvCam > div{background:rgba(246,247,250,0.94);border-color:var(--line)}
 html.themeLight #pouchView .pvCam button{color:rgb(43,51,68);background:none;box-shadow:none}
 html.themeLight #pouchView .pvCam button + button{border-top-color:var(--line)}
@@ -157,8 +151,8 @@ html.themeLight #pouchView .pvCam > div:first-child{background:rgba(231,235,241,
 html.themeLight #pouchView .pvCam button{border-color:transparent;color:rgb(75,85,101)}
 html.themeLight #pouchView .pvCam .iconOnly{color:rgb(43,51,68)}
 html.themeLight #pouchView .pvCam button:hover{background:rgba(15,23,42,0.055);border-color:rgba(15,23,42,0.106);color:rgb(20,24,33)}
-html.themeLight #pouchView .pvCam .pvOrbit[aria-pressed="true"]{background:rgb(255,255,255);border-color:rgba(15,23,42,0.21);color:rgb(20,24,33);box-shadow:rgba(255,255,255,0.7) 0px 1px 0px inset,rgba(15,23,42,0.07) 0px 3px 10px}
-html.themeLight #pouchView .pvCam .pvOrbit[aria-pressed="true"]:hover{background:rgb(255,255,255);border-color:rgba(15,23,42,0.294)}
+html.themeLight #pouchView .pvCam button.iconButton.pvOrbit[aria-pressed="true"]{background:rgb(255,255,255);border-color:rgba(15,23,42,0.21);color:rgb(20,24,33);box-shadow:rgba(255,255,255,0.7) 0px 1px 0px inset,rgba(15,23,42,0.07) 0px 3px 10px}
+html.themeLight #pouchView .pvCam button.iconButton.pvOrbit[aria-pressed="true"]:hover{background:rgb(255,255,255);border-color:rgba(15,23,42,0.294)}
 html.themeLight #pouchView::backdrop{background:rgba(30,41,59,0.32)}
 html.themeLight:is(.mPort, .mLand) #pouchView .pvCam{background:rgb(255,255,255) !important;border-color:rgba(15,23,42,0.125) !important;box-shadow:rgba(15,23,42,0.1) 0px 3px 12px !important}
 html.themeLight:is(.mPort, .mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn){border-color:transparent !important;background:none !important;color:rgb(43,51,68) !important;box-shadow:none !important}
