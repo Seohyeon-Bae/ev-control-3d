@@ -1,0 +1,309 @@
+/* Separate screen of the tool roll. The window, its header, the tab row, the camera buttons and the tip follow the catalog
+   window and the main view rule by rule (same values, same order), so both themes and every screen size look alike. */
+.pvTip{position:absolute;display:none;background:var(--page);border-radius:2px;padding:4px 8px;pointer-events:none;font-size:12px;z-index:4}
+#pouchView .spread{position:sticky;top:0px;background:var(--card);padding:16px 0px;z-index:1}
+#pouchView .spread > button{border:1px solid var(--line2);min-width:72px}
+#pouchView .pvCam button{transition:color 0.14s,background-color 0.14s}
+#pouchView .pvCam button{flex:0 0 auto;height:auto;border-radius:0px}
+@media (max-width:740px){
+#pouchView .pvCam button{flex:1 0 auto;padding:0px 10px}
+}
+@media (max-width:600px){
+#pouchView .pvCam :is(.pvHome, .pvOrbit){font-size:0px;gap:0px;justify-content:center}
+#pouchView .pvCam button{flex:1 1 0px;min-width:40px;padding:0px 6px}
+#pouchView .pvCam button svg{margin:0px}
+}
+@media (max-width:740px), (max-height:520px){
+#pouchView .pvCam :is(.pvHome, .pvOrbit){font-size:0px;gap:0px;justify-content:center}
+#pouchView .pvCam button{flex:1 1 0px;min-width:36px;padding:0px 4px;color:rgb(183,190,199);background:none}
+#pouchView .pvCam button svg{margin:0px}
+#pouchView .pvCam button[aria-pressed="true"]{color:rgb(247,250,252);background:rgba(255,255,255,0.04)}
+#pouchView .pvCam button:active{opacity:0.78}
+}
+@media (min-width:640px) and (max-height:520px){
+#pouchView .pvCam button{min-width:32px}
+}
+.pvTip{background:rgba(18,19,22,0.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:5px 9px;color:rgb(237,240,244);box-shadow:rgba(0,0,0,0.38) 0px 6px 18px}
+#pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(208,213,221) 0px -1.5px inset;color:rgb(242,244,247)}
+#pouchView .pvCam button:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:-4px}
+#pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(207,212,220) 0px -1.5px inset;color:rgb(242,244,247)}
+#pouchView button:active{background:var(--raise);color:var(--t1)}
+#pouchView .pvCam button:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:-4px}
+@media (pointer:coarse){
+#pouchView .pvCam button{min-height:44px}
+#pouchView button{min-height:44px}
+}
+@media (max-height:520px){
+#pouchView .spread{padding:10px 0px}
+}
+#pouchView .pvCam{position:absolute;right:10px;bottom:calc(100% + 10px);z-index:4;display:flex;flex-direction:column;gap:8px;width:64px}
+#pouchView .pvCam > div{display:flex;flex-direction:column;background:rgba(18,19,22,0.93);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#pouchView .pvCam button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0px;min-height:0px;height:48px;padding:0px;color:rgb(201,206,214);background:none;font-size:11px;line-height:1.1;box-shadow:none}
+#pouchView .pvCam .iconOnly{height:34px}
+#pouchView .pvCam button + button{border-top:1px solid var(--line)}
+#pouchView .pvCam button svg{width:18px;height:18px;margin:0px}
+#pouchView .pvCam button:hover{background:rgba(255,255,255,0.08);color:rgb(242,244,247)}
+#pouchView .pvCam button[aria-pressed="true"]{background:rgb(232,234,237);color:rgb(23,25,28);box-shadow:none}
+@media (max-width:740px), (max-height:520px){
+#pouchView .pvCam{right:8px;bottom:calc(100% + 8px);width:40px;gap:6px}
+#pouchView .pvCam button,#pouchView .pvCam .iconOnly{height:38px;font-size:0px;gap:0px}
+}
+@media (max-height:520px){
+#pouchView .pvCam button,#pouchView .pvCam .iconOnly{height:33px}
+}
+#pouchView .pvCam{gap:8px;right:12px;bottom:calc(100% + 12px)}
+#pouchView .pvCam > div{background:var(--glass-bg);backdrop-filter:blur(12px);border:1px solid var(--glass-bd);border-radius:10px;box-shadow:var(--glass-sh)}
+#pouchView .pvCam button{color:rgb(201,207,216);transition:background-color .13s var(--ease),color .13s var(--ease)}
+#pouchView .pvCam button + button{border-top:1px solid var(--hairline)}
+#pouchView .pvCam button:hover{background:rgba(255,255,255,0.1);color:rgb(255,255,255)}
+#pouchView .pvCam button[aria-pressed="true"]{background:rgb(238,240,244);color:rgb(20,21,24)}
+#pouchView .spread{background:rgb(20,21,25);padding:16px 0px 12px;border-bottom:1px solid var(--hairline);margin-bottom:14px}
+#pouchView .spread h2{font-size:16px;font-weight:650;letter-spacing:-0.01em}
+#pouchView .spread > button{height:32px;min-width:64px;padding:0px 12px;border-radius:7px;font-size:12.5px;font-weight:500;background:rgba(255,255,255,0.06);border:1px solid var(--hairline);color:rgb(207,212,220)}
+#pouchView .spread > button:hover{background:rgba(255,255,255,0.13);border-color:var(--hairline-hi);color:rgb(255,255,255)}
+#pouchView > .spread{position:static;flex:0 0 auto;margin:0px;padding:11px 18px;gap:12px;background:rgba(19,20,25,0.98);border-bottom:1px solid var(--hairline);display:flex;align-items:center}
+#pouchView > .spread h2{font-size:15.5px;font-weight:650;letter-spacing:-0.015em;color:rgb(245,246,249);flex:0 0 auto}
+#pouchView > .spread > button:not(.catHdrPdf){flex:0 0 auto;height:32px;min-width:60px;padding:0px 12px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid var(--hairline);color:rgb(207,212,221)}
+#pouchView > .spread > button:not(.catHdrPdf):hover{background:rgba(255,255,255,0.13);border-color:var(--hairline-hi);color:rgb(255,255,255)}
+@media (max-width:740px){
+#pouchView > .spread{flex-wrap:wrap;padding:10px 12px 9px;gap:8px}
+#pouchView > .spread h2{margin-right:auto}
+}
+.pvTip{background:rgba(16,17,22,0.92);color:rgb(238,241,246);border:1px solid rgba(255,255,255,0.13);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:520;box-shadow:rgba(0,0,0,0.46) 0px 6px 18px;backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){
+#pouchView button:active{transform:none !important}
+}
+#pouchView .pvCam{gap:5px;width:62px;padding:4px;border-radius:16px;overflow:visible;background:linear-gradient(rgba(25,27,34,0.95),rgba(14,15,20,0.96));border:1px solid rgba(255,255,255,0.14);box-shadow:rgba(0,0,0,0.52) 0px 14px 36px,rgba(255,255,255,0.09) 0px 1px 0px inset}
+#pouchView .pvCam > div{background:none;backdrop-filter:none;border:0px;border-radius:0px;box-shadow:none;overflow:visible}
+#pouchView .pvCam > div:first-child{padding:2px;gap:2px;border-radius:11px;background:rgba(8,9,13,0.66);border:1px solid rgba(255,255,255,0.075);box-shadow:rgba(0,0,0,0.45) 0px 1px 2px inset}
+#pouchView .pvCam > div + div{border-top:0px;gap:3px}
+#pouchView .pvCam button{height:44px;border-radius:10px;border:1px solid transparent;gap:3px;padding:0px 2px;font:560 9.5px/1.1 var(--ui-font);letter-spacing:0.01em;color:rgb(164,172,185);transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),box-shadow .16s var(--ease)}
+#pouchView .pvCam button + button{border-top:0px}
+#pouchView .pvCam .iconOnly{height:29px;border-radius:8px;color:rgb(207,213,224)}
+#pouchView .pvCam .iconOnly svg{width:15px;height:15px}
+#pouchView .pvCam button svg{width:18px;height:18px;margin:0px;opacity:0.9;transition:transform .16s cubic-bezier(.16,1,.3,1),opacity .15s var(--ease)}
+#pouchView .pvCam button:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.1);color:rgb(255,255,255)}
+#pouchView .pvCam button:hover svg{opacity:1}
+#pouchView .pvCam .pvOrbit[aria-pressed="true"]{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.2);color:rgb(255,255,255);box-shadow:rgba(255,255,255,0.14) 0px 1px 0px inset,rgba(0,0,0,0.32) 0px 3px 10px}
+#pouchView .pvCam .pvOrbit[aria-pressed="true"]:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.28)}
+@media (max-width:740px), (max-height:520px){
+#pouchView .pvCam{width:42px;padding:3px;gap:4px;border-radius:12px}
+#pouchView .pvCam > div:first-child{border-radius:9px}
+#pouchView .pvCam button{height:36px;border-radius:8px}
+#pouchView .pvCam .iconOnly{height:28px;border-radius:7px}
+}
+#pouchView{contain:layout paint;will-change:transform,opacity;opacity:0;transform:translate3d(0px,12px,0px) scale(0.976);transition:opacity 0.17s cubic-bezier(0.4,0,1,1),transform 0.17s cubic-bezier(0.4,0,1,1)}
+#pouchView.is-visible{opacity:1;transform:translate3d(0px,0px,0px) scale(1);transition:opacity 0.24s cubic-bezier(0.16,1,0.3,1),transform 0.26s cubic-bezier(0.16,1,0.3,1)}
+#pouchView.is-closing{pointer-events:none}
+#pouchView::backdrop{background:rgba(7,8,11,0.74);backdrop-filter:none;opacity:0;transition:opacity 0.17s cubic-bezier(0.4,0,1,1)}
+#pouchView.is-visible::backdrop{opacity:1;transition:opacity 0.22s cubic-bezier(0.16,1,0.3,1)}
+.pvTip{animation:0.14s cubic-bezier(0.16,1,0.3,1) 0s 1 normal both running panelReveal}
+#pouchView .pvCam button svg{transition:transform .16s cubic-bezier(.16,1,.3,1),stroke .16s var(--ease),opacity .16s var(--ease)}
+#pouchView .pvCam button{transition:background-color .16s var(--ease),color .16s var(--ease),box-shadow .18s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+#pouchView{opacity:1 !important;transform:none !important;transition:none !important}
+#pouchView::backdrop{opacity:1 !important;transition:none !important}
+.pvTip{animation:auto ease 0s 1 normal none running none !important;transition:none !important}
+}
+@media (max-width:740px){
+#pouchView .pvCam{width:42px !important;right:6px !important;bottom:56px !important;padding:3px !important;gap:3px !important;border-radius:11px !important}
+#pouchView .pvCam button{height:34px !important;min-height:34px !important;border-radius:8px !important}
+#pouchView .pvCam button svg{width:16px !important;height:16px !important}
+}
+#pouchView.is-visible{transition:opacity 0.28s ease-out,transform 0.38s cubic-bezier(0.3,0.7,0.1,1)}
+#pouchView.is-visible::backdrop{transition:opacity 0.3s ease-out}
+.pvTip{backdrop-filter:none !important}
+#pouchView{opacity:0;transform:translate3d(0px,8px,0px);transition:opacity 0.15s ease-out,transform 0.15s ease-out}
+#pouchView.is-visible{opacity:1;transform:translate3d(0px,0px,0px);transition:opacity 0.2s ease-out,transform 0.24s cubic-bezier(0.25,0.8,0.25,1)}
+#pouchView::backdrop{transition:opacity 0.15s ease-out}
+#pouchView.is-visible::backdrop{transition:opacity 0.2s ease-out}
+@media (prefers-reduced-motion:reduce){
+#pouchView,#pouchView::backdrop{animation:auto ease 0s 1 normal none running none !important;transition:none !important}
+}
+html.themeLight .pvTip{background:var(--page)}
+html.themeLight #pouchView .spread{background:var(--card)}
+html.themeLight #pouchView .spread > button{border-color:var(--line2)}
+@media (max-width:740px), (max-height:520px){
+html.themeLight #pouchView .pvCam button{color:rgb(75,85,101);background:none}
+html.themeLight #pouchView .pvCam button[aria-pressed="true"]{color:rgb(20,24,33);background:rgb(255,255,255)}
+}
+html.themeLight .pvTip{background:rgba(246,247,250,0.94);border-color:rgba(15,23,42,0.125);color:rgb(20,24,33);box-shadow:rgba(15,23,42,0.082) 0px 6px 18px}
+html.themeLight #pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(15,23,42) 0px -1.5px inset;color:rgb(20,24,33)}
+html.themeLight #pouchView .pvCam button:focus-visible{outline-color:rgb(28,34,48)}
+html.themeLight #pouchView .pvCam button.iconButton[aria-pressed="true"]{box-shadow:rgb(15,23,42) 0px -1.5px inset;color:rgb(20,24,33)}
+html.themeLight #pouchView button:active{background:var(--raise);color:var(--t1)}
+html.themeLight #pouchView .pvCam button:focus-visible{outline-color:rgb(28,34,48)}
+html.themeLight #pouchView .pvCam > div{background:rgba(246,247,250,0.94);border-color:var(--line)}
+html.themeLight #pouchView .pvCam button{color:rgb(43,51,68);background:none;box-shadow:none}
+html.themeLight #pouchView .pvCam button + button{border-top-color:var(--line)}
+html.themeLight #pouchView .pvCam button:hover{background:rgba(15,23,42,0.047);color:rgb(20,24,33)}
+html.themeLight #pouchView .pvCam button[aria-pressed="true"]{background:rgb(28,34,48);color:rgb(255,255,255);box-shadow:none}
+html.themeLight #pouchView .pvCam > div{background:var(--glass-bg);border-color:var(--glass-bd);box-shadow:var(--glass-sh)}
+html.themeLight #pouchView .pvCam button{color:rgb(43,51,68)}
+html.themeLight #pouchView .pvCam button + button{border-top-color:var(--hairline)}
+html.themeLight #pouchView .pvCam button:hover{background:rgba(15,23,42,0.06);color:rgb(20,24,33)}
+html.themeLight #pouchView .pvCam button[aria-pressed="true"]{background:rgb(28,34,48);color:rgb(255,255,255)}
+html.themeLight #pouchView .spread{background:rgb(255,255,255);border-bottom-color:var(--hairline)}
+html.themeLight #pouchView .spread > button{background:rgba(15,23,42,0.035);border-color:var(--hairline);color:rgb(43,51,68)}
+html.themeLight #pouchView .spread > button:hover{background:rgba(15,23,42,0.08);border-color:var(--hairline-hi);color:rgb(20,24,33)}
+html.themeLight #pouchView > .spread{background:rgba(255,255,255,0.98);border-bottom-color:var(--hairline)}
+html.themeLight #pouchView > .spread h2{color:rgb(20,24,33)}
+html.themeLight #pouchView > .spread > button:not(.catHdrPdf){background:rgba(15,23,42,0.035);border-color:var(--hairline);color:rgb(43,51,68)}
+html.themeLight #pouchView > .spread > button:not(.catHdrPdf):hover{background:rgba(15,23,42,0.08);border-color:var(--hairline-hi);color:rgb(20,24,33)}
+html.themeLight .pvTip{background:rgba(246,247,250,0.94);color:rgb(20,24,33);border-color:rgba(15,23,42,0.137);box-shadow:rgba(15,23,42,0.1) 0px 6px 18px}
+html.themeLight #pouchView .pvCam{background:rgb(255,255,255);border-color:rgba(15,23,42,0.145);box-shadow:rgba(15,23,42,0.114) 0px 14px 36px,rgba(255,255,255,0.7) 0px 1px 0px inset}
+html.themeLight #pouchView .pvCam > div{background:none;box-shadow:none}
+html.themeLight #pouchView .pvCam > div:first-child{background:rgba(231,235,241,0.94);border-color:rgba(15,23,42,0.08);box-shadow:rgba(15,23,42,0.063) 0px 1px 2px inset}
+html.themeLight #pouchView .pvCam button{border-color:transparent;color:rgb(75,85,101)}
+html.themeLight #pouchView .pvCam .iconOnly{color:rgb(43,51,68)}
+html.themeLight #pouchView .pvCam button:hover{background:rgba(15,23,42,0.055);border-color:rgba(15,23,42,0.106);color:rgb(20,24,33)}
+html.themeLight #pouchView .pvCam .pvOrbit[aria-pressed="true"]{background:rgb(255,255,255);border-color:rgba(15,23,42,0.21);color:rgb(20,24,33);box-shadow:rgba(255,255,255,0.7) 0px 1px 0px inset,rgba(15,23,42,0.07) 0px 3px 10px}
+html.themeLight #pouchView .pvCam .pvOrbit[aria-pressed="true"]:hover{background:rgb(255,255,255);border-color:rgba(15,23,42,0.294)}
+html.themeLight #pouchView::backdrop{background:rgba(30,41,59,0.32)}
+html.themeLight:is(.mPort, .mLand) #pouchView .pvCam{background:rgb(255,255,255) !important;border-color:rgba(15,23,42,0.125) !important;box-shadow:rgba(15,23,42,0.1) 0px 3px 12px !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn){border-color:transparent !important;background:none !important;color:rgb(43,51,68) !important;box-shadow:none !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn)[aria-pressed="true"]{background:rgb(255,255,255) !important;border-color:rgba(15,23,42,0.17) !important;color:rgb(20,24,33) !important;box-shadow:none !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn) svg{fill:none;stroke:currentcolor}
+html.themeLight:is(.mPort, .mLand) #pouchView::backdrop{background:rgba(30,41,59,0.32) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView{background:rgb(246,247,250) !important;border-color:rgba(15,23,42,0.137) !important;box-shadow:rgba(15,23,42,0.15) 0px 20px 56px !important}
+html.themeLight:is(.mPort, .mLand) #pouchView > .spread{background:rgb(255,255,255) !important;border-bottom-color:rgba(15,23,42,0.094) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView > .spread h2{color:rgb(20,24,33) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView > .spread > button:last-child{background:rgba(15,23,42,0.043) !important;border-color:rgba(15,23,42,0.137) !important;color:rgb(20,24,33) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .catHdrPdf{background:rgb(255,255,255) !important;border-color:rgba(15,23,42,0.125) !important;color:rgb(20,24,33) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .catNav{background:rgb(231,235,241) !important;border-color:rgba(15,23,42,0.082) !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .catNavBtn{color:rgb(95,105,123) !important;border-color:transparent !important}
+html.themeLight:is(.mPort, .mLand) #pouchView .catNavBtn.active{background:rgb(255,255,255) !important;border-color:rgba(15,23,42,0.125) !important;color:rgb(20,24,33) !important}
+html:is(.mPort,.mLand) #pouchView .pvCam{inset:auto 8px 8px auto !important;flex-direction:row !important;align-items:center !important;gap:2px !important;padding:3px !important;height:38px !important;width:auto !important;max-width:calc(100% - 16px) !important;border-radius:999px !important;background:rgb(18,20,26) !important;border:1px solid rgba(255,255,255,0.12) !important;box-shadow:rgba(0,0,0,0.46) 0px 3px 12px !important;backdrop-filter:none !important}
+html:is(.mPort,.mLand) #pouchView .pvCam > div{display:contents !important}
+html:is(.mPort,.mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn){display:inline-flex !important;align-items:center !important;justify-content:center !important;width:31px !important;min-width:31px !important;height:32px !important;min-height:32px !important;padding:0px !important;margin:0px !important;border-radius:999px !important;border:1px solid transparent !important;background:none !important;color:rgb(207,213,223) !important;position:relative !important;flex:0 0 auto !important;font-size:0px !important;gap:0px !important;box-shadow:none !important}
+html:is(.mPort,.mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn)::after{content:"";position:absolute;inset:-6px -2px}
+html:is(.mPort,.mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn)[aria-pressed="true"]{background:rgb(37,41,52) !important;border-color:rgba(255,255,255,0.16) !important;color:rgb(255,255,255) !important;box-shadow:none !important}
+html:is(.mPort,.mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn) svg{fill:none;stroke:currentcolor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;width:16px !important;height:16px !important;flex:0 0 auto !important;margin:0px !important}
+html:is(.mPort,.mLand) #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn):active{transform:none !important}
+html:is(.mPort,.mLand) #pouchView::backdrop{background:rgba(6,7,10,0.76) !important}
+html:is(.mPort,.mLand) #pouchView{background:rgb(17,19,24) !important;border:1px solid rgba(255,255,255,0.13) !important;border-radius:13px !important;box-shadow:rgba(0,0,0,0.68) 0px 20px 56px !important}
+html:is(.mPort,.mLand) #pouchView > .spread{background:rgb(18,20,26) !important;border-bottom:1px solid rgba(255,255,255,0.09) !important;padding:9px 12px !important;gap:8px !important;min-height:46px !important;align-items:center !important}
+html:is(.mPort,.mLand) #pouchView > .spread h2{font-size:14.5px !important;font-weight:650 !important;letter-spacing:-0.015em !important;color:rgb(243,245,250) !important}
+html:is(.mPort,.mLand) #pouchView > .spread > button:last-child{height:30px !important;min-height:30px !important;min-width:0px !important;padding:0px 11px !important;border-radius:999px !important;font-size:11.5px !important;font-weight:580 !important;line-height:1 !important;white-space:nowrap !important;flex:0 0 auto !important;background:rgba(255,255,255,0.07) !important;border:1px solid rgba(255,255,255,0.13) !important;color:rgb(228,232,240) !important;position:relative !important}
+html:is(.mPort,.mLand) #pouchView > .spread > button:last-child::after{content:"";position:absolute;inset:-7px -4px}
+html:is(.mPort,.mLand) #pouchView .catHdrPdf{height:30px !important;min-height:30px !important;padding:0px 10px !important;border-radius:999px !important;font-size:11.5px !important;font-weight:580 !important;background:rgb(23,26,34) !important;border:1px solid rgba(255,255,255,0.12) !important;color:rgb(220,226,236) !important}
+html:is(.mPort,.mLand) #pouchView .catNav{background:rgb(11,12,16) !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:9px !important;padding:3px !important;gap:3px !important}
+html:is(.mPort,.mLand) #pouchView .catNavBtn{height:28px !important;min-height:28px !important;border-radius:7px !important;font-size:11.5px !important;font-weight:560 !important;color:rgb(142,149,163) !important;border:1px solid transparent !important}
+html:is(.mPort,.mLand) #pouchView .catNavBtn.active{background:rgb(34,37,47) !important;border-color:rgba(255,255,255,0.12) !important;color:rgb(255,255,255) !important;font-weight:620 !important}
+html.mLand #pouchView .pvCam{height:36px !important;padding:2px 3px !important}
+html.mLand #pouchView .pvCam :is(.pvOrbit, .pvHome, #mOptBtn){width:30px !important;min-width:30px !important;height:30px !important;min-height:30px !important}
+html.mLand #pouchView{max-height:calc(100dvh - 16px) !important}
+html.mLand #pouchView{height:calc(100dvh - 16px) !important;max-height:calc(100dvh - 16px) !important}
+/* ---- what only this window needs ---- */
+#pouchView{color:var(--t1)}
+#pouchView .pvStage{position:relative;flex:1 1 auto;min-height:0;background:#17110d;overflow:hidden}
+#pouchView canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#pouchView .pvCam{position:absolute;right:12px;bottom:12px;left:auto}
+#pouchView .pvCam svg,#pouchView .pvBack svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#pouchView .pvBack{cursor:pointer}
+#pouchView .pvBack:disabled{opacity:.42;cursor:default}
+#pouchView .pvTip{white-space:nowrap}
+#pouchView .pvWait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:550;color:#cfc4b8;pointer-events:none}
+#pouchView .pvWait[hidden]{display:none}
+#pouchView .pvWait{z-index:3;background:#0d0a08;transition:opacity .24s ease}
+#pouchView .pvWait.pvGone{opacity:0}
+@media (prefers-reduced-motion:reduce){#pouchView .pvWait{transition:none}}
+@keyframes pvSpin{to{transform:rotate(360deg)}}
+#pouchView .pvSpin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,0.20);border-top-color:#e8dfd4;animation:pvSpin .85s linear infinite}
+#pouchView .pvToast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 12px;border-radius:8px;background:#101217;border:1px solid rgba(255,255,255,0.13);box-shadow:0 4px 16px rgba(0,0,0,0.46);color:#eef1f6;font-size:12px;font-weight:540;white-space:nowrap;pointer-events:none}
+#pouchView .pvToast[hidden]{display:none}
+html.themeLight #pouchView .pvToast{background:#ffffff;border-color:rgba(15,23,42,0.13);box-shadow:0 4px 16px rgba(15,23,42,0.10);color:#141821}
+/* 3-step bespoke tool-roll icon detent pill */
+#pouchView .pvSeg{display:inline-flex;align-items:center;gap:0;padding:3px}
+#pouchView .pvSteps{display:inline-flex;align-items:center;gap:0}
+#pouchView .pvStep{display:inline-flex;align-items:center;gap:6px;padding:0 11px}
+#pouchView .pvStep svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+#pouchView .pvStep.active svg{opacity:1}
+#pouchView .pvLine{width:9px;height:1.5px;flex:none;background:rgba(255,255,255,0.14)}
+html.themeLight #pouchView .pvLine{background:rgba(15,23,42,0.15)}
+@media(max-width:740px){
+ #pouchView .pvSeg{order:3;width:100%;margin:0;padding:3px}
+ #pouchView .pvSteps{width:100%;justify-content:space-between}
+ #pouchView .pvStep{flex:1 1 0px;justify-content:center;padding:0 6px}
+}
+@media(max-height:430px){
+ #pouchView .pvSeg{order:0;width:auto;padding:2px 3px}
+ #pouchView .pvSteps{width:auto}
+ #pouchView .pvStep{flex:0 0 auto;padding:0 8px}
+}
+#pouchView{outline:none}
+/* On phones the main view hides its zoom buttons in the pill too: two fingers zoom */
+html:is(.mPort,.mLand) #pouchView .pvCam .iconOnly{display:none !important}
+/* On a phone the buttons keep the catalog's size; only the area that takes the finger is taller */
+html:is(.mPort,.mLand) #pouchView :is(.catNavBtn,.catHdrPdf,.pvClose){position:relative;overflow:visible !important}
+html:is(.mPort,.mLand) #pouchView :is(.catNavBtn,.catHdrPdf,.pvClose)::after{content:'';position:absolute;inset:-8px 0}
+/* Panel of the chosen tool, at the bottom: matches #socketDock's achromatic matte design system (no blur, no glow) */
+#pouchView .pvBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;gap:8px;width:min(404px,calc(100% - 176px));padding:9px 10px 10px;background:#101217;backdrop-filter:none;border:1px solid rgba(255,255,255,0.11);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.46);overflow:visible}
+#pouchView .pvBar[hidden],#pouchView .pvDial[hidden]{display:none}
+#pouchView .pvBarHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0px 1px 0px 3px}
+#pouchView .pvBar b{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:-0.01em;color:rgb(242,244,248);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pouchView .pvBar b::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#e4e8f0;box-shadow:none}
+#pouchView .pvBar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:0px;min-height:0px;margin:0;padding:0px 12px;border:1px solid rgba(255,255,255,0.11);border-radius:8px;background:rgba(255,255,255,0.045);box-shadow:none;color:rgb(209,214,224);font-size:12px;font-weight:560;white-space:nowrap;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .10s var(--ease);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#pouchView .pvBar .pvDone{height:28px;padding:0px 9px;border-radius:8px;font-size:11.5px;font-weight:560;background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.12);color:rgb(205,211,221)}
+#pouchView .pvBar .pvDone svg{width:13px;height:13px;stroke-width:1.85}
+#pouchView .pvDial{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;align-items:center;gap:10px;margin:0;padding:6px 11px;border-radius:8px;background:#161921;border:1px solid rgba(255,255,255,0.075);font-size:11.5px;font-weight:520;color:rgb(184,191,203)}
+#pouchView .pvDial output{text-align:right;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;color:rgb(238,241,246)}
+#pouchView .pvDial input{width:100%;height:22px;min-height:0;margin:0;padding:0;background:transparent;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:none;--p:0%}
+#pouchView .pvDial input::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,#d4dbe6 var(--p),#242834 var(--p))}
+#pouchView .pvDial input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#f2f4f8;border:1px solid rgba(0,0,0,.45);margin-top:-4.5px;box-shadow:0 1px 3px rgba(0,0,0,.42);transition:transform .12s var(--ease)}
+#pouchView .pvDial input::-moz-range-track{height:4px;border-radius:999px;background:#242834;border:0}
+#pouchView .pvDial input::-moz-range-progress{height:4px;border-radius:999px;background:#d4dbe6}
+#pouchView .pvDial input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#f2f4f8;border:1px solid rgba(0,0,0,.45);box-shadow:0 1px 3px rgba(0,0,0,.42)}
+#pouchView .pvDial input:active::-webkit-slider-thumb{transform:scale(1.1)}
+#pouchView .pvDial input:disabled{opacity:.38;cursor:default}
+#pouchView .pvDial input:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:2px;border-radius:4px}
+#pouchView .pvDial.off{opacity:.44}
+#pouchView .pvDial.off input:disabled{opacity:1}
+#pouchView .pvOps{display:flex;gap:7px}
+#pouchView .pvOps button{flex:1 1 0px}
+#pouchView .pvOps button:first-child:not([data-op="home"]){background:#252a36;border-color:rgba(255,255,255,0.22);color:rgb(248,250,252);font-weight:600;box-shadow:none}
+#pouchView .pvOps button:first-child:not([data-op="home"]):hover{background:#2e3444;border-color:rgba(255,255,255,0.30);color:#ffffff}
+#pouchView .pvBar button svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+#pouchView .pvBar button:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.16);color:rgb(248,250,252)}
+#pouchView .pvBar button:focus-visible{outline:1.5px solid rgb(207,212,220);outline-offset:-3px}
+#pouchView .pvOps button:is([data-op="squeeze"],[data-op="turn"]){touch-action:none;-webkit-touch-callout:none}
+#pouchView .pvOps button:active{background:#343b4c;color:#ffffff;transform:scale(0.985)}
+@media (max-width:740px){
+#pouchView .pvBar{left:10px;right:10px;bottom:10px;width:auto;transform:none;padding:8px 10px 9px;gap:7px;border-radius:10px;background:#101217}
+#pouchView .pvBar b{font-size:12px}
+#pouchView .pvBar button{height:44px;border-radius:8px;font-size:12px}
+#pouchView .pvBar .pvDone{height:30px;padding:0px 9px;position:relative}
+#pouchView .pvBar .pvDone::after{content:"";position:absolute;inset:-7px -4px}
+#pouchView .pvDial{padding:4px 11px;border-radius:8px}
+#pouchView .pvDial input{height:34px}
+#pouchView .pvDial input::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}
+#pouchView .pvDial input::-moz-range-thumb{width:18px;height:18px}
+html #pouchView .pvStage.pvHasBar .pvCam{right:10px !important;bottom:calc(var(--pvBar,138px) + 14px) !important}
+}
+@media (max-height:430px){
+#pouchView .pvBar{left:10px;right:auto;bottom:10px;width:min(316px,44vw);transform:none;padding:7px 9px 8px;gap:6px;border-radius:10px}
+#pouchView .pvBar b{font-size:12px}
+#pouchView .pvBar .pvDone{height:28px;padding:0px 8px;position:relative}
+#pouchView .pvBar .pvDone::after{content:"";position:absolute;inset:-8px -4px}
+#pouchView .pvBar .pvOps{gap:6px}
+#pouchView .pvBar .pvOps button{height:36px;padding:0px 8px;font-size:11.5px;border-radius:8px;position:relative}
+#pouchView .pvBar .pvOps button::after{content:"";position:absolute;inset:-5px 0px}
+#pouchView .pvDial{padding:2px 10px;height:34px;box-sizing:border-box;border-radius:8px}
+#pouchView .pvDial input{height:30px}
+html #pouchView .pvStage.pvHasBar .pvCam{right:10px !important;bottom:10px !important}
+}
+html.themeLight #pouchView .pvBar{background:#f6f7fa;border-color:rgba(15,23,42,0.116);box-shadow:0 4px 16px rgba(15,23,42,0.101)}
+html.themeLight #pouchView .pvBar b::before{background:#181c24;box-shadow:none}
+html.themeLight #pouchView :is(.pvBar b,.pvDial output){color:#141821}
+html.themeLight #pouchView .pvDial{background:#eceff4;border-color:rgba(15,23,42,0.08);color:rgb(75,85,101)}
+html.themeLight #pouchView .pvBar button{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.11);color:rgb(43,51,68)}
+html.themeLight #pouchView .pvBar .pvDone{background:#ffffff;border-color:rgba(15,23,42,0.13);color:rgb(43,51,68)}
+html.themeLight #pouchView .pvOps button:first-child:not([data-op="home"]){background:#ffffff;border-color:rgba(15,23,42,0.231);color:#141821;font-weight:600;box-shadow:none}
+html.themeLight #pouchView .pvOps button:first-child:not([data-op="home"]):hover{background:#f0f2f6;border-color:rgba(15,23,42,0.32);color:#0f141d}
+html.themeLight #pouchView .pvBar button:hover{background:rgba(15,23,42,0.065);border-color:rgba(15,23,42,0.17);color:#141821}
+html.themeLight #pouchView .pvOps button:active{background:rgba(15,23,42,0.12);color:#0f141d}
+html.themeLight #pouchView .pvDial input::-webkit-slider-runnable-track{background:linear-gradient(to right,#2a3242 var(--p),#dce1ea var(--p))}
+html.themeLight #pouchView .pvDial input::-webkit-slider-thumb{background:#ffffff;border:1px solid rgba(15,23,42,.35);box-shadow:0 1px 3px rgba(15,23,42,.20)}
+html.themeLight #pouchView .pvDial input::-moz-range-track{background:#dce1ea}
+html.themeLight #pouchView .pvDial input::-moz-range-progress{background:#2a3242}
+html.themeLight #pouchView .pvDial input::-moz-range-thumb{background:#ffffff;border:1px solid rgba(15,23,42,.35)}

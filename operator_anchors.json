@@ -1,0 +1,444 @@
+[
+ {
+  "tag": "start",
+  "box": "C1",
+  "bodyTag": "box0",
+  "lidTag": "box0Lid",
+  "kind": "pushbutton",
+  "color": "red",
+  "label": "START",
+  "hole": [
+   470.0,
+   266.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "D",
+  "box": "C2",
+  "bodyTag": "box1",
+  "lidTag": "box1Lid",
+  "kind": "pushbutton",
+  "color": "red",
+  "label": "D",
+  "hole": [
+   572.0,
+   253.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "N",
+  "box": "C2",
+  "bodyTag": "box1",
+  "lidTag": "box1Lid",
+  "kind": "pushbutton",
+  "color": "green",
+  "label": "N",
+  "hole": [
+   572.0,
+   309.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "R",
+  "box": "C2",
+  "bodyTag": "box1",
+  "lidTag": "box1Lid",
+  "kind": "pushbutton",
+  "color": "red",
+  "label": "R",
+  "hole": [
+   572.0,
+   365.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "light",
+  "box": "C3",
+  "bodyTag": "box2",
+  "lidTag": "box2Lid",
+  "kind": "selector",
+  "color": "ink",
+  "label": "HEAD/REAR LAMP",
+  "hole": [
+   674.0,
+   253.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "turn",
+  "box": "C3",
+  "bodyTag": "box2",
+  "lidTag": "box2Lid",
+  "kind": "selector",
+  "color": "ink",
+  "label": "TURN SIGNAL",
+  "hole": [
+   674.0,
+   309.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "hazard",
+  "box": "C3",
+  "bodyTag": "box2",
+  "lidTag": "box2Lid",
+  "kind": "pushbutton",
+  "color": "red",
+  "label": "EMERGENCY LIGHT",
+  "hole": [
+   674.0,
+   365.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lpower",
+  "box": "C4",
+  "bodyTag": "box3",
+  "lidTag": "box3Lid",
+  "kind": "lamp",
+  "color": "jade",
+  "label": "POWER",
+  "hole": [
+   828.0,
+   266.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lstart",
+  "box": "C4",
+  "bodyTag": "box3",
+  "lidTag": "box3Lid",
+  "kind": "lamp",
+  "color": "jade",
+  "label": "START",
+  "hole": [
+   828.0,
+   322.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Ld",
+  "box": "C5",
+  "bodyTag": "box4",
+  "lidTag": "box4Lid",
+  "kind": "lamp",
+  "color": "ruby",
+  "label": "D",
+  "hole": [
+   930.0,
+   253.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Ln",
+  "box": "C5",
+  "bodyTag": "box4",
+  "lidTag": "box4Lid",
+  "kind": "lamp",
+  "color": "jade",
+  "label": "N",
+  "hole": [
+   930.0,
+   309.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lr",
+  "box": "C5",
+  "bodyTag": "box4",
+  "lidTag": "box4Lid",
+  "kind": "lamp",
+  "color": "ruby",
+  "label": "R",
+  "hole": [
+   930.0,
+   365.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lbrake",
+  "box": "C6",
+  "bodyTag": "box5",
+  "lidTag": "box5Lid",
+  "kind": "lamp",
+  "color": "ruby",
+  "label": "BRAKE LAMP",
+  "hole": [
+   1032.0,
+   253.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Llamp",
+  "box": "C6",
+  "bodyTag": "box5",
+  "lidTag": "box5Lid",
+  "kind": "lamp",
+  "color": "jade",
+  "label": "HEAD/REAR LAMP",
+  "hole": [
+   1032.0,
+   309.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "LrevLight",
+  "box": "C6",
+  "bodyTag": "box5",
+  "lidTag": "box5Lid",
+  "kind": "lamp",
+  "color": "ruby",
+  "label": "REVERSE LIGHT",
+  "hole": [
+   1032.0,
+   365.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lleft",
+  "box": "C7",
+  "bodyTag": "box6",
+  "lidTag": "box6Lid",
+  "kind": "lamp",
+  "color": "honey",
+  "label": "<",
+  "hole": [
+   1134.0,
+   266.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ },
+ {
+  "tag": "Lright",
+  "box": "C7",
+  "bodyTag": "box6",
+  "lidTag": "box6Lid",
+  "kind": "lamp",
+  "color": "honey",
+  "label": ">",
+  "hole": [
+   1134.0,
+   322.0,
+   64.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "up": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "panelThickness": 3.0,
+  "holeDiameter": 30.0
+ }
+]

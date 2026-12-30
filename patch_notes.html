@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Control Simulator — 통합 패치노트 (v0.1 – v1.0)</title>
+<style>
+  /* Scoped strictly to EV Control Simulator UI palette without overriding Orca's :root tokens */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: var(--background, #0f0f10);
+    color: var(--foreground, #f2f2f4);
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ev-shell {
+    --ev-deep: #0f0f10;
+    --ev-page: #141415;
+    --ev-card: #1a1a1c;
+    --ev-raise: #262629;
+    --ev-line: rgba(237, 237, 237, 0.10);
+    --ev-line2: rgba(237, 237, 237, 0.20);
+    --ev-t1: #f2f2f4;
+    --ev-t2: #b9b9c0;
+    --ev-t3: #8f8f99;
+    --ev-amber: #e9ae43;
+    --ev-green: #35d07f;
+    --ev-red: #f0493f;
+    --ev-blue: #60a5fa;
+    --ev-purple: #b794f4;
+    --ev-cyan: #38bdf8;
+    --ev-ease: cubic-bezier(.22, 1, .36, 1);
+
+    max-width: 1080px;
+    margin: 0 auto;
+    background: var(--ev-deep);
+    color: var(--ev-t1);
+    border: 1px solid var(--ev-line2);
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: background-color .18s var(--ev-ease), color .18s var(--ev-ease), border-color .18s var(--ev-ease);
+  }
+
+  /* Laboratory Light Theme — exact mirror of theme_light.css */
+  .ev-shell.theme-light {
+    --ev-deep: #e8ecf2;
+    --ev-page: #f6f7fa;
+    --ev-card: #ffffff;
+    --ev-raise: #e9edf3;
+    --ev-line: rgba(15, 23, 42, 0.09);
+    --ev-line2: rgba(15, 23, 42, 0.17);
+    --ev-t1: #141821;
+    --ev-t2: #4b5565;
+    --ev-t3: #6c7688;
+    --ev-amber: #b45309;
+    --ev-green: #15803d;
+    --ev-red: #c81e1e;
+    --ev-blue: #1d4ed8;
+    --ev-purple: #6d28d9;
+    --ev-cyan: #0369a1;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Top Simulator Header (48px) */
+  .ev-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    min-height: 52px;
+    padding: 8px 16px;
+    background: var(--ev-page);
+    border-bottom: 1px solid var(--ev-line);
+  }
+  .ev-shell.theme-light .ev-header {
+    background: linear-gradient(180deg, #fbfcfd, #f2f4f8);
+  }
+
+  .ev-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ev-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #27272b, #17171a);
+    border: 1px solid var(--ev-line2);
+    color: var(--ev-t1);
+    flex: none;
+  }
+  .ev-shell.theme-light .ev-mark {
+    background: linear-gradient(160deg, #ffffff, #e9edf3);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(15, 23, 42, 0.10);
+  }
+  .ev-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .ev-subbadge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--ev-raise);
+    border: 1px solid var(--ev-line);
+    color: var(--ev-t2);
+    letter-spacing: 0.03em;
+  }
+
+  .ev-head-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Live Signal Pill — matches .obox .dev.sig.lit */
+  .ev-sig {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px 3px 8px;
+    border-radius: 4px;
+    background: #12291e;
+    border: 1px solid #2e8f5b;
+    color: #f3faf6;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .ev-shell.theme-light .ev-sig {
+    background: #ecfdf3;
+    border-color: rgba(21, 128, 61, 0.35);
+    color: #14532d;
+  }
+  .ev-sig-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ev-green);
+    box-shadow: 0 0 6px var(--ev-green);
+    flex: none;
+  }
+  .ev-sig-state {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--ev-green);
+    color: #062113;
+    letter-spacing: 0.02em;
+  }
+  .ev-shell.theme-light .ev-sig-state {
+    color: #ffffff;
+  }
+
+  .ev-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid var(--ev-line2);
+    background: var(--ev-card);
+    color: var(--ev-t2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color .14s var(--ev-ease), color .14s var(--ev-ease), border-color .14s var(--ev-ease);
+  }
+  .ev-btn:hover {
+    background: var(--ev-raise);
+    color: var(--ev-t1);
+  }
+  .ev-btn.active {
+    background: var(--ev-raise);
+    border-color: var(--ev-line2);
+    color: var(--ev-t1);
+    font-weight: 600;
+  }
+
+  /* Main Body Container */
+  .ev-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Telemetry Spec Cards — matches .cbox */
+  .ev-kpis {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 900px) {
+    .ev-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .ev-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ev-kpi {
+    background: var(--ev-card);
+    border: 1px solid var(--ev-line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ev-kpi-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ev-t3);
+  }
+  .ev-kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ev-t1);
+    line-height: 1.2;
+  }
+  .ev-kpi-sub {
+    font-size: 11px;
+    color: var(--ev-t2);
+  }
+
+  /* Filter & Search Bar — matches simulator toolbar + .seg */
+  .ev-controls {
+    background: var(--ev-page);
+    border: 1px solid var(--ev-line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ev-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1 1 420px;
+  }
+  .ev-tab {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 4px;
+    border: 1px solid var(--ev-line);
+    background: var(--ev-deep);
+    color: var(--ev-t2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .14s var(--ev-ease);
+  }
+  .ev-tab:hover {
+    background: var(--ev-raise);
+    color: var(--ev-t1);
+  }
+  .ev-tab.active {
+    background: var(--ev-raise);
+    border-color: var(--ev-line2);
+    color: var(--ev-t1);
+    font-weight: 600;
+  }
+  .ev-tab .cnt {
+    font-size: 10.5px;
+    color: var(--ev-t3);
+  }
+  .ev-tab.active .cnt {
+    color: var(--ev-amber);
+  }
+
+  .ev-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .ev-search {
+    height: 28px;
+    width: 190px;
+    padding: 0 9px;
+    border-radius: 4px;
+    border: 1px solid var(--ev-line2);
+    background: var(--ev-deep);
+    color: var(--ev-t1);
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+  .ev-search:focus {
+    border-color: var(--ev-amber);
+  }
+  .ev-search::placeholder {
+    color: var(--ev-t3);
+  }
+
+  /* Release Cards */
+  .ev-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ev-rel {
+    background: var(--ev-card);
+    border: 1px solid var(--ev-line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color .16s var(--ev-ease);
+  }
+  .ev-rel:hover {
+    border-color: var(--ev-line2);
+  }
+  .ev-rel.latest {
+    border-color: rgba(53, 208, 127, 0.38);
+  }
+  .ev-shell.theme-light .ev-rel.latest {
+    border-color: rgba(21, 128, 61, 0.38);
+  }
+
+  .ev-rel-head {
+    width: 100%;
+    text-align: left;
+    background: var(--ev-page);
+    border: 0;
+    border-bottom: 1px solid var(--ev-line);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    cursor: pointer;
+    color: var(--ev-t1);
+    font: inherit;
+  }
+  .ev-rel.collapsed .ev-rel-head {
+    border-bottom-color: transparent;
+  }
+  .ev-ver {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--ev-raise);
+    border: 1px solid var(--ev-line2);
+    color: var(--ev-t1);
+    min-width: 44px;
+    text-align: center;
+  }
+  .ev-rel.latest .ev-ver {
+    background: #12291e;
+    border-color: #2e8f5b;
+    color: var(--ev-green);
+  }
+  .ev-shell.theme-light .ev-rel.latest .ev-ver {
+    background: #ecfdf3;
+    border-color: rgba(21, 128, 61, 0.35);
+    color: #15803d;
+  }
+  .ev-date {
+    font-size: 11.5px;
+    color: var(--ev-t3);
+    min-width: 78px;
+  }
+  .ev-rel-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ev-t1);
+    flex: 1 1 240px;
+  }
+  .ev-rel-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--ev-t3);
+  }
+  .ev-chev {
+    display: inline-block;
+    transition: transform .16s var(--ev-ease);
+    font-size: 11px;
+    color: var(--ev-t3);
+  }
+  .ev-rel.collapsed .ev-chev {
+    transform: rotate(-90deg);
+  }
+
+  .ev-rel-body {
+    padding: 10px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ev-rel.collapsed .ev-rel-body {
+    display: none;
+  }
+
+  .ev-item {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: start;
+    padding: 6px 0;
+    border-top: 1px solid var(--ev-line);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .ev-item:first-child {
+    border-top: 0;
+    padding-top: 2px;
+  }
+  @media (max-width: 540px) {
+    .ev-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* Category Badge */
+  .ev-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 21px;
+    padding: 0 7px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+  .t-3d     { background: rgba(96, 165, 250, 0.13); border-color: rgba(96, 165, 250, 0.30); color: var(--ev-blue); }
+  .t-phys   { background: rgba(233, 174, 67, 0.13); border-color: rgba(233, 174, 67, 0.32); color: var(--ev-amber); }
+  .t-ui     { background: rgba(53, 208, 127, 0.12); border-color: rgba(53, 208, 127, 0.30); color: var(--ev-green); }
+  .t-edu    { background: rgba(183, 148, 244, 0.13); border-color: rgba(183, 148, 244, 0.32); color: var(--ev-purple); }
+  .t-pouch  { background: rgba(240, 73, 63, 0.12); border-color: rgba(240, 73, 63, 0.30); color: var(--ev-red); }
+  .t-audio  { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.30); color: var(--ev-cyan); }
+  .t-perf   { background: rgba(185, 185, 192, 0.12); border-color: rgba(185, 185, 192, 0.25); color: var(--ev-t2); }
+
+  .ev-item-txt {
+    color: var(--ev-t2);
+  }
+  .ev-item-txt strong {
+    color: var(--ev-t1);
+    font-weight: 600;
+  }
+  .ev-item-txt code {
+    font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+    font-size: 11.5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--ev-raise);
+    border: 1px solid var(--ev-line);
+    color: var(--ev-t1);
+  }
+
+  /* Empty state */
+  .ev-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--ev-t3);
+    font-size: 13px;
+    background: var(--ev-card);
+    border: 1px dashed var(--ev-line2);
+    border-radius: 6px;
+  }
+
+  /* Footer Sync Bar — matches simulator bottom .foot + status bar */
+  .ev-footer {
+    background: var(--ev-page);
+    border-top: 1px solid var(--ev-line);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 11.5px;
+    color: var(--ev-t3);
+  }
+  .ev-footer code {
+    font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+    font-size: 11px;
+    color: var(--ev-t2);
+  }
+  .ev-note {
+    background: var(--ev-card);
+    border: 1px solid var(--ev-line);
+    border-left: 3px solid var(--ev-amber);
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--ev-t2);
+    line-height: 1.5;
+  }
+  .ev-note strong { color: var(--ev-t1); }
+</style>
+</head>
+<body>
+<div class="ev-shell" id="evShell">
+  <!-- Header -->
+  <header class="ev-header">
+    <div class="ev-brand">
+      <div class="ev-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 4 14 20 17 12 22 12"/>
+        </svg>
+      </div>
+      <h1 class="ev-title">EV Control Simulator</h1>
+      <span class="ev-subbadge">PATCH NOTES · v0.1 – v1.0</span>
+    </div>
+    <div class="ev-head-right">
+      <div class="ev-sig" title="실제 배포 서버와 로컬 빌드 SHA-256 일치 확인">
+        <span class="ev-sig-dot"></span>
+        <span>ev-control-3d.vercel.app</span>
+        <span class="ev-sig-state">LIVE</span>
+      </div>
+      <button class="ev-btn" id="btnSort" type="button">최신순 ↓</button>
+      <button class="ev-btn" id="btnToggleAll" type="button">모두 접기</button>
+      <button class="ev-btn" id="btnTheme" type="button">☀ 라이트</button>
+    </div>
+  </header>
+
+  <div class="ev-body">
+    <!-- KPI Spec Grid -->
+    <section class="ev-kpis" aria-label="시뮬레이터 주요 지표">
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">개발 이력</span>
+        <span class="ev-kpi-val">10 Releases</span>
+        <span class="ev-kpi-sub">2026.12.20 – 12.30</span>
+      </div>
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">3D 씬 구성</span>
+        <span class="ev-kpi-val">1,443 파츠</span>
+        <span class="ev-kpi-sub">배선 407 · 러그 288</span>
+      </div>
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">원리 · 카탈로그</span>
+        <span class="ev-kpi-val">20 랩 · 48 부품</span>
+        <span class="ev-kpi-sub">도면 13시트 · PDF</span>
+      </div>
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">사운드 뱅크</span>
+        <span class="ev-kpi-val">41 큐</span>
+        <span class="ev-kpi-sub">BLDC v3 · 고장음 v4</span>
+      </div>
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">가이드 미디어</span>
+        <span class="ev-kpi-val">192 에셋</span>
+        <span class="ev-kpi-sub">외부 MP4 20클립</span>
+      </div>
+      <div class="ev-kpi">
+        <span class="ev-kpi-lbl">프로덕션 번들</span>
+        <span class="ev-kpi-val">57.8 MB</span>
+        <span class="ev-kpi-sub">총 89.9 MB · 동기화됨</span>
+      </div>
+    </section>
+
+    <!-- Category Filter & Search -->
+    <section class="ev-controls" aria-label="필터 및 검색">
+      <div class="ev-tabs" id="catTabs"></div>
+      <div class="ev-search-wrap">
+        <input class="ev-search" id="searchBox" type="search" placeholder="키워드 검색 (예: BLDC, 파우치, MP4)">
+      </div>
+    </section>
+
+    <!-- Timeline List -->
+    <section class="ev-timeline" id="timeline" aria-label="릴리스 이력"></section>
+
+    <!-- Transparent Audit Note -->
+    <div class="ev-note">
+      <strong>배포 동기화 확인:</strong> 로컬 <code>geo_claude/</code>의 모든 최신 소스 변경사항이 <code>deploy_1221/index.html</code>(<code>SHA-256: 3F6BD7E7…</code>)로 빌드되어 <strong>ev-control-3d.vercel.app</strong> 라이브 서버와 100% 바이트 단위로 일치합니다.
+      단, 가이드 내부의 옛 예시 클립 3종(<code>closeup_shot</code>, <code>drive_clip</code>, <code>pip_open</code>)만 기존 촬영분(구형 휠/플라이휠)으로 남아 있으며, 6종 축 부하 썸네일·360° 회전 클립은 최신 모델로 모두 갱신되었습니다.
+    </div>
+  </div>
+
+  <footer class="ev-footer">
+    <span>EV Control Simulator · 3D EV 제어반 실습 시뮬레이터 (LS XGB PLC · Kelly BLDC · 48 V / 24 V)</span>
+    <span>Build <code>2026-12-30 16:41 KST</code> · SHA <code>3F6BD7E7980FC0CA</code></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const CATS = [
+    { id: 'all',   label: '전체' },
+    { id: '3d',    label: '3D · 배선',   cls: 't-3d' },
+    { id: 'phys',  label: '전기 · PLC',  cls: 't-phys' },
+    { id: 'ui',    label: 'UI · 모바일',  cls: 't-ui' },
+    { id: 'edu',   label: '원리 · 가이드', cls: 't-edu' },
+    { id: 'pouch', label: '파우치 · 소품', cls: 't-pouch' },
+    { id: 'audio', label: '사운드',      cls: 't-audio' },
+    { id: 'perf',  label: '성능 · 배포',  cls: 't-perf' }
+  ];
+  const CAT_MAP = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+  const RELEASES = [
+    {
+      ver: 'v1.0',
+      date: '2026.12.30',
+      latest: true,
+      title: '최종 프로덕션 동기화 · 6종 부하 썸네일 재촬영 · i18n/리셋 마감',
+      items: [
+        { c: 'edu',  h: '<strong>6종 축 부하 스튜디오 미디어 전수 재촬영</strong>: 무부하·냉각 팬·플라이휠·EV 휠·다이노 +25 A/+45 A 썸네일 및 48프레임 360° 애니메이션(<code>600×412</code> 1:1 무왜곡 클로즈업) 전면 갱신.' },
+        { c: 'edu',  h: '<strong>원리 창 라이브 바 & Lab 09 SVG 동기화</strong>: <code>.plLiveBar</code> 3-도트 스텝퍼 바 스타일 정돈 및 Lab 09 EV 휠 도식을 12-슬롯 에어로 디자인으로 교체.' },
+        { c: 'ui',   h: '<strong>한국어 i18n 결함 3건 및 리셋 토스트 정리</strong>: 퓨즈 교체 토스트 미번역(<code>새 30 A 퓨즈 장착됨</code>), 배선 복구 동어반복(<code>원래 단자(4 N.O)로 되돌렸습니다</code>), <code>Hall → 홀</code> 표기 통일, <code>reset</code> 시 잔존 알림(<code>#notice</code>) 즉시 초기화.' },
+        { c: 'perf', h: '<strong>프로덕션 최종 빌드 & 라이브 배포</strong>: <code>deploy_1221/index.html</code>(57.82 MB) 빌드 후 Vercel 프로덕션 배포 및 SHA-256 100% 일치 검증.' }
+      ]
+    },
+    {
+      ver: 'v0.9',
+      date: '12.29 – 12.30',
+      title: '단자대 창 전면 개편 · BLDC 상/홀 물리 & LED 고장 코드 · 광대역 고장음 v4',
+      items: [
+        { c: 'ui',   h: '<strong>단자대(Terminals) 창 전면 개편</strong>: 상단 3D 클로즈업 뷰(커버 개폐→단자 교체 실시간 표시)와 하단 조작 버튼 영역 분리, 교환·분리·체결 흐름 직관화, 모바일 전용 선택 UI 및 화면 비율/톤 보정.' },
+        { c: 'phys', h: '<strong>BLDC U·V 상선/홀센서 물리·경고 정밀화</strong>: U·V 상선만 교환 시 상선-홀 불일치 경고 및 반복 진동 발생, 대응하는 홀센서까지 함께 교환하면 경고 없이 정상 역회전하도록 수정.' },
+        { c: 'phys', h: '<strong>실물 컨트롤러 고증 LED 점멸 고장 코드</strong>: 텍스트(<code>red 4, 2</code>) 대신 단일 LED 점멸 패턴과 실물 표기 스타일 아이콘 도입.' },
+        { c: 'audio',h: '<strong>광대역 고장·진동 사운드 v4 통합</strong>: <code>faultHold</code>·<code>faultJudder</code>·<code>faultOpenPhase</code>·<code>faultStall</code>·<code>faultStutter</code>·<code>faultCutTick</code>·<code>faultStartClunk</code>·<code>revPolChime</code> 등 총 41큐 구성(Zero DC, -13.20 dBFS RMS).' },
+        { c: '3d',   h: '<strong>덕트 배선 중력 안착 & 금속/피복 텍스처 고도화</strong>: 덕트 내부 전선 중력 안착, 전선 피복 단자부 정리, 모터 샤프트와 하우징 금속 질감 분리, 총알 단자·와이어 형상 보정 및 낮아진 단자대 모델 일관 적용.' },
+        { c: '3d',   h: '<strong>커버·소켓 복구 및 버그 수정</strong>: TB1·PLC OUT 단자 스왑 복원, <code>4.45°</code> 기울기 오차 <code>0°</code> 복구, 배선 변경 시 모터 나사 재생성 버그 수정.' },
+        { c: 'edu',  h: '<strong>원리 설명 문체·수식 개편 & 홀센서 가이드 강화</strong>: 번역투 제거, 별도 수식 박스를 본문 흐름에 수식 전용 폰트로 자연스럽게 통합, 홀센서 결선 순서 검증 및 가이드 비중 확대.' }
+      ]
+    },
+    {
+      ver: 'v0.8',
+      date: '12.28 – 12.29',
+      title: '공구 파우치 전용 창(#pouchView) · 방사형 회전 블러 · 외부 MP4 스트리밍',
+      items: [
+        { c: 'pouch',h: '<strong>전용 인터랙티브 공구 파우치 창(<code>#pouchView</code>)</strong>: 핸들·걸쇠·접이식 자·배럴 직접 드래그, 조작 공구 공중 표시 및 내려놓기 실시간 충돌 회피, 11종 커스텀 SVG 도구 아이콘, 라이트 테마 및 단축키 지원.' },
+        { c: 'pouch',h: '<strong>실측 3D 직조 캔버스 파우치 업그레이드</strong>: 텍스처가 아닌 실제 3D 직조 실(yarns)·록스티치·앤티크 금속·가죽 끈·에이징 구현(<code>bench_pro_tools.js</code>), 모든 벤치에서 <code>직접 만져보기 + 완료</code> 1줄 헤더로 정돈.' },
+        { c: '3d',   h: '<strong>해석적 방사형 회전 블러(Analytic Radial Spin Blur)</strong>: 기존 18중 복제 블러를 제거하고 6종 축 부하 전체(메인 뷰·PiP·Low 티어 포함)를 지원하는 RPM 연동 방사형 블러로 교체.' },
+        { c: '3d',   h: '<strong>ISO 4032 너트 전수 교체 & C6 배선 방향 통일</strong>: 작업대 모든 육각 너트에 30° 크라운 모따기·내부 나사산 적용, C6 파일럿 램프 후면 포켓·배선 6가닥·포크 러그 8개를 <code>+Y</code>(덕트 방향)로 통일.' },
+        { c: 'perf', h: '<strong>외부 MP4 스트리밍 분리(<code>build.py --web</code>)</strong>: 가이드/설정 영상 20종을 외부 MP4 + immutable 캐시 헤더로 분리해 초기 HTML 용량 <code>-21.3 MB</code> 절감 및 HTTP 206 온디맨드 스트리밍 적용.' },
+        { c: 'audio',h: '<strong>공구·하드웨어 사운드 큐 19종 정비</strong>: <code>EV_AUDIO.tool</code> 및 <code>soundHardware</code> 추가, 3종 음소거 상태 완전 무음 검증.' },
+        { c: 'ui',   h: '<strong>Helium 전수 감사 기반 인터랙션 버그 일괄 패치</strong>: <code>Ctrl+W</code> 키 충돌, <code>Close all</code> 시 3D 라벨 소실, 열린 덕트 내부 와이어 피킹, <code>TB5B</code> 소유권, 퓨즈 비행 경합, <code>#pouchView</code> 회전 방향·정지 프레임 버그 해결.' }
+      ]
+    },
+    {
+      ver: 'v0.7',
+      date: '2026.12.27',
+      title: '전기·전자 원리 20개 인터랙티브 랩 · BLDC 모터 오디오 v3',
+      items: [
+        { c: 'edu',  h: '<strong>전기·전자 원리 20개 랩 + 실시간 3D 제어반 연동</strong>: <code>principles.js</code>(Labs 01–10), <code>principles_labs_b.js</code>(Labs 11–20), <code>principles_live.js</code>, <code>principles_theory.js</code> 구축. 직렬 96 V 경고, 회생 역기전력 48 V 경계, 퓨즈 접촉 저항, 릴레이 절연·SSR 계산기 포함.' },
+        { c: 'audio',h: '<strong>BLDC 모터 오디오 v3 & 아날로그 뱅크 구축</strong>: 위상 동기화 장시간 루프(<code>1.12–1.29 s</code>, 유지 리플 <code>0.34 dB</code>, 피치 편차 <code>0.08%</code>), <code>9.5 kHz</code> 버터워스 로우패스, 연속 스로틀/브레이크·팬·나사 음원 및 순수 사인파 경고음 복원.' },
+        { c: 'audio',h: '<strong>원본 279 ms 블로운·아크 사운드 복원</strong>: 모바일 스피커 음량 부족 해결을 위해 원본 아크 샘플 복원 및 <code>1.6×</code> 게인 적용.' },
+        { c: 'ui',   h: '<strong>로딩 로고 멈춤 버그 수정 & 썸네일 정리</strong>: PC 초기 로딩 시 로고 애니메이션 프리징 수정, 설정/가이드 애니메이션 재생 속도 감속.' }
+      ]
+    },
+    {
+      ver: 'v0.6',
+      date: '12.26 오후–밤',
+      title: '6종 축 부하 CAD 풀 리모델링 · 블로킹 다이오드(-D1) · 9채널 오디오 믹서',
+      items: [
+        { c: '3d',   h: '<strong>6종 축 부하 정밀 CAD 신설</strong>: Heritage Stepped Dish EV 휠, CNC 플라이휠, 7블레이드 슈라우드 쿨링 팬, <code>+25 A / +45 A</code> 와전류 다이나모미터(1.00 mm 공극) 적용.' },
+        { c: '3d',   h: '<strong>유한 ESD 매트·모터 헤어라인·접촉기 실물 고증</strong>: <code>2240×1840 mm</code> 틸 ESD 매트 + 64 m 콘크리트 바닥, 브러시드 스테인리스 자석 부품 접시, 모터 전면/샤프트 <code>brushed.al</code> 헤어라인, 컨트롤박스 매트 그레인, 접촉기 아연도금 실버 나사 고증.' },
+        { c: 'phys', h: '<strong>블로킹 다이오드(<code>-D1</code>) 착탈 & 회생제동 물리 연동</strong>: 다이오드 제거 시 회생 전류 버스 복귀 구현, 회생제동 옵션을 컨트롤러 제동 모드에 연동.' },
+        { c: 'phys', h: '<strong>계측·HUD 정확도 보정</strong>: 서지 전류 표시를 실제 피크(<code>552 A / 403 A</code>)로 통일, 회생제동 시 <code>Regen · D</code> 우선 표시, 48 V 전류 막대 스케일 <code>30 → 55 A</code> 확장, 모터 단락 전압 강하 모델 정렬.' },
+        { c: 'ui',   h: '<strong>9채널 오디오 믹서 개편 & 굴림체(Gulim) 완전 제거</strong>: 부품별 개별 볼륨 믹서 UI 재디자인, 한글 <code>@font-face</code> 임베드로 브라우저 굴림체 폴백 <code>5 → 0</code> 제거, 아날로그 브레이크 래치 버그 수정.' },
+        { c: 'audio',h: '<strong>아날로그 브레이크 페달 사운드 추가</strong>: <code>ev.hw.brakePct</code> 추적 기반 연속 페달 사운드 및 접촉기 햅틱 가드 적용.' }
+      ]
+    },
+    {
+      ver: 'v0.5',
+      date: '12.26 새벽–오후',
+      title: '라이트 테마 · 5종 작업대 & CAD 소품 · 브레이크 3모드 · 4단계 품질 티어',
+      items: [
+        { c: 'ui',   h: '<strong>Laboratory Light 테마(<code>theme_light.css</code>) 신설</strong>: 가공 알루미늄 크롬 헤더·고대비 계측 토큰·다크/라이트 실시간 전환 지원.' },
+        { c: '3d',   h: '<strong>5종 작업대 바닥재 & 4단계 그래픽 품질</strong>: Studio Gray·Dark Slate·ESD Mat·Oak Wood·Steel 5종 재질 및 성능/균형/고화질/최고 4티어(평균 <code>6.9 – 12.8 ms</code>, 64조합 0에러).' },
+        { c: 'pouch',h: '<strong>작업대 정밀 소품 및 파우치 최초 배치</strong>: Oak 오픈 툴롤(<code>30,706 tris</code>)·ESD 크림슨 파우치(<code>22,868 tris</code>)·정밀 드라이버·DIN 레일/덕트 토막·자석 접시 배치 및 가짜 블록 소품 6종을 실제 CAD 추출 파츠로 교체.' },
+        { c: 'phys', h: '<strong>브레이크 3모드 & 부하 전류 현실화</strong>: MC 제동 / 컨트롤러 리밋스위치 / 아날로그 브레이크 선택 추가, 부하 전류를 실측 수준(플라이휠 +2 A · EV 휠 +3 A · 팬 +5 A · 다이노 +25/+45 A)으로 보정.' },
+        { c: 'edu',  h: '<strong>상세설정·가이드 4탭 개편 & 한/영 i18n 정비</strong>: 일반·오디오·화면·조작 4탭 드로어, 설정 썸네일 호버 애니메이션, <code>closeup.js</code> 모터 샤프트 조준 보정 및 <code>reaim()</code> 추가.' },
+        { c: 'audio',h: '<strong>키보드 <code>heldSound</code> 고착 버그 수정</strong>: <code>START/D/N/R/H</code> 키 입력 시 중복 릴리스음 및 이후 3D 클릭 무음 현상 해결.' }
+      ]
+    },
+    {
+      ver: 'v0.4',
+      date: '12.24 – 12.25',
+      title: '모바일 전용 UX · 개별 덕트 개폐 · 미세 스로틀 홀드 · 쐐기형 타코미터',
+      items: [
+        { c: 'ui',   h: '<strong>PC 상단 스트립(B1) & 모바일 칩(C) UI 개편</strong>: Zero-jitter(<code>0.0 px</code>) 레이아웃, 모바일 하단 알약 설정 확장바, 배선 모드 시 하단 덱 자동 접힘(<code>533 px</code> 3D 뷰 확보), <code>ViewWire/ViewPart</code>·<code>Close cover/Done</code> 분리.' },
+        { c: 'ui',   h: '<strong>모바일 Fine Throttle Hold & 쐐기형 RPM 게이지</strong>: 미세 스로틀 창을 닫아도 스로틀 유지(<code>#trimBtn</code> 앰버 표시), 1,000 rpm 눈금 쐐기형 회전수 막대, 첫 로드 접힌 HUD <code>Breaker OFF</code> 표시.' },
+        { c: '3d',   h: '<strong>배선 덕트 덮개 개별/전체 개폐 & 쇼트 그을음</strong>: 덕트 덮개를 단자 커버처럼 개별/일괄 개폐 가능하게 구현하고 쇼트 아크 그을음 명암 보강.' },
+        { c: 'phys', h: '<strong>단락 순간 피크 전류 반영</strong>: 쇼트 발생 시 순간 급증 전류 계측 연동.' },
+        { c: 'edu',  h: '<strong>가이드 Panels 섹션 & 카탈로그 도면 동기화</strong>: 마우스/터치 포인터별 안내 분기, <code>Results/EV/sheets</code> 13종 회로도 연동 및 폴백 추가.' }
+      ]
+    },
+    {
+      ver: 'v0.3',
+      date: '2026.12.23',
+      title: '46종 카탈로그 전수 렌더 · 드로우콜 65% 절감 · 모바일 오디오/MSAA 안정화',
+      items: [
+        { c: 'edu',  h: '<strong>부품 카탈로그 46종 개별 스튜디오 렌더 완료</strong>: ANL 퓨즈·하네스 클램프·외함·단자 격리판·비절연 오픈배럴 단자(<code>#41/#42</code>) 포함 46종 전체 교체 및 <code>loading="lazy"</code> 제거로 즉시 표시.' },
+        { c: 'perf', h: '<strong>렌더링·로딩 대폭 최적화</strong>: 전체 뷰 드로우콜 <code>1,218 → 432</code>(-65%), 초기 로딩 데스크톱 <code>9.2 → 5.8 s</code> · 모바일 <code>12.5 → 6.4 s</code>, 드래그 프레임 작업량 <code>27 → 12 ms</code>(SSIM 0.99985).' },
+        { c: 'perf', h: '<strong>모바일 WebGL MSAA 깨짐 수정</strong>: 명시적 <code>highp</code> 셰이더 및 정지 시 4샘플/단일 샘플 depth 적용으로 모바일 렌더링 아티팩트 제거.' },
+        { c: 'audio',h: '<strong>6종 선별 사운드 마스터링 & 모바일 첫 클릭 무음 해결</strong>: 온셋 트림·<code>-1.0 dBFS</code> 노멀라이즈·단락 아크 큐 통합(<code>-142 KB</code>), 전역 제스처 오디오 컨텍스트 언락 및 비동기 재재생 구현.' },
+        { c: '3d',   h: '<strong>BVH 전선 간섭 0건 통과 & Move 모드 과신장 방지</strong>: 전선-전선 접촉 0건 검증, 플래셔 <code>B+</code> 오결선 수정, 부품 이동 시 케이블 간섭 한계 정지 적용.' },
+        { c: 'ui',   h: '<strong>반응형 레이아웃 & 경고 UI 다듬기</strong>: <code>1160–1319 px</code> 패널 겹침 해소, 스티키 헤더 비침 수정, <code>#hud.fault</code> 보더색 보정 및 불필요한 스왑 박스 제거.' }
+      ]
+    },
+    {
+      ver: 'v0.2',
+      date: '12.21 – 12.22',
+      title: '한영넉스 CR 실물 조작부 · ISO 7045 나사 · 63 A 차단기 선택성 보호',
+      items: [
+        { c: '3d',   h: '<strong>한영넉스 CR-301/303/3010 실물 규격 리모델링</strong>: <code>Ø30</code> 푸시버튼·셀렉터·파일럿 램프 및 <code>1a1b</code> 접점 블록·뚜껑 분리·내부 점퍼 배선(<code>box_ends.json</code>) 구현.' },
+        { c: '3d',   h: '<strong><code>lug_ends.json</code> 단자 물리 & ISO 7045 나사 표준화</strong>: 나사당 최대 2도체 면대면 적층, 총알 커넥터 암수 분리, 컨트롤러 케이블 글랜드 <code>9 mm</code> 피치 재배치, M2.5~M5 십자 팬헤드 나사 표준화.' },
+        { c: 'phys', h: '<strong>실제 도통망 기반 단락 보호 & 63 A/50 A 선택성</strong>: 차단기 정격 <code>63 A</code> vs <code>F1</code> 퓨즈 <code>50 A</code> 선택성 구현(139/139 격리 테스트 통과), 같은 단자대 동일 라인 배선 규칙 적용.' },
+        { c: 'ui',   h: '<strong>실루엣 윤곽선 하이라이트 & 경고 2단계 분류</strong>: 배선 이동 시 대상 단자대 실루엣 강조, 일반 경고 vs 중대 단락 경고 분리, 무채색 미니멀 HUD 톤 확립.' },
+        { c: 'perf', h: '<strong>모바일 적응형 DPR 하한 보정</strong>: 컴팩트 하한 <code>62% → 83%</code> 상향 및 터치 해제 시 풀 해상도 즉시 복원.' }
+      ]
+    },
+    {
+      ver: 'v0.1',
+      date: '12.20 – 12.21',
+      title: 'EV Control Simulator 출범 · 3D 제어반·PLC 엔진 구축 & 최초 배포',
+      items: [
+        { c: 'phys', h: '<strong>2024 <code>NewProgram</code> 기반 PLC·회로 시뮬레이션 코어</strong>: LS XGB 스캔 순서, 48 V/24 V 이중 전원, START·D/N/R·브레이크·등화·방향지시등·비상등·스프링 스로틀 및 모터 구동 구현.' },
+        { c: '3d',   h: '<strong>3D 제어반 4구역 통합 & <code>look.py</code> 재질 보정</strong>: PLC판(A)·모터 구동판(B)·조작/표시함(C)·시험대(T) 구축, 투명 덮개 셰이더·표시등 렌즈·릴레이 유리 덮개(IOR 1.585) 재질 보정.' },
+        { c: 'perf', h: '<strong>렌더 파이프라인 최적화 & 최초 Vercel 라이브 배포</strong>: 켜진 램프 조건부 블룸(<code>render.js</code>) 및 동적 해상도 스케일링(<code>performance.js</code>, HD <code>8.1 ms</code>) 적용, <code>ev-control-3d.vercel.app</code> 최초 배포.' }
+      ]
+    }
+  ];
+
+  const state = {
+    cat: 'all',
+    q: '',
+    newestFirst: true,
+    allCollapsed: false,
+    light: false,
+    collapsedSet: new Set()
+  };
+
+  const $shell = document.getElementById('evShell');
+  const $tabs = document.getElementById('catTabs');
+  const $timeline = document.getElementById('timeline');
+  const $search = document.getElementById('searchBox');
+  const $btnSort = document.getElementById('btnSort');
+  const $btnToggleAll = document.getElementById('btnToggleAll');
+  const $btnTheme = document.getElementById('btnTheme');
+
+  function plainText(html) {
+    return html.replace(/<[^>]+>/g, '').toLowerCase();
+  }
+
+  function countByCat(catId) {
+    let n = 0;
+    for (const r of RELEASES) {
+      for (const it of r.items) {
+        if (catId === 'all' || it.c === catId) n++;
+      }
+    }
+    return n;
+  }
+
+  function renderTabs() {
+    $tabs.innerHTML = '';
+    for (const c of CATS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ev-tab' + (state.cat === c.id ? ' active' : '');
+      b.innerHTML = `<span>${c.label}</span><span class="cnt">${countByCat(c.id)}</span>`;
+      b.onclick = () => { state.cat = c.id; renderTabs(); renderTimeline(); };
+      $tabs.appendChild(b);
+    }
+  }
+
+  function renderTimeline() {
+    const q = state.q.trim().toLowerCase();
+    const list = state.newestFirst ? RELEASES : [...RELEASES].reverse();
+    $timeline.innerHTML = '';
+    let shownReleases = 0;
+
+    for (const r of list) {
+      const matched = r.items.filter(it => {
+        if (state.cat !== 'all' && it.c !== state.cat) return false;
+        if (!q) return true;
+        return plainText(it.h).includes(q) || r.title.toLowerCase().includes(q) || r.ver.toLowerCase().includes(q);
+      });
+      if (!matched.length) continue;
+      shownReleases++;
+
+      const card = document.createElement('article');
+      const isCol = state.collapsedSet.has(r.ver);
+      card.className = 'ev-rel' + (r.latest ? ' latest' : '') + (isCol ? ' collapsed' : '');
+
+      const head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'ev-rel-head';
+      head.innerHTML = `
+        <span class="ev-ver">${r.ver}</span>
+        <span class="ev-date">${r.date}</span>
+        <span class="ev-rel-title">${r.title}</span>
+        <span class="ev-rel-meta">
+          <span>${matched.length}건</span>
+          <span class="ev-chev">▾</span>
+        </span>
+      `;
+      head.onclick = () => {
+        if (state.collapsedSet.has(r.ver)) state.collapsedSet.delete(r.ver);
+        else state.collapsedSet.add(r.ver);
+        renderTimeline();
+      };
+
+      const body = document.createElement('div');
+      body.className = 'ev-rel-body';
+      for (const it of matched) {
+        const meta = CAT_MAP[it.c];
+        const row = document.createElement('div');
+        row.className = 'ev-item';
+        row.innerHTML = `
+          <span class="ev-tag ${meta.cls}">${meta.label}</span>
+          <div class="ev-item-txt">${it.h}</div>
+        `;
+        body.appendChild(row);
+      }
+
+      card.appendChild(head);
+      card.appendChild(body);
+      $timeline.appendChild(card);
+    }
+
+    if (!shownReleases) {
+      $timeline.innerHTML = `<div class="ev-empty">조건에 맞는 변경 이력이 없습니다. 필터를 초기화하거나 다른 키워드로 검색해 보세요.</div>`;
+    }
+  }
+
+  $search.addEventListener('input', () => {
+    state.q = $search.value;
+    renderTimeline();
+  });
+
+  $btnSort.addEventListener('click', () => {
+    state.newestFirst = !state.newestFirst;
+    $btnSort.textContent = state.newestFirst ? '최신순 ↓' : '시간순 ↑';
+    renderTimeline();
+  });
+
+  $btnToggleAll.addEventListener('click', () => {
+    state.allCollapsed = !state.allCollapsed;
+    state.collapsedSet.clear();
+    if (state.allCollapsed) {
+      for (const r of RELEASES) state.collapsedSet.add(r.ver);
+    }
+    $btnToggleAll.textContent = state.allCollapsed ? '모두 펼치기' : '모두 접기';
+    renderTimeline();
+  });
+
+  $btnTheme.addEventListener('click', () => {
+    state.light = !state.light;
+    $shell.classList.toggle('theme-light', state.light);
+    $btnTheme.textContent = state.light ? '☾ 다크' : '☀ 라이트';
+  });
+
+  renderTabs();
+  renderTimeline();
+})();
+</script>
+</body>
+</html>

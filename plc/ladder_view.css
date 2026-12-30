@@ -1,0 +1,120 @@
+/* LadderView — Restrained Achromatic Precision (zero neon green, matched to EV Control Simulator) */
+.lv{
+  --lv-ground:#0e0f13;--lv-ink:#e8ebf0;--lv-dim:#7e8592;--lv-line:#474d59;--lv-off:#727987;
+  --lv-hair:rgba(255,255,255,.055);
+  --lv-on:#f2f5fa;--lv-on-fill:rgba(240,244,250,.15);--lv-sel:rgba(138,176,228,.78);--lv-err:#e86357;
+  position:relative;width:100%;height:100%;overflow:auto;
+  background-color:var(--lv-ground);
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:20px 20px;
+  color:var(--lv-ink);
+  overscroll-behavior-x:contain;scrollbar-gutter:stable;-webkit-tap-highlight-color:transparent;user-select:none;
+}
+.lv::-webkit-scrollbar{width:10px;height:10px}
+.lv::-webkit-scrollbar-button{display:none;width:0;height:0}
+.lv::-webkit-scrollbar-track{background:transparent;margin:10px}
+.lv::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border:3px solid transparent;background-clip:content-box;border-radius:999px}
+.lv::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.30);border:3px solid transparent;background-clip:content-box}
+.lv::-webkit-scrollbar-corner{background:transparent}
+.lv-svg{display:block}
+.lv-svg text{font-kerning:normal;pointer-events:none}
+.lv-svg text:has(title){pointer-events:auto}
+
+.lv-addr,.lv-val,.lv-num,.lv-mark,.lv-fbname{font-family:ui-monospace,"Cascadia Mono",SFMono-Regular,Consolas,Menlo,monospace}
+.lv-addr{font-size:11.5px;font-weight:500;fill:#cfd4de;text-anchor:middle}
+.on>.lv-addr,.lv-fb.on>.lv-addr,.lv-fb.done>.lv-addr{fill:#ffffff}
+.lv-sym{font:11px system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;fill:var(--lv-dim);text-anchor:middle}
+.lv-comment{font:11.5px system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;fill:#7b8290}
+.lv-num{font-size:11.5px;font-weight:600;fill:#8d94a2}
+.lv-mid{text-anchor:middle}
+.lv-mark{font-size:11px;font-weight:700;text-anchor:middle;fill:#9da4b2}
+.lv-fbname{font-size:11.5px;font-weight:700;text-anchor:middle;fill:#cfd4de}
+.lv-val{font-size:10px;text-anchor:middle;fill:var(--lv-dim)}
+.lv-now{fill:#eef1f6}
+
+/* wires & symbols: inactive = quiet thin slate, active = crisp bright white line + translucent frosted tint */
+.lv-wire{fill:none;stroke:var(--lv-line);stroke-width:1;stroke-linecap:square;shape-rendering:crispEdges;pointer-events:none}
+.lv-wire.on{stroke:var(--lv-on);stroke-width:2.25}
+.lv-dot{fill:var(--lv-line);pointer-events:none}
+.lv-dot.on{fill:var(--lv-on);r:3.2px}
+.lv-rail{fill:none;stroke:rgba(218,224,234,.52);stroke-width:1.75;shape-rendering:crispEdges}
+.lv-wires .lv-rail{pointer-events:none}
+.lv-bar{fill:none;stroke:var(--lv-off);stroke-width:1.5}
+.lv-slash{fill:none;stroke:var(--lv-off);stroke-width:1.5}
+.lv-fill{fill:none;stroke:none}
+/* conducts, but no power arrives: subtle dashed hairline */
+.cond>.lv-fill{stroke:rgba(232,237,245,.46);stroke-width:1;stroke-dasharray:2.5 2.5}
+/* energised: crisp white bars + delicate translucent frosted interior (no opaque neon block) */
+.on>.lv-fill{fill:var(--lv-on-fill);stroke:none}
+.lv-contact.on>.lv-bar,.lv-coil.on>.lv-bar{stroke:#ffffff;stroke-width:2.5}
+.on>.lv-slash{stroke:#ffffff;stroke-width:1.8}
+.on>.lv-mark{fill:#ffffff}
+
+.lv-fbbody{fill:#13151a;stroke:var(--lv-off);stroke-width:1.25}
+.lv-fbhead{fill:rgba(255,255,255,.035);stroke:var(--lv-off);stroke-width:1.25}
+.lv-fb.on>.lv-fbbody{stroke:var(--lv-on);stroke-width:2}
+.lv-fb.on>.lv-fbhead{stroke:var(--lv-on)}
+.lv-fb.done>.lv-fbhead{fill:rgba(240,244,250,.18);stroke:#ffffff;stroke-width:1.5}
+.lv-fb.done>.lv-fbname{fill:#ffffff}
+
+/* rungs and margin */
+.lv-band{fill:transparent;cursor:default}
+.lv-band.sel{fill:rgba(255,255,255,.022)}
+.lv-sep{stroke:var(--lv-hair);stroke-width:1;fill:none;pointer-events:none}
+.lv-mbg{fill:var(--lv-ground)}
+.lv-selbar{fill:transparent}
+.lv-margin{cursor:pointer;outline:none}
+.lv-margin.sel .lv-selbar{fill:#cfd6e2}
+.lv-margin.sel .lv-mbg{fill:#15171c}
+.lv-margin.sel .lv-num{fill:#f4f6fa}
+.lv-margin:focus-visible .lv-mbg{stroke:var(--lv-sel);stroke-width:1.5;stroke-dasharray:4 3}
+
+/* elements and outputs — 4-corner viewfinder reticle selection */
+.lv-item{outline:none;cursor:pointer}
+.lv-hit{fill:transparent}
+.lv-box{fill:transparent;stroke:transparent;stroke-width:1;pointer-events:none}
+.lv-reticle{fill:none;stroke:transparent;stroke-width:1.65;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges;pointer-events:none}
+@media (hover:hover){
+  .lv-node:hover>.lv-box,.lv-out:hover>.lv-box{fill:rgba(255,255,255,.025)}
+  .lv-node:hover>.lv-reticle,.lv-out:hover>.lv-reticle{stroke:rgba(255,255,255,.32)}
+  .lv-gap:hover .lv-ins{opacity:1}
+}
+.lv-item.sel>.lv-box{stroke:transparent;fill:rgba(255,255,255,.045)}
+.lv-item.sel>.lv-reticle{stroke:#f2f5fa;stroke-width:1.85}
+.lv-item:focus-visible>.lv-reticle{stroke:#ffffff;stroke-width:2}
+
+/* insertion mark between elements */
+.lv-gap{cursor:copy}
+.lv-ins{fill:none;stroke:#e4e9f2;stroke-width:1.8;opacity:0;pointer-events:none}
+.lv-gap:active .lv-ins{opacity:1}
+
+/* problems: error = crimson reticle & soft tint, warning = dashed subtle outline */
+.lv-item.lv-err>.lv-box{stroke:transparent;fill:rgba(232,99,87,.08)}
+.lv-item.lv-err>.lv-reticle{stroke:var(--lv-err);stroke-width:1.85}
+.lv-item.lv-warn>.lv-box{stroke:var(--lv-err);stroke-width:1;stroke-dasharray:2 3}
+.lv-item.sel.lv-err>.lv-box,.lv-item.sel.lv-warn>.lv-box{fill:rgba(232,99,87,.13)}
+.lv-item.sel.lv-err>.lv-reticle,.lv-item.sel.lv-warn>.lv-reticle{stroke:var(--lv-err);stroke-width:2.1}
+.lv-flag{cursor:help}
+.lv-flag>path{stroke:var(--lv-err);stroke-width:1.4;stroke-linejoin:round}
+.lv-flag.lv-err>path{fill:var(--lv-err)}
+.lv-flag.lv-warn>path{fill:var(--lv-ground)}
+.lv-flag.lv-err>.lv-bang{stroke:var(--lv-ground)}
+.lv-flag>.lv-bang{fill:none;stroke-width:1.3}
+.lv-hidden{display:none}
+
+@media (forced-colors:active){
+  .lv-wire.on,.lv-contact.on>.lv-bar,.lv-coil.on>.lv-bar{stroke:Highlight}
+}
+
+/* comment line above each rung — achromatic neutral */
+.lv-com{cursor:text;outline:none}
+.lv-combox{fill:rgba(255,255,255,.022)}
+.lv-com .lv-comment{font:11.5px ui-monospace,"Cascadia Mono",SFMono-Regular,Consolas,"Malgun Gothic",monospace;fill:#8a919e}
+.lv-com.empty .lv-comment{fill:#59606e}
+.lv-com:hover .lv-combox{fill:rgba(255,255,255,.06)}
+.lv-com:focus-visible .lv-combox{stroke:#cfd4dc;stroke-width:1}
+.lv-comedit{position:absolute;z-index:3;margin:0}
+#plcEditor .lv-comedit{height:28px;padding:0 10px;border-radius:7px;font:12px ui-monospace,"Cascadia Mono",SFMono-Regular,Consolas,"Malgun Gothic",monospace;color:#eef1f6;background:#0c0d11;border:1px solid rgba(255,255,255,.36);user-select:text}
+@media(max-width:740px){#plcEditor .lv-comedit{height:34px;font-size:16px}}
+/* Phones narrower than the 430 px drawing: shrink it so the coil column is on screen. */
+@media (max-width:429px){.lv-svg{width:100%;height:auto}}

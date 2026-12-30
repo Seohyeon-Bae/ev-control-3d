@@ -1,0 +1,1083 @@
+[
+ {
+  "box": "C1",
+  "lidTag": "box0Lid",
+  "device": "SB1 START",
+  "terminal": "13 NO",
+  "tag": "wire369",
+  "end": [
+   461.3,
+   252.55,
+   37.05
+  ],
+  "anchorCoords": [
+   461.3,
+   251.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply0"
+ },
+ {
+  "box": "C1",
+  "lidTag": "box0Lid",
+  "device": "SB1 START",
+  "terminal": "14 NO",
+  "tag": "wire370",
+  "end": [
+   478.7,
+   252.55,
+   37.05
+  ],
+  "anchorCoords": [
+   478.7,
+   251.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "start"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB2 D",
+  "terminal": "13 NO",
+  "tag": "wire371",
+  "end": [
+   563.3,
+   239.55,
+   37.05
+  ],
+  "anchorCoords": [
+   563.3,
+   238.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply1"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB2 D",
+  "terminal": "14 NO",
+  "tag": "wire372",
+  "end": [
+   580.7,
+   239.55,
+   37.05
+  ],
+  "anchorCoords": [
+   580.7,
+   238.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "D"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB3 N",
+  "terminal": "14 NO",
+  "tag": "wire373",
+  "end": [
+   580.7,
+   295.55,
+   37.05
+  ],
+  "anchorCoords": [
+   580.7,
+   294.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "N"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB4 R",
+  "terminal": "14 NO",
+  "tag": "wire374",
+  "end": [
+   580.7,
+   351.55,
+   37.05
+  ],
+  "anchorCoords": [
+   580.7,
+   350.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "R"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB2 D",
+  "terminal": "13 NO",
+  "tag": "wire375",
+  "end": [
+   563.3,
+   239.55,
+   37.05
+  ],
+  "anchorCoords": [
+   563.3,
+   238.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply1"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB3 N",
+  "terminal": "13 NO",
+  "tag": "wire375",
+  "end": [
+   563.3,
+   295.55,
+   37.05
+  ],
+  "anchorCoords": [
+   563.3,
+   294.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply1"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB3 N",
+  "terminal": "13 NO",
+  "tag": "wire376",
+  "end": [
+   563.3,
+   295.55,
+   37.05
+  ],
+  "anchorCoords": [
+   563.3,
+   294.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply1"
+ },
+ {
+  "box": "C2",
+  "lidTag": "box1Lid",
+  "device": "SB4 R",
+  "terminal": "13 NO",
+  "tag": "wire376",
+  "end": [
+   563.3,
+   351.55,
+   37.05
+  ],
+  "anchorCoords": [
+   563.3,
+   350.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply1"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS1 HEAD/REAR",
+  "terminal": "13 NO",
+  "tag": "wire377",
+  "end": [
+   665.3,
+   239.55,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   238.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS1 HEAD/REAR",
+  "terminal": "14 NO",
+  "tag": "wire378",
+  "end": [
+   682.7,
+   239.55,
+   33.05
+  ],
+  "anchorCoords": [
+   682.7,
+   238.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "light"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "14 NO",
+  "tag": "wire379",
+  "end": [
+   682.7,
+   295.55,
+   33.05
+  ],
+  "anchorCoords": [
+   682.7,
+   294.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "leftSel"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "24 NO",
+  "tag": "wire380",
+  "end": [
+   682.7,
+   322.45,
+   33.05
+  ],
+  "anchorCoords": [
+   682.7,
+   323.6,
+   29.9
+  ],
+  "axis": [
+   0,
+   -0.34,
+   -0.94
+  ],
+  "net": "rightSel"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SB5 HAZARD",
+  "terminal": "14 NO",
+  "tag": "wire381",
+  "end": [
+   682.7,
+   351.55,
+   37.05
+  ],
+  "anchorCoords": [
+   682.7,
+   350.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "hazard"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS1 HEAD/REAR",
+  "terminal": "13 NO",
+  "tag": "wire382",
+  "end": [
+   665.3,
+   239.55,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   238.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "23 NO",
+  "tag": "wire382",
+  "end": [
+   665.3,
+   322.45,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   323.6,
+   29.9
+  ],
+  "axis": [
+   0,
+   -0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "23 NO",
+  "tag": "wire383",
+  "end": [
+   665.3,
+   322.45,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   323.6,
+   29.9
+  ],
+  "axis": [
+   0,
+   -0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "13 NO",
+  "tag": "wire383",
+  "end": [
+   665.3,
+   295.55,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   294.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SS2 TURN",
+  "terminal": "13 NO",
+  "tag": "wire384",
+  "end": [
+   665.3,
+   295.55,
+   33.05
+  ],
+  "anchorCoords": [
+   665.3,
+   294.4,
+   29.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C3",
+  "lidTag": "box2Lid",
+  "device": "SB5 HAZARD",
+  "terminal": "13 NO",
+  "tag": "wire384",
+  "end": [
+   665.3,
+   351.55,
+   37.05
+  ],
+  "anchorCoords": [
+   665.3,
+   350.4,
+   33.9
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "supply2"
+ },
+ {
+  "box": "C4",
+  "lidTag": "box3Lid",
+  "device": "PL1 POWER",
+  "terminal": "X2 (-)",
+  "tag": "wire385",
+  "end": [
+   819.3,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   819.3,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return0"
+ },
+ {
+  "box": "C4",
+  "lidTag": "box3Lid",
+  "device": "PL1 POWER",
+  "terminal": "X1 (+)",
+  "tag": "wire386",
+  "end": [
+   836.7,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   836.7,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "powerLamp"
+ },
+ {
+  "box": "C4",
+  "lidTag": "box3Lid",
+  "device": "PL2 START",
+  "terminal": "X1 (+)",
+  "tag": "wire387",
+  "end": [
+   836.7,
+   308.55,
+   40.35
+  ],
+  "anchorCoords": [
+   836.7,
+   307.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "startLamp"
+ },
+ {
+  "box": "C4",
+  "lidTag": "box3Lid",
+  "device": "PL1 POWER",
+  "terminal": "X2 (-)",
+  "tag": "wire388",
+  "end": [
+   819.3,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   819.3,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return0"
+ },
+ {
+  "box": "C4",
+  "lidTag": "box3Lid",
+  "device": "PL2 START",
+  "terminal": "X2 (-)",
+  "tag": "wire388",
+  "end": [
+   819.3,
+   308.55,
+   40.35
+  ],
+  "anchorCoords": [
+   819.3,
+   307.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return0"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL3 D",
+  "terminal": "X2 (-)",
+  "tag": "wire389",
+  "end": [
+   921.3,
+   239.55,
+   40.35
+  ],
+  "anchorCoords": [
+   921.3,
+   238.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return1"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL3 D",
+  "terminal": "X1 (+)",
+  "tag": "wire390",
+  "end": [
+   938.7,
+   239.55,
+   40.35
+  ],
+  "anchorCoords": [
+   938.7,
+   238.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "dLamp"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL4 N",
+  "terminal": "X1 (+)",
+  "tag": "wire391",
+  "end": [
+   938.7,
+   295.55,
+   40.35
+  ],
+  "anchorCoords": [
+   938.7,
+   294.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "nLamp"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL5 R",
+  "terminal": "X1 (+)",
+  "tag": "wire392",
+  "end": [
+   938.7,
+   351.55,
+   40.35
+  ],
+  "anchorCoords": [
+   938.7,
+   350.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "gearR"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL3 D",
+  "terminal": "X2 (-)",
+  "tag": "wire393",
+  "end": [
+   921.3,
+   239.55,
+   40.35
+  ],
+  "anchorCoords": [
+   921.3,
+   238.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return1"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL4 N",
+  "terminal": "X2 (-)",
+  "tag": "wire393",
+  "end": [
+   921.3,
+   295.55,
+   40.35
+  ],
+  "anchorCoords": [
+   921.3,
+   294.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return1"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL4 N",
+  "terminal": "X2 (-)",
+  "tag": "wire394",
+  "end": [
+   921.3,
+   295.55,
+   40.35
+  ],
+  "anchorCoords": [
+   921.3,
+   294.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return1"
+ },
+ {
+  "box": "C5",
+  "lidTag": "box4Lid",
+  "device": "PL5 R",
+  "terminal": "X2 (-)",
+  "tag": "wire394",
+  "end": [
+   921.3,
+   351.55,
+   40.35
+  ],
+  "anchorCoords": [
+   921.3,
+   350.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return1"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL6 BRAKE",
+  "terminal": "X2 (-)",
+  "tag": "wire395",
+  "end": [
+   1022.0,
+   244.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1022,
+   244,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "return2"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL6 BRAKE",
+  "terminal": "X1 (+)",
+  "tag": "wire396",
+  "end": [
+   1042.0,
+   244.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1042,
+   244,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "brakeLamp"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL7 HEAD/REAR",
+  "terminal": "X1 (+)",
+  "tag": "wire397",
+  "end": [
+   1042.0,
+   300.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1042,
+   300,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "lightLamp"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL8 REVERSE",
+  "terminal": "X1 (+)",
+  "tag": "wire398",
+  "end": [
+   1042.0,
+   356.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1042,
+   356,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "reverseLamp"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL6 BRAKE",
+  "terminal": "X2 (-)",
+  "tag": "wire399",
+  "end": [
+   1022.0,
+   244.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1022,
+   244,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "return2"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL7 HEAD/REAR",
+  "terminal": "X2 (-)",
+  "tag": "wire399",
+  "end": [
+   1022.0,
+   300.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1022,
+   300,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "return2"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL7 HEAD/REAR",
+  "terminal": "X2 (-)",
+  "tag": "wire400",
+  "end": [
+   1022.0,
+   300.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1022,
+   300,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "return2"
+ },
+ {
+  "box": "C6",
+  "lidTag": "box5Lid",
+  "device": "PL8 REVERSE",
+  "terminal": "X2 (-)",
+  "tag": "wire400",
+  "end": [
+   1022.0,
+   356.0,
+   39.35
+  ],
+  "anchorCoords": [
+   1022,
+   356,
+   36
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "net": "return2"
+ },
+ {
+  "box": "C7",
+  "lidTag": "box6Lid",
+  "device": "PL9 LEFT",
+  "terminal": "X2 (-)",
+  "tag": "wire401",
+  "end": [
+   1125.3,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   1125.3,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return3"
+ },
+ {
+  "box": "C7",
+  "lidTag": "box6Lid",
+  "device": "PL9 LEFT",
+  "terminal": "X1 (+)",
+  "tag": "wire402",
+  "end": [
+   1142.7,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   1142.7,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "left"
+ },
+ {
+  "box": "C7",
+  "lidTag": "box6Lid",
+  "device": "PL10 RIGHT",
+  "terminal": "X1 (+)",
+  "tag": "wire403",
+  "end": [
+   1142.7,
+   308.55,
+   40.35
+  ],
+  "anchorCoords": [
+   1142.7,
+   307.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "right"
+ },
+ {
+  "box": "C7",
+  "lidTag": "box6Lid",
+  "device": "PL9 LEFT",
+  "terminal": "X2 (-)",
+  "tag": "wire404",
+  "end": [
+   1125.3,
+   252.55,
+   40.35
+  ],
+  "anchorCoords": [
+   1125.3,
+   251.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return3"
+ },
+ {
+  "box": "C7",
+  "lidTag": "box6Lid",
+  "device": "PL10 RIGHT",
+  "terminal": "X2 (-)",
+  "tag": "wire404",
+  "end": [
+   1125.3,
+   308.55,
+   40.35
+  ],
+  "anchorCoords": [
+   1125.3,
+   307.4,
+   37.2
+  ],
+  "axis": [
+   0,
+   0.34,
+   -0.94
+  ],
+  "net": "return3"
+ }
+]

@@ -1,0 +1,13 @@
+# Build outputs (generated via `python build.py`)
+dist/
+preview.html
+*.mp4
+*.mov
+*.mkv
+
+# Local caches & Vercel metadata
+__pycache__/
+*.pyc
+.vercel/
+.DS_Store
+Thumbs.db

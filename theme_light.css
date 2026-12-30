@@ -1,0 +1,1841 @@
+/* ==================== LABORATORY LIGHT THEME (html.themeLight) ====================
+   Appended after every other stylesheet. Three layers:
+   1. tokens, 2. a light mirror of each dark colour rule (same order, same cascade),
+   3. hand-set design rules at the end of the file. */
+
+/* ---- mirrored from style.css ---- */
+html.themeLight body{color:var(--t1);background:var(--deep)}
+html.themeLight button,html.themeLight input{color:inherit}
+html.themeLight button{background:none;color:var(--t2)}
+html.themeLight button:hover{color:var(--t1);background:var(--raise)}
+html.themeLight button:focus-visible,html.themeLight summary:focus-visible,html.themeLight input:focus-visible{outline-color:var(--amber)}
+html.themeLight a{color:var(--t1)}
+html.themeLight header{border-bottom-color:var(--line)}
+html.themeLight .views button.active{color:var(--t1);background:var(--raise)}
+html.themeLight .views span{background:var(--line2)}
+html.themeLight #stage{background:#7c7e81}
+html.themeLight #labels button{background:var(--page);color:var(--t1)}
+html.themeLight #labels button::before{background:var(--page)}
+html.themeLight #labels button::after{background:var(--green)}
+html.themeLight #labels button:hover{background:var(--raise)}
+html.themeLight .tools{background:var(--page)}
+html.themeLight .tools button+button{box-shadow:inset 1px 0 var(--line)}
+html.themeLight .tools button.active{color:var(--amber)}
+html.themeLight .foot{background:var(--page);color:var(--t2)}
+html.themeLight #tip{background:var(--page)}
+html.themeLight #load{background:var(--page);color:var(--t2)}
+html.themeLight aside{background:var(--page);border-left-color:var(--line);scrollbar-color:rgba(15,23,42,.12) transparent}
+html.themeLight #dial .tick{stroke:#8a94a6}
+html.themeLight #dial .big{stroke:var(--t1)}
+html.themeLight #dial text{fill:var(--t2)}
+html.themeLight #dial .unit{fill:var(--t3)}
+html.themeLight #needle{stroke:var(--amber)}
+html.themeLight .read small{color:var(--t3)}
+html.themeLight .gears{border-color:var(--line)}
+html.themeLight .gears b{color:#5f697b}
+html.themeLight .gears b+b{border-left-color:var(--line)}
+html.themeLight .gears .lit{color:var(--t1);background:var(--raise)}
+html.themeLight #why{color:var(--t2)}
+html.themeLight #why.warn{color:var(--amber)}
+html.themeLight .facts dt{color:var(--t3)}
+html.themeLight details{border-top-color:var(--line)}
+html.themeLight summary::after{color:var(--t3)}
+html.themeLight details p{color:var(--t2)}
+html.themeLight .io{color:var(--t3)}
+html.themeLight .io i{background:#c3cad6}
+html.themeLight .io.live{color:var(--t1)}
+html.themeLight .io.live i{background:var(--green)}
+html.themeLight .log{color:var(--t2);border-bottom-color:var(--line)}
+html.themeLight .log time{color:var(--t3)}
+html.themeLight #panel{background:var(--deep);border-top-color:var(--line)}
+html.themeLight .obox h3{color:var(--t3)}
+html.themeLight .obox .dev{color:var(--t3)}
+html.themeLight .obox .dev:has(.lit){color:var(--t1)}
+html.themeLight .pbtn button{background:var(--card);border-color:var(--line2);color:var(--t1)}
+html.themeLight .pbtn button:hover{background:var(--raise);border-color:rgba(15,23,42,.305)}
+html.themeLight .lens{background:var(--off);box-shadow:inset 0 1px 2px #0009,0 0 0 1px #ffffff1f}
+html.themeLight .lens.lit{background:var(--on);box-shadow:0 0 0 1px #ffffff44,inset 0 1px 2px #ffffff70}
+html.themeLight .obox .dev.sig{background:#ffffff;border-color:rgba(15,23,42,.12);color:#4b5565}
+html.themeLight .obox .dev.sig .sigDot{border-color:#72727e;background:transparent}
+html.themeLight .obox .dev.sig .sigState{background:#ffffff;color:#5f697b;border-color:rgba(15,23,42,.12)}
+html.themeLight .obox .dev.sig.lit{background:#e7f6ec;border-color:rgba(22,163,74,1);color:#141821}
+html.themeLight .obox .dev.sig.lit .sigDot{background:var(--green);border-color:var(--green)}
+html.themeLight .obox .dev.sig.lit .sigState{background:var(--green);border-color:var(--green);color:#ffffff}
+html.themeLight .cbox{background:var(--card);border-color:var(--line)}
+html.themeLight .cbox h3{color:var(--t3)}
+html.themeLight .devs .dev>span{color:var(--t1)}
+html.themeLight kbd{color:#2b3344;background:#ffffff;border-color:var(--line2)}
+html.themeLight .push,html.themeLight .knob{border-color:#55555b}
+html.themeLight .push.red,html.themeLight .push.red:hover{background:#b82820}
+html.themeLight .push.green,html.themeLight .push.green:hover{background:#168249}
+html.themeLight .push:hover,html.themeLight .knob:hover{border-color:#808088}
+html.themeLight .push.active{border-color:#f2f2f4;box-shadow:0 0 0 2px #ffffff2e,0 0 12px #ffffff24}
+html.themeLight .knob,html.themeLight .knob:hover{background:#0b0b0c}
+html.themeLight .knob i{background:#3e3e44}
+html.themeLight .knob i:before{background:#f2f2f4}
+html.themeLight .knob.active{border-color:#9b9ba5}
+html.themeLight .seg button{background:#f6f7fa;border-color:var(--line)}
+html.themeLight .seg button:hover{background:var(--raise);border-color:var(--line2)}
+html.themeLight .seg button.active{background:var(--raise);border-color:rgba(15,23,42,.317);color:var(--t1)}
+html.themeLight .mcb,html.themeLight .mcb:hover{background:transparent}
+html.themeLight .mcb.active{box-shadow:0 0 0 1.5px #e5372299}
+html.themeLight .mcb-flag.off{background:#1d7545;color:#ebfff4}
+html.themeLight .mcb-flag.on{background:#d93829;color:#fff5f4;box-shadow:inset 0 0 0 1px #ff9a9066}
+html.themeLight .mcb-arm{background:linear-gradient(180deg,#484d57,#22252c);box-shadow:inset 0 0 0 1px #6a707e66}
+html.themeLight .mcb-tie{background:linear-gradient(180deg,#202329 0%,#353942 48%,#666c78 100%);box-shadow:0 -2px 4px #00000099,inset 0 1px 0 #00000080,inset 0 -1px 0 #ffffff42}
+html.themeLight .mcb.active .mcb-tie{background:linear-gradient(180deg,#686e7b 0%,#353942 52%,#1c1f25 100%);box-shadow:0 2px 4px #00000099,inset 0 1px 0 #ffffff45,inset 0 -1px 0 #00000080}
+html.themeLight .mcb-tie:after{background:#9ba2af}
+html.themeLight .mcb.active .mcb-tie:after{background:#f26c5e}
+html.themeLight .mcb-cap .mcb-tag{background:#1a3d2b;color:#a8f0c8;border-color:#2b6e49}
+html.themeLight .mcb-cap .mcb-tag.on{background:#d93829;border-color:#d93829;color:#fff5f4}
+html.themeLight .foot2,html.themeLight .foot2:hover{background:#0b0b0c;border-color:#323238;color:#f2f2f4}
+html.themeLight .foot2 i{background:repeating-linear-gradient(0deg,#595960 0 2px,#3a3a40 2px 8px)}
+html.themeLight #brake.active{border-color:#e05a4f}
+html.themeLight #brake.active i{background:repeating-linear-gradient(0deg,#e06055 0 2px,#ad352c 2px 8px)}
+html.themeLight .gas.active{border-color:#e9ae4388}
+html.themeLight .gas b{background:#0b0b0ce6}
+html.themeLight #fine{background:var(--raise);border-color:var(--line2);box-shadow:0 8px 24px rgba(15,23,42,.103)}
+html.themeLight input[type=range]{accent-color:var(--amber)}
+html.themeLight .fineRow button{background:#ffffff;color:var(--t1)}
+html.themeLight .fineRow button:hover{background:#e9edf3}
+html.themeLight .fineRow label{color:var(--t2)}
+html.themeLight .fineRow input{background:var(--deep);border-color:var(--line2)}
+html.themeLight #fine p{color:var(--t2)}
+html.themeLight #fine p b{color:var(--t1)}
+html.themeLight dialog{border-color:var(--line2);background:var(--card);color:var(--t1);scrollbar-color:rgba(15,23,42,.12) transparent}
+html.themeLight dialog::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #modal .spread{background:var(--card)}
+html.themeLight #modal p{color:var(--t2)}
+html.themeLight td{border-top-color:var(--line);color:var(--t2)}
+html.themeLight td:first-child{color:var(--t1)}
+html.themeLight .keygrid button{border-bottom-color:var(--line);color:var(--t1)}
+html.themeLight .keygrid .active{background:var(--raise)}
+html.themeLight .keygrid .active kbd{color:var(--amber);border-color:var(--amber)}
+html.themeLight .hold input{accent-color:var(--amber)}
+html.themeLight #keysReset{background:var(--raise);color:var(--t1)}
+@media(max-width:740px){
+html.themeLight .obox{background:var(--card);border-color:var(--line)}
+html.themeLight .obox h3{color:var(--t3)}
+html.themeLight #panel.folded .obox-sig{border-color:var(--line2)}
+}
+/* ---- mirrored from lab.css ---- */
+html.themeLight .labbar{background:rgba(255,255,255,.961);border-color:rgba(15,23,42,.12)}
+html.themeLight .labbar button,html.themeLight #body .choice{background:var(--raise);color:var(--t1);border-color:var(--line2)}
+html.themeLight .labbar .bad,html.themeLight #body .bad{color:#c81e1e;border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.13)}
+html.themeLight #body .good{color:#15803d}
+html.themeLight #body .choice:hover:not(:disabled),html.themeLight .labbar button:hover{background:#e9edf3;border-color:rgba(15,23,42,.35)}
+html.themeLight #modal .spread>button{border-color:var(--line2)}
+html.themeLight #body select{background:var(--deep);color:var(--t1);border-color:rgba(15,23,42,.35)}
+html.themeLight #body .readout{color:var(--t1);background:var(--deep);border-color:var(--line)}
+html.themeLight #body input[type=range]{accent-color:var(--amber)}
+html.themeLight .pinpoint{border-color:white;box-shadow:0 0 0 2px #ae351c;background:#f7552d}
+html.themeLight #labels .leader{background:#1c242f;box-shadow:0 0 1px #fff}
+html.themeLight #labels .nameTag,html.themeLight #labels button.nameTag{background:rgba(255,255,255,.94);color:#141821;box-shadow:none}
+html.themeLight #labels .nameTag.active{color:#15803d;background:#e7f6ec}
+html.themeLight #labels button.nameTag:hover{background:#f6f7fa}
+html.themeLight #labels .leader{background:#1b28368a;box-shadow:0 0 1px #fff9}
+html.themeLight #pedalBtn i{background:repeating-linear-gradient(0deg,#61616a 0px 2px,#383840 2px 8px)}
+html.themeLight #pedalBtn::before{background:linear-gradient(to top,#ffbc53 calc(var(--press,0)*100%),#38383e 0)}
+html.themeLight #trimBtn{color:#141821;background:#e9edf3;border-color:#4b4c54}
+html.themeLight #trimBtn[aria-expanded=true]{color:#b45309;border-color:rgba(217,119,6,1)}
+html.themeLight .iconButton svg{fill:none;stroke:currentColor}
+html.themeLight .iconButton.chosen{color:var(--amber)}
+html.themeLight .partHead{border-bottom-color:var(--line);color:var(--t1)}
+html.themeLight .partGrid figure{background:var(--deep);border-color:var(--line)}
+html.themeLight .partGrid img{background:#b8bcc0}
+html.themeLight .partGrid figcaption{color:var(--t2)}
+html.themeLight .pinDot{border-color:#fff;background:#e9ae43cc;box-shadow:0 1px 3px #0009}
+html.themeLight .pinDot:hover{background:#f7552d}
+html.themeLight .pinDot.bad{background:#f0493f}
+html.themeLight .guideTable th{color:var(--t3);border-bottom-color:var(--line2)}
+html.themeLight .guideNote{color:var(--t3)}
+html.themeLight #testMenu{background:rgba(255,255,255,.961);border-color:rgba(15,23,42,.12)}
+html.themeLight #testBtn svg{fill:none;stroke:currentColor}
+html.themeLight #testBtn::after{border-color:currentColor}
+html.themeLight #body .choice.coverBtn.off{color:#b45309;border-color:rgba(217,119,6,1);background:#fdf3e2}
+html.themeLight #body .choice.locked{background:none;color:#4b5565}
+html.themeLight #body .choice.locked b{color:#4b5565}
+html.themeLight .pinDot.locked{background:#525864aa;border-color:#c6ccd4}
+html.themeLight .pinDot.locked:hover{background:#767e8c}
+html.themeLight .coverChip{border-color:rgba(15,23,42,.667);background:rgba(255,255,255,.94);color:#141821;box-shadow:0 2px 6px rgba(15,23,42,.117)}
+html.themeLight .coverChip:hover{background:#ffffff;border-color:#1c2230}
+html.themeLight .coverChip.removed{background:#fdf3e2;border-color:rgba(217,119,6,1);color:#b45309}
+html.themeLight #slotOutlines polygon{fill:none}
+html.themeLight #slotOutlines polygon.target{stroke:rgba(255,255,255,.88);fill:rgba(255,255,255,.05);filter:drop-shadow(0 0 1px rgba(0,0,0,.8))}
+html.themeLight #slotOutlines polygon.loose{stroke:rgba(220,224,230,.52);fill:none}
+html.themeLight #slotOutlines polygon.held{stroke:rgba(255,255,255,.88);fill:rgba(255,255,255,.03)}
+html.themeLight #slotOutlines polygon.solo.hover,html.themeLight #slotOutlines polygon.hover{stroke:rgba(255,255,255,.84);fill:rgba(255,255,255,.07);filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+html.themeLight #slotOutlines polygon.target.hover,html.themeLight #slotOutlines polygon.over{stroke:#ffffff;fill:rgba(255,255,255,.12);filter:drop-shadow(0 0 4px rgba(255,255,255,.32))}
+html.themeLight #socketDock:not([hidden]){background:rgba(246,247,250,.94);color:#141821;border-color:rgba(15,23,42,.126);box-shadow:0 8px 24px rgba(15,23,42,.092)}
+html.themeLight #socketDock small{color:#5f697b}
+html.themeLight #socketDock button{background:rgba(15,23,42,.036);border-color:rgba(15,23,42,.084);color:#2b3344}
+html.themeLight #socketDock button:hover{background:rgba(15,23,42,.072);border-color:rgba(15,23,42,.168);color:#141821}
+html.themeLight #socketDock button.primary{background:rgba(15,23,42,.096);color:#141821;border-color:rgba(15,23,42,.357)}
+html.themeLight #socketDock button.primary:hover{background:rgba(15,23,42,.144);border-color:rgba(15,23,42,.52)}
+html.themeLight #viewMenu{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.126);box-shadow:0 12px 32px rgba(15,23,42,.106)}
+html.themeLight #viewMenu .vmHead{color:#5f697b}
+html.themeLight #viewMenu button{background:rgba(15,23,42,.015);border-color:transparent;color:#141821}
+html.themeLight #viewMenu button small{color:#5f697b}
+html.themeLight #viewMenu button:hover{background:rgba(15,23,42,.048);border-color:rgba(15,23,42,.126);color:#141821}
+html.themeLight #viewMenu button.cur{background:#ffffff;border-color:rgba(15,23,42,.336);color:#141821}
+html.themeLight #viewMenu button.cur strong::before{background:#1c2230}
+html.themeLight #viewBtn::after{border-color:currentColor}
+html.themeLight #slotOutlines .chev path{fill:none;stroke:#fff}
+html.themeLight #slotOutlines .chev path.rim{stroke:#101216}
+/* ---- mirrored from mobile.css ---- */
+@media(min-width:1101px){
+html.themeLight #panel .cbox{background:#ffffff;border-color:rgba(15,23,42,.12)}
+html.themeLight #panel .cbox h3{color:#4b5565}
+html.themeLight .views button.active{box-shadow:inset 0 -2px rgba(22,163,74,.7)}
+}
+@media(max-width:740px){
+html.themeLight #panel{background:#f6f7fa}
+html.themeLight #panel .driveStrip{color:#141821}
+html.themeLight .driveStrip #quickGear{background:#e7f6ec;color:#15803d}
+html.themeLight .driveStrip #quickState{color:#2b3344}
+html.themeLight .driveStrip #quickState.trip{color:#b45309}
+html.themeLight #gIn .cbox{border-color:rgba(15,23,42,.12);background:#ffffff}
+html.themeLight .views button.active{box-shadow:inset 0 -2px rgba(22,163,74,.7)}
+html.themeLight #panel #fine{box-shadow:0 0 0 100vmax rgba(15,23,42,.28);background:#ffffff}
+}
+html.themeLight #sound[aria-pressed=false]{color:#b45309}
+html.themeLight #panel .devs button.active.push{outline-color:#1c2230}
+@media(max-width:740px){
+html.themeLight #gIn .turnsel .seg button.active{background:#1c2230;color:#ffffff}
+}
+html.themeLight header .views button,html.themeLight header .views button:hover,html.themeLight header .views button:active,html.themeLight header .views button.active{background:transparent;box-shadow:none;color:var(--t2)}
+html.themeLight header .views button:focus-visible{outline-color:var(--t3)}
+@media(max-width:740px),(min-width:741px) and (max-height:520px){
+html.themeLight #hud{background:rgba(255,255,255,.941);border-color:rgba(15,23,42,.12);color:#5f697b}
+html.themeLight #hud.fault{border-color:rgba(220,38,38,1)}
+html.themeLight #hud .hudGears b{color:#a7afbd}
+html.themeLight #hud .hudGears b.on[data-g=n]{color:#15803d}
+html.themeLight #hud .hudGears b.on:not([data-g=n]){color:#c81e1e}
+html.themeLight #hud .hudRpm strong{color:#141821}
+html.themeLight #hud .hudRpm small{color:#5f697b}
+html.themeLight #hud .hudThr{background:#dde2ea}
+html.themeLight #hud .hudThr i{background:rgba(217,119,6,1)}
+html.themeLight #hud .hudSig i{background:#c3cad6;color:#8a94a6}
+html.themeLight #hud .hudSig i.on{background:#e7f6ec;color:#15803d}
+html.themeLight #hud .hudInd i{color:#a7afbd}
+html.themeLight #hud .hudInd svg{fill:currentColor}
+html.themeLight #hud .hudInd i.on:not(.hudBrk){color:#b45309}
+html.themeLight #hud .hudBrk.on{color:#c81e1e;background:rgba(220,38,38,1)}
+}
+@media(max-width:740px),(min-width:741px) and (max-height:520px){
+html.themeLight #hud .hudFold{fill:none;stroke:#5f697b}
+html.themeLight #hud:focus-visible{outline-color:#1c2230}
+}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob){background:transparent;box-shadow:none}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob):focus-visible{outline-color:#b5e7fd}
+html.themeLight #panel #gIn :is(.push,.knob)::before,html.themeLight #panel #gIn .push::after{background:radial-gradient(circle,#111316 54%,#4c5359 56%,#17191b 58%,transparent 60%),
+ conic-gradient(from -45deg,#fff,#a4a9ad 12%,#505358 22%,#e9ebec 36%,#868a91 48%,#e1e3e3 64%,#64686c 77%,#e0e3e5 95%,#fff);box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #0008,0 0 0 1px #050607,0 2px 0 1px #414448,0 4px 5px #000b}
+html.themeLight #panel #gIn .push::after{background:radial-gradient(ellipse 70% 30% at 44% 6%,#ffffff45,transparent),
+ linear-gradient(155deg,var(--top),var(--base) 67%,#0f0f10);box-shadow:inset 0 1px 1px var(--shine),inset 0 -1px 2px #0005,0 2px 0 #0f0f10,0 3px 3px #000b}
+html.themeLight #panel #gIn .push:is(:active,.hit)::after{box-shadow:inset 0 3px 5px #0009}
+html.themeLight #panel #gIn .push.active::before{box-shadow:0 0 0 1.5px #fcfffa,0 0 9px #fffffe66,0 3px 4px #0009}
+html.themeLight #panel #gIn .knob i{background:linear-gradient(90deg,#090a0d,#484c52 16%,#25282d 35%,#191b20 83%,#08090b);box-shadow:inset 0 1px 1px #ffffff66,1px 2px 2px 1px #000a}
+html.themeLight #panel #gIn .knob i:before{background:#faf9ec;box-shadow:0 0 1px #fff9}
+html.themeLight #panel #gIn .foot2{background:linear-gradient(#08090b,#1b1c1e);box-shadow:inset 0 3px 6px #000c,0 1px 0 #ffffff20;border-color:#08090a}
+html.themeLight #panel #gIn .foot2 i{background:linear-gradient(105deg,#fff2,transparent 32%,#0002),repeating-linear-gradient(0deg,#18191c 0 2px,#2d3034 2px,#474a50 5px,#63676a 6px,#222528 7px);box-shadow:inset 0 1px 1px #fff5,inset 0 -1px 1px #000a,0 2px 1px #090a0b,0 3px 2px #000a}
+html.themeLight #panel #gIn #brake.active{box-shadow:inset 0 0 0 2px #ec5341,0 0 6px #fc463736}
+html.themeLight #panel #gIn #pct{text-shadow:none}
+html.themeLight #panel #gIn .mcb-svg{filter:drop-shadow(0 2px 1px #000a)}
+html.themeLight .foot .mHint{color:#5f697b}
+html.themeLight .foot .mHint:hover{color:#2b3344}
+html.themeLight .foot .mHint svg{stroke:currentColor;fill:none}
+html.themeLight .foot .mHint kbd{background:rgba(15,23,42,.036);border-color:rgba(15,23,42,.126);color:inherit}
+html.themeLight #stage .labbar{box-shadow:none;background:none}
+html.themeLight #stage #testBtn{border-color:rgba(15,23,42,.156);background:rgba(255,255,255,.961);box-shadow:none}
+html.themeLight #stage .tools button.chosen,html.themeLight #stage .tools button.active{background:#ffffff;color:#141821}
+html.themeLight #labels button.nameTag{background:rgba(246,247,250,.94);color:#141821;box-shadow:0 2px 6px rgba(15,23,42,.048)}
+html.themeLight #labels button.nameTag.active{color:#141821;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(15,23,42,.45),0 2px 6px rgba(15,23,42,.062)}
+html.themeLight #labels button.nameTag:hover{background:#ffffff;color:#141821}
+html.themeLight #panel .obox .dev.sig{background:none;color:#4b5565}
+html.themeLight #panel .obox .dev.sig.lit{color:#141821}
+html.themeLight #panel .obox .dev.sig.lit .sigDot{background:#1c2230;border-color:#1c2230}
+html.themeLight #panel #gIn .cbox,html.themeLight #panel .obox{background:none}
+html.themeLight #panel #gIn .cbox+.cbox{border-left-color:rgba(15,23,42,.12)}
+html.themeLight #panel #gIn h3,html.themeLight #panel .obox h3{color:#4b5565}
+html.themeLight #panel #gIn .mcb.active{box-shadow:none}
+html.themeLight #panel #gIn .mcb-tag{color:#15803d;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.32);padding:0 5px;border-radius:3px}
+html.themeLight #panel #gIn .mcb-tag.on{color:#ffffff;background:#c81e1e;border-color:#c81e1e}
+html.themeLight #panel #gIn .devs button.push::before,html.themeLight #panel #gIn .devs button.knob::before{background:radial-gradient(circle,#1a1c20 55%,#0d0e10 58%,transparent 60%),linear-gradient(145deg,#d0d2d4,#7c8085 50%,#acafb3);box-shadow:inset 0 1px 0 #ffffff42,0 1px 2px #0009}
+html.themeLight #panel #gIn .devs button.push::after{background:linear-gradient(170deg,var(--top),var(--base) 80%);box-shadow:inset 0 1px 1px #ffffff40,0 2px 0 #0f0f10}
+html.themeLight #panel #gIn .devs button.push.active::before{box-shadow:0 0 0 1px #17191c,0 0 0 2px #edeff0}
+html.themeLight #panel #gIn .devs button.push:is(.hit,:active)::after{box-shadow:inset 0 2px 4px #0006}
+html.themeLight #panel #gIn #brake.active{box-shadow:inset 0 0 0 1px #ddd}
+html.themeLight #hud .hudSig i{color:#5f697b;background:none}
+html.themeLight #hud .hudSig i.on{color:#141821;background:none}
+html.themeLight #hud .hudSig i::before{border-color:currentColor}
+html.themeLight #hud .hudSig i.on::before{background:currentColor}
+html.themeLight #hud .hudGears b.on[data-g],html.themeLight #hud .hudGears b.on:not([data-g=n]){color:#141821}
+html.themeLight #hud .hudGears b{color:#5f697b}
+html.themeLight #hud .hudInd i:not(.on){color:#5f697b}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #panel #gIn .cbox:nth-child(n+3){border-top-color:rgba(15,23,42,.12)}
+html.themeLight #panel #gIn .cbox:nth-child(2){border-left-color:rgba(15,23,42,.12)}
+html.themeLight #panel #quickState.trip{color:#b45309}
+}
+@media(min-width:640px) and (max-height:520px){
+html.themeLight #panel #gIn .cbox:nth-child(2){border-top-color:rgba(15,23,42,.12)}
+}
+html.themeLight header .views select{background:transparent;color:var(--t2)}
+html.themeLight header .views option{color:#141821;background:#ffffff}
+html.themeLight #stage .tools{background:var(--page);border-top-color:var(--line)}
+html.themeLight #stage .tools .toolSep{background:#e7ebf1;box-shadow:inset 1px 0 var(--line),inset -1px 0 var(--line)}
+html.themeLight #stage .tools .toolSep+button{box-shadow:none}
+html.themeLight #stage .tools .foot{background:none;box-shadow:inset 1px 0 var(--line)}
+html.themeLight header nav .navSep{background:var(--line)}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #stage #socketDock:not([hidden]){background:rgba(255,255,255,.961);box-shadow:0 2px 8px rgba(15,23,42,.029)}
+html.themeLight #stage #socketDock button{background:none;color:#141821}
+html.themeLight #stage #socketDock button.primary{color:#141821}
+html.themeLight #stage #socketDock button:active{background:rgba(15,23,42,.054)}
+html.themeLight #stage #socketDock button:last-child{color:#4b5565}
+html.themeLight #stage .tools button{color:#4b5565;background:transparent}
+html.themeLight #stage .tools button.active,html.themeLight #stage .tools button[aria-pressed=true]{color:#141821;background:#ffffff}
+html.themeLight #stage #hud{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.099)}
+html.themeLight #stage #hud.fault{border-color:rgba(220,38,38,.62)}
+html.themeLight #panel{background:#f6f7fa}
+html.themeLight #panel #gIn .cbox{background:none;border-color:rgba(15,23,42,.095)}
+html.themeLight #panel .pbtn{border-top-color:rgba(15,23,42,.095)}
+html.themeLight #panel .pbtn button{background:none;color:#4b5565}
+}
+@media(max-width:600px){
+html.themeLight header nav #help::before{border-color:currentColor}
+}
+html.themeLight #panel #gIn .dev>button.push.active+span{background:none;color:#141821}
+html.themeLight #panel #gIn .seg button.active{background:#ffffff;color:#141821;border-color:#6e7480}
+html.themeLight #panel #gIn .seg button.active kbd{background:#e9edf3;color:#141821;border-color:#525864}
+html.themeLight .gears{background:#ffffff;border-color:rgba(15,23,42,.12)}
+html.themeLight .gears b{color:#475569}
+html.themeLight .gears b.lit[data-lamp=n],html.themeLight .gears b.lit:not([data-lamp=n]){background:#ffffff;color:#141821}
+html.themeLight #dial .dialTrack{fill:none;stroke:#ffffff}
+html.themeLight #dial .dialArc{fill:none;stroke:#2b3344}
+html.themeLight #dial .dialArc.red{stroke:#c81e1e}
+html.themeLight #dial .redline{fill:#c81e1e}
+html.themeLight #dial .tick.red{stroke:#ffffff}
+html.themeLight #dial .big.red{stroke:#141821}
+html.themeLight #dial text.red{fill:#c81e1e}
+html.themeLight #dial #needle{stroke:#141821;filter:drop-shadow(0 0 3px rgba(15,23,42,.32))}
+html.themeLight #tip{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.126);color:#141821;box-shadow:0 6px 18px rgba(15,23,42,.084)}
+html.themeLight #why{color:#4b5565}
+html.themeLight #why:hover{color:var(--t1)}
+html.themeLight #why.warn{color:#141821}
+html.themeLight #why.fault:not(.warn){color:#c81e1e}
+html.themeLight .ioSec{color:#8a94a6;border-bottom-color:var(--line)}
+html.themeLight .io[data-fk]:hover{background:rgba(15,23,42,.036);color:var(--t1)}
+html.themeLight .io.live{color:#141821;background:rgba(15,23,42,.03)}
+html.themeLight .io.live i{background:#1c2230}
+html.themeLight .iconButton.chosen{color:#141821}
+html.themeLight #stage .tools button.iconButton[aria-pressed=true]{box-shadow:inset 0 -1.5px rgba(15,23,42,1);color:#141821}
+html.themeLight #panel #gIn .foot2::after{background:#d4d8df}
+html.themeLight #panel #gIn #brake::after{background:#d4d8df}
+html.themeLight #panel #gIn #brake.latched+span{color:#141821}
+html.themeLight #trimBtn[aria-expanded=true]{color:#141821;border-color:#7c828e}
+html.themeLight input[type=range]{accent-color:#1c2230}
+html.themeLight :is(button,summary,select,input,[tabindex]):focus-visible{outline-color:#1c2230}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob):focus-visible{outline-color:#cfd4dc}
+html.themeLight header nav button:focus-visible,html.themeLight #stage .tools button:focus-visible{outline-color:#1c2230}
+@media(max-width:740px){
+html.themeLight #gIn .turnsel .seg button.active{background:#ffffff;color:#141821;border-color:#6e7480}
+}
+html.themeLight #stage .tools button.iconButton[aria-pressed=true]{box-shadow:inset 0 -1.5px rgba(15,23,42,1);color:#141821}
+html.themeLight header nav button:active,html.themeLight .pbtn button:active,html.themeLight #modal button:active{background:var(--raise);color:var(--t1)}
+html.themeLight :is(button,summary,select,input,[tabindex]):focus-visible{outline-color:#1c2230}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob):focus-visible{outline-color:#cfd4dc}
+html.themeLight header nav button:focus-visible,html.themeLight #stage .tools button:focus-visible{outline-color:#1c2230}
+html.themeLight #why.fault:not(.warn){color:#c81e1e}
+html.themeLight #panel .driveStrip #quickState.warn{color:#141821}
+html.themeLight .recover{color:#c81e1e!important}
+html.themeLight .pinLegend b{color:var(--t1)}
+@media(min-width:601px){
+html.themeLight #faults.bad::after{color:var(--t3)}
+}
+html.themeLight #panel kbd{background:rgba(15,23,42,.024);color:#4b5565}
+html.themeLight .pbtn button{background:none;border-color:transparent;color:var(--t2)}
+html.themeLight #panel #gIn .seg button{background:none;border-color:transparent}
+html.themeLight #panel #gIn .seg button.active{background:#ffffff;border-color:#8c95a3;color:#141821}
+html.themeLight #panel #trimBtn{background:rgba(15,23,42,.042)}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob){background:none;box-shadow:none}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob)::before{background:#0b0c0e;border-color:#a9adb2;box-shadow:0 0 0 1px #050607,inset 0 0 0 1px #5f6368,0 -1px 0 0 #dde0e2}
+html.themeLight #panel #gIn .devs .dev>button.push::after{background:var(--base);box-shadow:inset 0 0 0 1px #00000059}
+html.themeLight #panel #gIn .devs .dev>button.push:is(.hit,.held,:active)::after{box-shadow:inset 0 0 0 2px #00000073}
+html.themeLight #panel #gIn .devs .dev>button.push.active::before{box-shadow:0 0 0 1px #111316,0 0 0 3px #eceef0}
+html.themeLight #panel #gIn .devs .dev>button.knob i{background:#2b2d30;border-color:#54585d;box-shadow:0 2px 0 #000a}
+html.themeLight #panel #gIn .devs .dev>button.knob i::before{background:#f4f4ee;box-shadow:none}
+html.themeLight #panel #gIn .devs .dev>button.knob:active::before{border-color:#c9cdd1}
+html.themeLight .pos{color:#5f697b}
+html.themeLight #panel #gIn .pos b.on{color:#141821}
+html.themeLight .mcb-arm,html.themeLight .mcb-tie,html.themeLight .mcb.active .mcb-tie{background:#3a3e46}
+html.themeLight #panel #gIn .devs .dev>button.foot2{background:none;box-shadow:none}
+html.themeLight #panel #gIn .foot2::before{background:#2c2e33}
+html.themeLight #panel #gIn .foot2::after{background:#d4d8df}
+html.themeLight #panel #gIn #brake::after{background:#d4d8df}
+html.themeLight #panel #gIn .foot2 i{background:#45494f;border-bottom-color:#2a2d31;box-shadow:none}
+html.themeLight #panel #gIn .foot2 i::before{background:#23262a;box-shadow:0 8px 0 #23262a}
+html.themeLight #panel #gIn .gas i::before{box-shadow:0 8px 0 #23262a,0 16px 0 #23262a,0 24px 0 #23262a}
+html.themeLight #panel #gIn #brake.active,html.themeLight #panel #gIn #brake.latched{box-shadow:none}
+html.themeLight #panel #gIn #brake.latched+span{background:none;color:#141821}
+html.themeLight #panel #gIn .devs .dev>button.foot2:focus-visible{outline-color:#e9ae43}
+html.themeLight .pval{color:#4b5565}
+html.themeLight .pval b{color:#141821}
+html.themeLight #panel .lens,html.themeLight #panel .lens.lit{background:var(--off);box-shadow:0 0 0 2px #7d8287,0 0 0 3px #1c1e20}
+html.themeLight #panel .lens::before{border-color:#00000059}
+html.themeLight #panel .lens::after{background:var(--on)}
+html.themeLight #panel #gIn .devs .dev>button#brake.latched:focus-visible{outline-color:#e9ae43}
+@media(max-width:740px),(min-width:741px) and (max-height:520px){
+html.themeLight #stage #hud,html.themeLight #stage #hud.fault{background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.12);box-shadow:0 4px 14px rgba(15,23,42,.079);color:var(--dim);text-shadow:none}
+html.themeLight #stage #hud.fault{border-color:rgba(220,38,38,.62);box-shadow:0 4px 14px rgba(15,23,42,.092),inset 0 0 0 1px rgba(220,38,38,.112)}
+html.themeLight #stage #hud .hudGears b,html.themeLight #stage #hud .hudGears b.on[data-g]{background:#ffffff;box-shadow:inset 0 0 0 1px rgba(15,23,42,.14);color:#8a94a6}
+html.themeLight #stage #hud .hudGears b.on[data-g=n],html.themeLight #stage #hud .hudGears b.on:not([data-g=n]){background:#ffffff;box-shadow:inset 0 0 0 1px rgba(15,23,42,.14);color:#141821}
+html.themeLight #stage #hud .hudRpm strong{color:#141821}
+html.themeLight #stage #hud .hudRpm small{color:#5f697b}
+html.themeLight #stage #hud .hudFold{stroke:#5f697b}
+html.themeLight .hudRev{background:#dde2ea}
+html.themeLight .hudRev i{background:#1c2230}
+html.themeLight .hudPedal{color:#5f697b}
+html.themeLight .hudPedal output{color:#141821}
+html.themeLight #stage #hud .hudThr{background:#dde2ea}
+html.themeLight #stage #hud .hudThr i{background:#1c2230}
+html.themeLight #stage #hud .hudSig i{background:#c3cad6;color:#8a94a6}
+html.themeLight #stage #hud .hudSig i.on{background:#ffffff;color:#8a94a6}
+html.themeLight #stage #hud .hudSig i.on{background:#ffffff;color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.16)}
+html.themeLight #stage #hud .hudInd i.on:not(.hudBrk){color:#141821}
+html.themeLight #stage #hud .hudBrk{background:#ffffff;color:#8a94a6}
+html.themeLight #stage #hud .hudBrk.on{background:#ffffff;color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.26)}
+}
+html.themeLight #alerts #why{border-color:rgba(217,119,6,1);background:#fdf3e2;color:#b45309}
+html.themeLight #alerts #why:hover{border-color:rgba(217,119,6,1);background:#fdf3e2}
+html.themeLight #notice{background:rgba(255,255,255,.941);color:#141821}
+@media(min-width:961px) and (min-height:421px){
+html.themeLight aside #signals{scrollbar-color:rgba(15,23,42,.12) transparent}
+html.themeLight aside #signals summary{background:var(--page)}
+html.themeLight #panel #gIn .cbox+.cbox{border-left-color:rgba(15,23,42,.12)}
+html.themeLight #panel #gIn .turnsel .seg button{background:none;color:#5f697b}
+html.themeLight #panel #gIn .turnsel .seg button.active{background:none;color:#141821}
+}
+@media(min-width:1320px) and (min-height:421px){
+html.themeLight #panel:not(.folded) .phead{border-left-color:rgba(15,23,42,.12)}
+}
+html.themeLight #panel button.active+span,html.themeLight #panel .lit .sigName,html.themeLight #panel .lit .sigState,html.themeLight #panel .dev:has(.lens.lit)>span,html.themeLight #panel .pos b.on,html.themeLight #panel #brake.latched+span{color:#141821;text-shadow:none}
+html.themeLight #panel .mcb-tag.on{color:#fff;text-shadow:0 0 .35px currentColor}
+html.themeLight #stage #socketDock:not([hidden]){background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.116);box-shadow:0 4px 16px rgba(15,23,42,.088)}
+html.themeLight #stage #socketDock .dockHead{border-right-color:rgba(15,23,42,.137)}
+html.themeLight #stage #socketDock .dockActions button,html.themeLight #stage #socketDock .dockActions button.primary{background:none;box-shadow:none;color:#2b3344}
+html.themeLight #stage #socketDock .dockActions button.primary{color:#141821}
+html.themeLight #stage #socketDock .dockActions button:hover{background:rgba(15,23,42,.054);color:#141821}
+html.themeLight #alerts #why,html.themeLight #alerts #why:hover{border-color:rgba(15,23,42,.137);background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(15,23,42,.073);color:#141821}
+html.themeLight #alerts #why.fault::before{background:#aab1bb}
+html.themeLight #alerts #why.fault::after{border-color:#8c929c}
+html.themeLight #alerts #why:hover::after{border-color:#1c2230}
+html.themeLight #alerts #why.critical,html.themeLight #alerts #why.critical:hover{border-color:rgba(220,38,38,.62);box-shadow:0 6px 22px rgba(15,23,42,.103),0 0 0 3px rgba(220,38,38,.091)}
+html.themeLight #alerts #why.critical::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15'%3E%3Cpath d='M8 1l7 13H1z' fill='%23e26256'/%3E%3Cpath d='M8 5.5v3.8M8 11v1.4' stroke='%23141519' stroke-width='1.7'/%3E%3C/svg%3E") center/contain no-repeat}
+html.themeLight #alerts #notice{border-color:rgba(15,23,42,.126);background:rgba(246,247,250,.94);box-shadow:0 4px 14px rgba(15,23,42,.073)}
+html.themeLight #panel .driveStrip #quickState.critical{color:#c81e1e}
+html.themeLight #stage .tools{background:#e7ebf1}
+html.themeLight #stage .tools .group,html.themeLight #stage .tools .foot{background:var(--page);box-shadow:inset 1px 0 var(--line),inset -1px 0 var(--line)}
+html.themeLight #stage .tools .foot{box-shadow:inset 1px 0 var(--line)}
+html.themeLight #stage .tools .barHead{color:#5f697b}
+html.themeLight #stage .camera>div{background:rgba(246,247,250,.94);border-color:var(--line)}
+html.themeLight #stage .tools .camera button{color:#2b3344;background:none;box-shadow:none}
+html.themeLight #stage .tools .camera button+button{border-top-color:var(--line)}
+html.themeLight #stage .tools .camera button:hover{background:rgba(15,23,42,.047);color:#141821}
+html.themeLight #stage .tools .camera button[aria-pressed=true],html.themeLight #stage .tools .camera button[aria-expanded=true]{background:#1c2230;color:#ffffff;box-shadow:none}
+html.themeLight header{background:var(--surface-1);border-bottom-color:var(--hairline)}
+html.themeLight header h1{color:#141821}
+html.themeLight header nav button{color:#4b5565}
+html.themeLight header nav button:hover{color:#141821;background:rgba(15,23,42,.045)}
+html.themeLight header nav button.chosen,html.themeLight header nav button[aria-pressed=true]:not(#sound){color:#141821;background:#ffffff}
+html.themeLight header nav #faults.bad{color:#c81e1e;background:rgba(220,38,38,.13);box-shadow:inset 0 0 0 1px rgba(220,38,38,.245)}
+html.themeLight header nav .navSep{background:var(--hairline)}
+html.themeLight #stage .tools{background:var(--surface-1);border-top-color:var(--hairline)}
+html.themeLight #stage .tools .group{background:transparent;box-shadow:none}
+html.themeLight #stage .tools .foot{background:transparent;box-shadow:none}
+html.themeLight #stage .tools .group+.group::before{background:var(--hairline)}
+html.themeLight #stage .tools .foot::before{background:var(--hairline)}
+html.themeLight #stage .tools .barHead{color:#8a94a6}
+html.themeLight #stage .tools .group button{color:#4b5565;box-shadow:none}
+html.themeLight #stage .tools .group button:hover{background:rgba(15,23,42,.042);color:#141821}
+html.themeLight #stage .tools .group button.iconButton[aria-pressed=true],html.themeLight #stage .tools .group button.chosen{background:#ffffff;color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #stage .tools .group button.iconButton[aria-pressed=true],html.themeLight #stage .tools .group button.chosen{background:#ffffff;box-shadow:inset 0 -2px rgba(15,23,42,.82);color:#141821}
+}
+html.themeLight #stage .camera>div{background:var(--glass-bg);border-color:var(--glass-bd);box-shadow:var(--glass-sh)}
+html.themeLight #stage .tools .camera button{color:#2b3344}
+html.themeLight #stage .tools .camera button+button{border-top-color:var(--hairline)}
+html.themeLight #stage .tools .camera button:hover{background:rgba(15,23,42,.06);color:#141821}
+html.themeLight #stage .tools .camera button[aria-pressed=true],html.themeLight #stage .tools .camera button[aria-expanded=true]{background:#1c2230;color:#ffffff}
+html.themeLight aside{background:var(--surface-1);border-left-color:var(--hairline)}
+html.themeLight #dial .dialTrack{stroke:#ffffff}
+html.themeLight #dial .dialArc{stroke:#141821}
+html.themeLight #dial #needle{stroke:#141821}
+html.themeLight .gears{background:#ffffff;border-color:var(--hairline)}
+html.themeLight .gears b{color:#475569}
+html.themeLight .gears b.lit[data-lamp=n],html.themeLight .gears b.lit:not([data-lamp=n]){background:#ffffff;color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
+html.themeLight aside #signals{border-top-color:var(--hairline)}
+html.themeLight aside #signals summary{color:#141821}
+html.themeLight aside #signals summary::after{color:#5f697b}
+html.themeLight aside #signals summary:hover::after{background:rgba(15,23,42,.042);color:#141821}
+html.themeLight .ioSec{color:#8a94a6;border-bottom-color:rgba(15,23,42,.063)}
+html.themeLight .io i{background:#c3cad6}
+html.themeLight .io.live{color:#141821;background:rgba(15,23,42,.039)}
+html.themeLight .io.live i{background:#1c2230;box-shadow:0 0 6px rgba(15,23,42,.35)}
+html.themeLight #panel{background:#f6f7fa;border-top-color:var(--hairline)}
+@media(min-width:1320px) and (min-height:421px){
+html.themeLight #panel:not(.folded) .phead{border-left-color:var(--hairline)}
+html.themeLight #panel:not(.folded) .pbtn button{color:#5f697b;border-color:transparent}
+html.themeLight #panel:not(.folded) .pbtn button:hover{background:rgba(15,23,42,.048);border-color:var(--hairline);color:#141821}
+}
+@media(min-width:961px) and (min-height:421px){
+html.themeLight #panel #gIn .cbox+.cbox{border-left-color:var(--hairline)}
+html.themeLight #panel #gIn .turnsel .seg{background:rgba(15,23,42,.021);border-color:var(--hairline)}
+html.themeLight #panel #gIn .turnsel .seg button{color:#5f697b}
+html.themeLight #panel #gIn .turnsel .seg button:hover{color:#141821;background:rgba(15,23,42,.03)}
+html.themeLight #panel #gIn .turnsel .seg button.active{background:#ffffff;color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
+html.themeLight #panel #gIn #trimBtn{background:rgba(15,23,42,.048);border-color:var(--hairline);color:#141821}
+html.themeLight #panel #gIn #trimBtn:hover{background:rgba(15,23,42,.084);color:#141821}
+}
+@media(max-width:740px){
+html.themeLight #gIn .turnsel .seg{background:rgba(15,23,42,.024);border-color:var(--hairline)}
+html.themeLight #gIn .turnsel .seg button{background:transparent;color:#5f697b}
+html.themeLight #gIn .turnsel .seg button.active{background:#ffffff!important;color:#141821!important;box-shadow:inset 0 0 0 1px rgba(15,23,42,.16)}
+}
+html.themeLight #fine{background:rgba(255,255,255,.94);border-color:var(--glass-bd);box-shadow:0 16px 40px rgba(15,23,42,.128)}
+html.themeLight #fine .spread b{color:#141821}
+html.themeLight #fineClose{background:rgba(15,23,42,.042);border-color:var(--hairline);color:#2b3344}
+html.themeLight #fineClose:hover{background:rgba(15,23,42,.084);color:#141821}
+html.themeLight #fine .fineRow button{background:rgba(15,23,42,.042);border-color:var(--hairline);color:#141821}
+html.themeLight #fine .fineRow button:hover{background:rgba(15,23,42,.084);border-color:var(--hairline-hi);color:#141821}
+html.themeLight #fine .fineRow input{background:#f6f7fa;border-color:var(--hairline-hi);color:#141821}
+html.themeLight #fine p{color:#5f697b}
+html.themeLight dialog{border-color:var(--glass-bd);background:rgba(255,255,255,.97);box-shadow:0 24px 64px rgba(15,23,42,.143);color:var(--t1)}
+html.themeLight dialog::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #modal .spread{background:#ffffff;border-bottom-color:var(--hairline)}
+html.themeLight #modal .spread>button{background:rgba(15,23,42,.036);border-color:var(--hairline);color:#2b3344}
+html.themeLight #modal .spread>button:hover{background:rgba(15,23,42,.078);border-color:var(--hairline-hi);color:#141821}
+html.themeLight #body input[type=range],html.themeLight input[type=range]{accent-color:#1c2230}
+html.themeLight #body select{background:#f6f7fa;border-color:var(--hairline-hi);color:#141821}
+html.themeLight #body select:hover{border-color:rgba(15,23,42,.294)}
+html.themeLight #body .readout{background:#f6f7fa;border-color:var(--hairline);color:#141821}
+html.themeLight #body .choice{background:rgba(15,23,42,.027);border-color:var(--hairline);color:#141821}
+html.themeLight #body .choice:hover:not(:disabled){background:rgba(15,23,42,.06);border-color:var(--hairline-hi);color:#141821}
+html.themeLight #body .choice.coverBtn{color:#2b3344}
+html.themeLight #body .choice.coverBtn b{color:#141821}
+html.themeLight #body .choice.coverBtn.off{background:rgba(15,23,42,.066);border-color:rgba(15,23,42,.294);color:#141821}
+html.themeLight #body .choice.locked{background:rgba(15,23,42,.011);border-color:rgba(15,23,42,.116);color:#5f697b}
+html.themeLight #body .choice.locked b{color:#5f697b}
+html.themeLight #body .good{color:#15803d}
+html.themeLight #body .bad{color:#c81e1e;border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.13)}
+html.themeLight .uiIco{fill:none;stroke:currentColor}
+html.themeLight .pinLegend{color:#5f697b}
+html.themeLight .pinLegend .uiIco{color:#2b3344}
+html.themeLight #body .striprow{border-color:var(--hairline);background:rgba(15,23,42,.018)}
+html.themeLight #body .striprow:hover{border-color:var(--hairline-hi)}
+html.themeLight #body .striprow:has(>button.locked){border-color:rgba(15,23,42,.105);background:rgba(15,23,42,.009)}
+html.themeLight #body .striprow>button.choice{background:transparent}
+html.themeLight #body .striprow>button:first-child b{background:rgba(15,23,42,.036)}
+html.themeLight #body .striprow>button:first-child b.good{background:rgba(22,163,74,.12);color:#15803d}
+html.themeLight #body .striprow>button.bad:first-child{background:rgba(220,38,38,.1)}
+html.themeLight #body .striprow>button.bad:first-child b{background:rgba(220,38,38,.22);color:#c81e1e}
+html.themeLight #body .striprow>button:not(:first-child){border-left-color:var(--hairline);color:#4b5565}
+html.themeLight #body .striprow>button:not(:first-child):hover:not(:disabled){background:rgba(15,23,42,.054);color:#141821}
+html.themeLight #body #swapBox{border-top-color:var(--hairline)}
+html.themeLight #body #swapBox h3{color:#2b3344}
+html.themeLight .partHead{border-bottom-color:var(--hairline);color:#4b5565}
+html.themeLight .partGrid figure{border-color:var(--hairline);background:#f6f7fa}
+html.themeLight .partGrid figure:hover{border-color:rgba(15,23,42,.231)}
+html.themeLight .partGrid figcaption{color:#2b3344}
+html.themeLight .guideTable th{color:#5f697b;border-bottom-color:var(--hairline)}
+html.themeLight .guideTable td{border-top-color:rgba(15,23,42,.058);color:#2b3344}
+html.themeLight .guideTable kbd,html.themeLight .keygrid kbd{background:#ffffff;border-color:rgba(15,23,42,.158);box-shadow:0 1px 0 rgba(15,23,42,.11);color:#141821}
+html.themeLight #keysReset{background:rgba(15,23,42,.048);border-color:var(--hairline);color:#141821}
+html.themeLight #keysReset:hover{background:rgba(15,23,42,.084);border-color:var(--hairline-hi)}
+html.themeLight aside::-webkit-scrollbar-thumb,html.themeLight aside #signals::-webkit-scrollbar-thumb,html.themeLight dialog::-webkit-scrollbar-thumb{background:rgba(15,23,42,.084)}
+html.themeLight aside::-webkit-scrollbar-thumb:hover,html.themeLight aside #signals::-webkit-scrollbar-thumb:hover,html.themeLight dialog::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.156)}
+html.themeLight aside::-webkit-scrollbar-track,html.themeLight aside #signals::-webkit-scrollbar-track,html.themeLight dialog::-webkit-scrollbar-track{background:transparent}
+html.themeLight #topTelemetry{background:rgba(15,23,42,.021);border-color:var(--hairline)}
+html.themeLight #topTelemetry button{color:#5f697b;background:transparent}
+html.themeLight #topTelemetry button:hover{background:rgba(15,23,42,.048);color:#141821}
+html.themeLight #topTelemetry .ttChip i{border-color:#595f6b;background:transparent}
+html.themeLight #topTelemetry .ttChip.on{color:#141821}
+html.themeLight #topTelemetry .ttChip.on i{background:#1c2230;border-color:#1c2230;box-shadow:0 0 6px rgba(15,23,42,.35)}
+html.themeLight #topTelemetry .ttSep{background:var(--hairline)}
+html.themeLight #topTelemetry .ttAmp{color:#5f697b}
+html.themeLight #topTelemetry .ttWatt{color:#5f697b}
+html.themeLight #topTelemetry .ttAmp.live{color:#141821}
+html.themeLight #topTelemetry .ttWatt.live{color:#2b3344}
+html.themeLight #topTelemetry .ttAmp.high,html.themeLight #topTelemetry .ttWatt.high{color:#c81e1e}
+html.themeLight #topTelemetry .ttState{color:#4b5565}
+html.themeLight #topTelemetry .ttState i{background:#565c67}
+html.themeLight #topTelemetry .ttState[data-kind=ready],html.themeLight #topTelemetry .ttState[data-kind=run]{color:#141821}
+html.themeLight #topTelemetry .ttState[data-kind=ready] i,html.themeLight #topTelemetry .ttState[data-kind=run] i{background:#1c2230;box-shadow:0 0 6px rgba(15,23,42,.35)}
+html.themeLight #topTelemetry .ttState[data-kind=warn]{color:#141821}
+html.themeLight #topTelemetry .ttState[data-kind=warn] i{background:#1c2230}
+html.themeLight #topTelemetry .ttState[data-kind=crit]{color:#c81e1e;background:rgba(220,38,38,.13)}
+html.themeLight #topTelemetry .ttState[data-kind=crit]:hover{background:rgba(220,38,38,.22);color:#c81e1e}
+html.themeLight #topTelemetry .ttState[data-kind=crit] i{background:rgba(220,38,38,1);box-shadow:0 0 6px rgba(220,38,38,.35)}
+html.themeLight #alerts #why,html.themeLight #alerts #why:hover{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.137);box-shadow:0 8px 24px rgba(15,23,42,.101)}
+html.themeLight #alerts #why.critical,html.themeLight #alerts #why.critical:hover{background:#fdeceb;border-color:rgba(220,38,38,.58);box-shadow:0 8px 26px rgba(15,23,42,.114),0 0 0 2px rgba(220,38,38,.084)}
+html.themeLight #alerts #why .whyHead{color:#141821}
+html.themeLight #alerts #why .whyAct{color:#4b5565}
+html.themeLight #alerts #why.critical .whyHead{color:#141821}
+html.themeLight #alerts #why.critical .whyAct{color:#c81e1e}
+html.themeLight #alerts #notice{color:#141821;background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.126)}
+html.themeLight .gHead{color:#5f697b;border-bottom-color:var(--hairline)}
+html.themeLight .gSteps li{background:rgba(15,23,42,.018);border-color:rgba(15,23,42,.063)}
+html.themeLight .gNum{color:#141821;background:rgba(15,23,42,.06);border-color:rgba(15,23,42,.147)}
+html.themeLight .gTxt strong{color:#141821}
+html.themeLight .gTxt span{color:#4b5565}
+html.themeLight .gTxt b{color:#141821}
+html.themeLight .gTxt em{color:#5f697b}
+html.themeLight .gKey{color:#4b5565}
+html.themeLight .gSub{background:rgba(15,23,42,.012);color:#4b5565}
+html.themeLight .gSub b{color:#141821}
+html.themeLight .gRow{border-bottom-color:rgba(15,23,42,.058)}
+html.themeLight .gRow b{color:#141821}
+html.themeLight .gRow span{color:#4b5565}
+html.themeLight .gRow span b{color:#141821}
+html.themeLight .gSec kbd{background:#ffffff;border-color:rgba(15,23,42,.158);box-shadow:0 1px 0 rgba(15,23,42,.11);color:#141821}
+html.themeLight #plcProgram.changed::after{background:#1c2230;box-shadow:0 0 6px rgba(15,23,42,.55)}
+html.themeLight #alerts #why.critical,html.themeLight #alerts #why.critical:hover{border-color:rgba(220,38,38,.62);background:#fdeceb;box-shadow:0 10px 28px rgba(15,23,42,.119),0 0 0 2px rgba(220,38,38,.098)}
+html.themeLight #alerts #why.critical:hover{border-color:rgba(220,38,38,.82);background:#fdeceb}
+html.themeLight #alerts #why.critical::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 17'%3E%3Cpath d='M9 1.5L16.8 15.5H1.2Z' fill='%23e86357' stroke='%23e86357' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M9 6v4.2M9 12.2v1.3' stroke='%23181012' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html.themeLight #alerts #why.critical .whyHead{color:#141821}
+html.themeLight #alerts #why.critical .whyAct{color:#c81e1e}
+html.themeLight #alerts #why.critical::after{border-color:rgba(220,38,38,1)}
+html.themeLight #panel .driveStrip #quickState.critical{color:#c81e1e}
+html.themeLight dialog.catalogModal{border-color:rgba(15,23,42,.126);background:#f6f7fa;box-shadow:0 28px 80px rgba(15,23,42,.163),0 0 0 1px rgba(15,23,42,.099)}
+html.themeLight #modal.catalogModal>.spread{background:rgba(255,255,255,.98);border-bottom-color:var(--hairline)}
+html.themeLight #modal.catalogModal>.spread h2{color:#141821}
+html.themeLight .catNav{background:#e7ebf1;border-color:rgba(15,23,42,.095)}
+html.themeLight .catNavBtn{color:#5f697b;background:transparent}
+html.themeLight .catNavBtn:hover{color:#141821;background:rgba(15,23,42,.03)}
+html.themeLight .catNavBtn.active{color:#141821;background:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.077)}
+html.themeLight .catNavBtn em{background:rgba(15,23,42,.048);color:#4b5565}
+html.themeLight .catNavBtn.active em{background:rgba(15,23,42,.09);color:#141821}
+html.themeLight .catHdrPdf{color:#141821;background:rgba(15,23,42,.036);border-color:var(--hairline-hi)}
+html.themeLight .catHdrPdf:hover{background:rgba(15,23,42,.084);color:#141821}
+html.themeLight .catHdrPdf svg{fill:none;stroke:currentColor}
+html.themeLight #modal.catalogModal>.spread>button{background:rgba(15,23,42,.036);border-color:var(--hairline);color:#2b3344}
+html.themeLight #modal.catalogModal>.spread>button:hover{background:rgba(15,23,42,.078);border-color:var(--hairline-hi);color:#141821}
+html.themeLight .catDocSecHead{border-bottom-color:var(--hairline)}
+html.themeLight .catSecEyebrow{color:#5f697b}
+html.themeLight .catDocSecHead h2{color:#141821}
+html.themeLight .catDocSecHead p{color:#5f697b!important}
+html.themeLight .catHero{background:#ffffff;border-color:rgba(15,23,42,.095)}
+html.themeLight .catHeroCopy h2{color:#141821}
+html.themeLight .catHeroCopy p{color:#4b5565!important}
+html.themeLight .catHeroStats{border-top-color:var(--hairline)}
+html.themeLight .catHeroStats strong{color:#141821}
+html.themeLight .catHeroStats span{color:#5f697b}
+html.themeLight .catHeroImg{background:#c8cbce;border-color:rgba(255,255,255,.10);box-shadow:0 12px 30px rgba(0,0,0,.38)}
+html.themeLight .catMapBlock{background:#ffffff;border-color:rgba(15,23,42,.089)}
+html.themeLight .catBlockHead{background:#ffffff;border-bottom-color:var(--hairline)}
+html.themeLight .catCodePill{background:rgba(15,23,42,.054);color:#141821;border-color:rgba(15,23,42,.126)}
+html.themeLight .catBlockHead h3{color:#141821}
+html.themeLight .catBlockHead p{color:#5f697b!important}
+html.themeLight .catMapPhoto{background:#ffffff;border-right-color:var(--hairline)}
+html.themeLight .catMapFrame{background:#c8cbce;box-shadow:0 8px 24px rgba(0,0,0,.36)}
+html.themeLight .catLeader .clHalo{stroke:rgba(255,255,255,.88)}
+html.themeLight .catLeader .clCore{stroke:#181b22}
+html.themeLight .catLeader .clDotHalo{fill:rgba(255,255,255,.92)}
+html.themeLight .catLeader .clDot{fill:#181b22}
+html.themeLight .catLeader.hi .clHalo{stroke:rgba(16,18,24,.76)}
+html.themeLight .catLeader.hi .clCore{stroke:#ffffff}
+html.themeLight .catLeader.hi .clDotHalo{fill:rgba(16,18,24,.82)}
+html.themeLight .catLeader.hi .clDot{fill:#ffffff}
+html.themeLight .catPin{color:#ffffff;background:rgba(15,17,22,.88);border-color:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+html.themeLight .catPin.panel{background:#eef0f4;color:#111216;border-color:#111216}
+html.themeLight .catPin:hover,html.themeLight .catPin.hi{background:#ffffff;color:#0e0f13;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.5)}
+html.themeLight .catMapRow{background:transparent;color:#2b3344}
+html.themeLight .catMapRow:hover,html.themeLight .catMapRow.hi{background:rgba(15,23,42,.054);color:#141821}
+html.themeLight .catMapRow b{background:rgba(15,23,42,.06);color:#141821}
+html.themeLight .catMapRow b.panel{background:#1c2230;color:#ffffff}
+html.themeLight .catMapRRef{color:#5f697b}
+html.themeLight .catMapBlock.compact .catMapPhoto{border-bottom-color:var(--hairline)}
+html.themeLight .catPartsFilter{background:rgba(246,247,250,.94);border-bottom-color:var(--hairline)}
+html.themeLight .catSearch{background:#e7ebf1;border-color:rgba(15,23,42,.116)}
+html.themeLight .catSearch:focus-within{border-color:rgba(15,23,42,.315);box-shadow:0 0 0 3px rgba(15,23,42,.05)}
+html.themeLight .catSearch svg{fill:none;stroke:#5f697b}
+html.themeLight .catSearch input{background:transparent;color:#141821}
+html.themeLight .catSearch input::placeholder{color:#8a94a6}
+html.themeLight .catClear{color:#5f697b}
+html.themeLight .catClear:hover{background:rgba(15,23,42,.06);color:#141821}
+html.themeLight .catCount{color:#5f697b}
+html.themeLight .catChip{color:#4b5565;background:rgba(15,23,42,.021);border-color:rgba(15,23,42,.089)}
+html.themeLight .catChip:hover{color:#141821;background:rgba(15,23,42,.054);border-color:rgba(15,23,42,.189)}
+html.themeLight .catChip.active{color:#ffffff;background:#1c2230;border-color:#1c2230}
+html.themeLight .catSecHead{border-bottom-color:var(--hairline);color:#5f697b}
+html.themeLight .catCard{background:#ffffff;border-color:rgba(15,23,42,.089);box-shadow:0 2px 8px rgba(15,23,42,.048)}
+html.themeLight .catCard:hover{border-color:rgba(15,23,42,.231);box-shadow:0 10px 24px rgba(15,23,42,.084)}
+html.themeLight .catThumb{background:#c8cbce;border-bottom-color:rgba(255,255,255,.07)}
+html.themeLight .catThumb:hover{background:#c8cbce}
+html.themeLight .catNo{background:rgba(246,247,250,.94);color:#141821;border-color:rgba(15,23,42,.147)}
+html.themeLight .catRefTxt{color:#5f697b}
+html.themeLight .catQty{color:#2b3344}
+html.themeLight .catName{color:#141821;background:none}
+html.themeLight .catName:hover{background:none;color:#141821}
+html.themeLight .catSpec{color:#5f697b!important}
+html.themeLight .catLocMini{color:#4b5565;background:rgba(15,23,42,.012);border-top-color:rgba(15,23,42,.068)}
+html.themeLight .catLocMini:hover{background:rgba(15,23,42,.048);color:#141821}
+html.themeLight .catLocMini svg,html.themeLight .catLocateBtn svg,html.themeLight .catIconBtn svg,html.themeLight .catZoomTrig svg,html.themeLight .catSchemBtn svg,html.themeLight #catReturnPill svg{fill:none;stroke:currentColor}
+html.themeLight .catEmpty{color:#5f697b}
+html.themeLight .catSheetCard{background:#ffffff;border-color:rgba(15,23,42,.095);box-shadow:0 6px 24px rgba(15,23,42,.07)}
+html.themeLight .catSheetTop{background:#ffffff;border-bottom-color:var(--hairline)}
+html.themeLight .catSheetMeta b{color:#141821}
+html.themeLight .catSheetMeta span{color:#2b3344}
+html.themeLight .catZoomTrig{color:#2b3344;background:rgba(15,23,42,.036);border-color:var(--hairline)}
+html.themeLight .catZoomTrig:hover{background:rgba(15,23,42,.084);color:#141821}
+html.themeLight .catSheetBtn{background:#ffffff}
+html.themeLight .catSheetBtn:hover{background:#ffffff}
+html.themeLight .catSheetBtn img{background:#ffffff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+html.themeLight .catDetail{background:rgba(30,41,59,.32)}
+html.themeLight .catDetailCard{background:#ffffff;border-color:rgba(15,23,42,.147);box-shadow:0 24px 64px rgba(15,23,42,.158)}
+html.themeLight .catDetailImg{background:#c8cbce}
+html.themeLight .catDetailIdx{background:rgba(246,247,250,.94);color:#141821;border-color:rgba(15,23,42,.158)}
+html.themeLight .catDetailInfo{border-left-color:var(--hairline)}
+html.themeLight .catDetailCat{color:#5f697b}
+html.themeLight .catIconBtn{background:rgba(15,23,42,.036);border-color:var(--hairline);color:#141821}
+html.themeLight .catIconBtn:hover:not(:disabled){background:rgba(15,23,42,.084);color:#141821}
+html.themeLight .catDetailInfo h3{color:#141821}
+html.themeLight .catMeta{border-top-color:var(--hairline)}
+html.themeLight .catMeta>div.wide{border-top-color:rgba(15,23,42,.063)}
+html.themeLight .catMeta dt{color:#5f697b}
+html.themeLight .catMeta dd{color:#141821}
+html.themeLight .catLocateBtn{color:#ffffff;background:#1c2230}
+html.themeLight .catLocateBtn:hover{background:#1c2230;color:#ffffff}
+html.themeLight .catSchemBtn{color:#141821;background:rgba(15,23,42,.036);border-color:var(--hairline-hi)}
+html.themeLight .catSchemBtn:hover{background:rgba(15,23,42,.084);color:#141821}
+html.themeLight .catZoomBox{background:#ffffff;border-color:rgba(15,23,42,.147);box-shadow:0 24px 64px rgba(15,23,42,.167)}
+html.themeLight .catZoomBar{background:#ffffff;border-bottom-color:var(--hairline)}
+html.themeLight .catZoomTitle b{color:#141821}
+html.themeLight .catZoomTitle span{color:#2b3344}
+html.themeLight .catZoomPct{color:#2b3344}
+html.themeLight .catZoomVp{background:#ffffff}
+html.themeLight .catZoomImg{background:#ffffff;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+html.themeLight #catReturnPill{background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.147);box-shadow:0 8px 26px rgba(15,23,42,.11)}
+html.themeLight #catReturnPill .crpMeta{border-right-color:rgba(15,23,42,.137)}
+html.themeLight #catReturnPill .crpMeta b{background:rgba(15,23,42,.06);color:#141821}
+html.themeLight #catReturnPill .crpMeta em{color:#141821}
+html.themeLight #catReturnPill .crpBack{color:#141821;background:rgba(15,23,42,.048)}
+html.themeLight #catReturnPill .crpBack:hover{background:rgba(15,23,42,.096);color:#141821}
+html.themeLight #catReturnPill .crpClose{color:#5f697b}
+html.themeLight #catReturnPill .crpClose:hover{background:rgba(15,23,42,.06);color:#141821}
+@media(max-width:860px){
+html.themeLight .catMapPhoto{border-bottom-color:var(--hairline)}
+}
+@media(max-width:740px){
+html.themeLight .catDetailInfo{border-top-color:var(--hairline)}
+}
+html.themeLight button:focus-visible,html.themeLight summary:focus-visible,html.themeLight input:focus-visible,html.themeLight select:focus-visible{outline-color:rgba(15,23,42,.62)}
+html.themeLight aside .io[data-fk]:hover{background:rgba(15,23,42,.048);color:#141821}
+html.themeLight aside .io[data-fk]:active{background:rgba(15,23,42,.078)}
+html.themeLight #tip{background:rgba(246,247,250,.94);color:#141821;border-color:rgba(15,23,42,.137);box-shadow:0 6px 18px rgba(15,23,42,.101)}
+html.themeLight #labels .nameTag,html.themeLight #labels button.nameTag{background:rgba(246,247,250,.94);color:#141821;border-color:rgba(15,23,42,.158);box-shadow:0 2px 8px rgba(15,23,42,.077)}
+html.themeLight #labels button.nameTag:hover{background:#ffffff;border-color:rgba(15,23,42,.357);color:#141821}
+html.themeLight #labels .nameTag.active{background:#ffffff;color:#141821;border-color:rgba(15,23,42,.48);box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 10px rgba(15,23,42,.092)}
+html.themeLight #stage #socketDock:not([hidden]){background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.137);box-shadow:0 8px 26px rgba(15,23,42,.11)}
+html.themeLight #fine:not([hidden]){background:rgba(246,247,250,.95);border-color:rgba(15,23,42,.137);box-shadow:0 20px 50px rgba(15,23,42,.136)}
+html.themeLight #fine .spread{border-bottom-color:var(--hairline)}
+html.themeLight #viewMenu{background:rgba(246,247,250,.95);border-color:rgba(15,23,42,.137);box-shadow:0 16px 42px rgba(15,23,42,.123)}
+html.themeLight dialog::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #modal:not(.catalogModal){border-color:rgba(15,23,42,.126);background:#f6f7fa;box-shadow:0 28px 80px rgba(15,23,42,.158),0 0 0 1px rgba(15,23,42,.099)}
+html.themeLight #modal:not(.catalogModal)>.spread{background:rgba(255,255,255,.98);border-bottom-color:var(--hairline)}
+html.themeLight #modal:not(.catalogModal)>.spread h2{color:#141821}
+html.themeLight #modal:not(.catalogModal)>.spread>button{background:rgba(15,23,42,.036);border-color:var(--hairline);color:#2b3344}
+html.themeLight #modal:not(.catalogModal)>.spread>button:hover{background:rgba(15,23,42,.078);border-color:var(--hairline-hi);color:#141821}
+html.themeLight .keygrid button{background:#ffffff;border-color:rgba(15,23,42,.089);color:#141821}
+html.themeLight .keygrid button:hover{background:#ffffff;border-color:rgba(15,23,42,.189);color:#141821}
+html.themeLight .keygrid button.active{background:#ffffff;border-color:rgba(15,23,42,.55);box-shadow:0 0 0 2px rgba(15,23,42,.12);color:#141821}
+html.themeLight .keygrid button.active kbd{color:#ffffff;background:#1c2230;border-color:#1c2230}
+html.themeLight .hold{background:#ffffff;border-color:rgba(15,23,42,.084);color:#2b3344}
+html.themeLight .hold input{accent-color:#1c2230}
+html.themeLight #keysReset{background:rgba(15,23,42,.042);border-color:var(--hairline-hi);color:#141821}
+html.themeLight #keysReset:hover{background:rgba(15,23,42,.084);color:#141821}
+html.themeLight .gSteps li{background:#ffffff;border-color:rgba(15,23,42,.084)}
+html.themeLight .gSub{background:#ffffff;border-color:rgba(15,23,42,.074)}
+html.themeLight #body .striprow{background:#ffffff}
+html.themeLight #body .readout{background:#f6f7fa;border-color:rgba(15,23,42,.095)}
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body)::-webkit-scrollbar-track{background:transparent}
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body)::-webkit-scrollbar-thumb{background:rgba(15,23,42,.096);border-color:transparent}
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body)::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.3);border-color:transparent}
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body)::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body){scrollbar-color:rgba(15,23,42,.12) transparent}
+}
+html.themeLight header{background:#ffffff;border-bottom-color:rgba(15,23,42,.1);box-shadow:0 1px 0 rgba(15,23,42,.099)}
+html.themeLight header h1{color:#141821}
+html.themeLight header h1 .brandMark{background:#ffffff;border-color:rgba(15,23,42,.147);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(15,23,42,.077);color:#141821}
+html.themeLight header nav .navPod{background:#e7ebf1;border-color:rgba(15,23,42,.084);box-shadow:inset 0 1px 2px rgba(15,23,42,.064)}
+html.themeLight header nav button{border-color:transparent;color:#4b5565;background:transparent}
+html.themeLight header nav button:hover{color:#141821;background:#ffffff;border-color:rgba(15,23,42,.105)}
+html.themeLight header nav #reset:hover{color:#c81e1e;background:rgba(220,38,38,.14);border-color:rgba(220,38,38,.3)}
+html.themeLight header nav button.chosen,html.themeLight header nav button[aria-pressed=true]:not(#sound){color:#141821;background:#ffffff;border-color:rgba(15,23,42,.158);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.077)}
+html.themeLight #topTelemetry{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.067)}
+html.themeLight #topTelemetry .ttChip.on{background:rgba(22,163,74,.13);color:#15803d;box-shadow:inset 0 0 0 1px rgba(22,163,74,.182)}
+html.themeLight #topTelemetry .ttChip.on i{background:rgba(22,163,74,1);border-color:rgba(22,163,74,1);box-shadow:0 0 6px rgba(22,163,74,.455)}
+html.themeLight #topTelemetry .ttState{color:#2b3344;background:rgba(15,23,42,.021)}
+html.themeLight #topTelemetry .ttState[data-kind=ready],html.themeLight #topTelemetry .ttState[data-kind=run]{background:rgba(22,163,74,.11);color:#141821;box-shadow:inset 0 0 0 1px rgba(22,163,74,.154)}
+html.themeLight #topTelemetry .ttState[data-kind=ready] i,html.themeLight #topTelemetry .ttState[data-kind=run] i{background:rgba(22,163,74,1);box-shadow:0 0 6px rgba(22,163,74,.455)}
+@media(max-width:740px){
+html.themeLight header nav .navPod{background:transparent;box-shadow:none}
+}
+html.themeLight #stage .tools{background:#ffffff;border-top-color:rgba(15,23,42,.095)}
+html.themeLight #stage .tools .group{background:#e7ebf1;border-color:rgba(15,23,42,.084);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #stage .tools .group+.group{border-left-color:rgba(15,23,42,.084)}
+html.themeLight #stage .tools .barHead{color:#8a94a6}
+html.themeLight #stage .tools .group button{border-color:transparent;color:#4b5565;background:transparent}
+html.themeLight #stage .tools .group button:hover{background:#ffffff;border-color:rgba(15,23,42,.084);color:#141821}
+html.themeLight #stage .tools .group button.iconButton[aria-pressed=true],html.themeLight #stage .tools .group button.chosen{background:#ffffff;border-color:rgba(15,23,42,.158);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.084)}
+html.themeLight #stage .tools #vpHud{background:#e7ebf1;border-color:rgba(15,23,42,.079);box-shadow:inset 0 1px 2px rgba(15,23,42,.063);color:#475569}
+html.themeLight #stage .tools #vpHud span,html.themeLight #stage .tools #vpHud small{color:#475569}
+html.themeLight #stage .tools .vpItem small{color:#8a94a6}
+html.themeLight #stage .tools .vpItem b{color:#2b3344}
+html.themeLight #stage .tools #vpView{color:#141821}
+html.themeLight #stage .tools .vpSep{background:rgba(15,23,42,.054)}
+html.themeLight #stage .tools .foot{background:#e7ebf1;border-color:rgba(15,23,42,.079);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #stage .tools .foot .mHint{color:#5f697b}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #stage .tools .group{background:transparent;box-shadow:none}
+}
+html.themeLight #stage .camera{background:#ffffff;border-color:rgba(15,23,42,.147);box-shadow:0 14px 36px rgba(15,23,42,.114),inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #stage .camera>div{background:transparent;box-shadow:none}
+html.themeLight #stage .camera>div:first-child{background:rgba(231,235,241,.94);border-color:rgba(15,23,42,.079);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #stage .tools .camera button{border-color:transparent;color:#4b5565}
+html.themeLight #stage .tools .camera .iconOnly{color:#2b3344}
+html.themeLight #stage .tools .camera button:hover{background:rgba(15,23,42,.054);border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight #stage .tools .camera #orbitBtn[aria-pressed=true],html.themeLight #stage .tools .camera #viewBtn[aria-expanded=true]{background:#ffffff;border-color:rgba(15,23,42,.21);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(15,23,42,.07)}
+html.themeLight #stage .tools .camera #orbitBtn[aria-pressed=true]:hover,html.themeLight #stage .tools .camera #viewBtn[aria-expanded=true]:hover{background:#ffffff;border-color:rgba(15,23,42,.294)}
+html.themeLight aside{background:#f6f7fa;border-left-color:rgba(15,23,42,.095)}
+html.themeLight aside #dial{background:#ffffff;border-color:rgba(15,23,42,.089)}
+html.themeLight aside .read{background:transparent}
+html.themeLight aside .read #rpm{color:#141821}
+html.themeLight aside .read small{color:#5f697b}
+html.themeLight aside .gears{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight aside .gears b{color:#475569}
+html.themeLight aside .gears b.lit[data-lamp=n],html.themeLight aside .gears b.lit:not([data-lamp=n]){background:#ffffff;color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(15,23,42,.084)}
+html.themeLight aside #signals{background:#ffffff;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight aside #signals summary{background:rgba(255,255,255,.97);border-bottom-color:rgba(15,23,42,.079)}
+html.themeLight .sideTabs{background:#e7ebf1;border-color:rgba(15,23,42,.079);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight .sideTab{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight .sideTab svg{fill:none;stroke:currentColor}
+html.themeLight .sideTab:hover:not(.active){color:#141821;background:#ffffff}
+html.themeLight .sideTab.active{background:#ffffff;border-color:rgba(15,23,42,.126);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(15,23,42,.077)}
+html.themeLight .sideTab em{background:rgba(15,23,42,.042);color:#4b5565}
+html.themeLight .sideTab.active em{background:rgba(22,163,74,.16);color:#15803d}
+html.themeLight .sideTab i{background:#4a505d}
+html.themeLight .sideTab i[data-st=ok]{background:rgba(22,163,74,1);box-shadow:0 0 6px rgba(22,163,74,.385)}
+html.themeLight .sideTab i[data-st=crit]{background:rgba(220,38,38,1);box-shadow:0 0 7px rgba(220,38,38,.504)}
+html.themeLight .cirBlock{background:rgba(15,23,42,.017);border-color:rgba(15,23,42,.068)}
+html.themeLight .cirHead{color:#5f697b}
+html.themeLight .cirHead b{color:#141821}
+html.themeLight .cirMRow{color:#4b5565}
+html.themeLight .cirMRow b{color:#141821}
+html.themeLight .cirBar{background:#dde2ea;box-shadow:inset 0 1px 1px rgba(15,23,42,.07)}
+html.themeLight .cirBar i{background:linear-gradient(90deg,rgba(22,163,74,1),rgba(22,163,74,1))}
+html.themeLight #cir24Bar{background:linear-gradient(90deg,rgba(37,99,235,1),rgba(37,99,235,1))}
+html.themeLight #cir48Bar.surge,html.themeLight #cir24Bar.surge{background:linear-gradient(90deg,rgba(220,38,38,1),rgba(220,38,38,1));box-shadow:0 0 8px rgba(220,38,38,.455)}
+html.themeLight #cirTot.surge,html.themeLight #cir48Val.surge,html.themeLight #cir24Val.surge{color:#c81e1e!important}
+html.themeLight .cirChip{background:#f6f7fa;border-color:rgba(15,23,42,.068)}
+html.themeLight .cirChip:hover{background:#ffffff;border-color:rgba(15,23,42,.189)}
+html.themeLight .cirTop svg{fill:none;stroke:#8a94a6}
+html.themeLight .cirChip small{color:#5f697b}
+html.themeLight .cirChip b{color:#5f697b}
+html.themeLight .cirChip[data-st=ok],html.themeLight .cirChip[data-st=live]{background:#ffffff;border-color:rgba(15,23,42,.126);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight .cirChip[data-st=ok] .cirTop svg,html.themeLight .cirChip[data-st=live] .cirTop svg{stroke:#141821}
+html.themeLight .cirChip[data-st=ok] small,html.themeLight .cirChip[data-st=live] small{color:#4b5565}
+html.themeLight .cirChip[data-st=ok] b{color:#15803d}
+html.themeLight .cirChip[data-st=live] b{color:#141821}
+html.themeLight .cirChip[data-st=warn]{border-color:rgba(217,119,6,.3);background:rgba(217,119,6,.055)}
+html.themeLight .cirChip[data-st=warn] .cirTop svg{stroke:#b45309}
+html.themeLight .cirChip[data-st=warn] b{color:#b45309}
+html.themeLight .cirChip[data-st=crit]{border-color:rgba(220,38,38,.42);background:rgba(220,38,38,.09)}
+html.themeLight .cirChip[data-st=crit] .cirTop svg{stroke:#c81e1e}
+html.themeLight .cirChip[data-st=crit] b{color:#c81e1e}
+html.themeLight .cirEmpty{color:#5f697b}
+html.themeLight .cirLogRow{background:rgba(15,23,42,.013);color:#2b3344}
+html.themeLight .cirLogRow i{background:#6e7685}
+html.themeLight .cirLogRow.ok i{background:rgba(22,163,74,1)}
+html.themeLight .cirLogRow.warn i{background:rgba(217,119,6,1)}
+html.themeLight .cirLogRow.crit i{background:rgba(220,38,38,1)}
+html.themeLight .cirLogRow.crit{background:rgba(220,38,38,.09);color:#c81e1e}
+html.themeLight .cirLogRow time{color:#5f697b}
+html.themeLight .ioSec{color:#5f697b;border-bottom-color:rgba(15,23,42,.063)}
+html.themeLight .io:hover{background:rgba(15,23,42,.027);color:#141821}
+html.themeLight .io i{background:#c3cad6}
+html.themeLight .io span:nth-child(2){color:#5f697b}
+html.themeLight .io.live{color:#141821;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(15,23,42,.09)}
+html.themeLight .io.live i{background:rgba(22,163,74,1);box-shadow:0 0 6px rgba(22,163,74,.385)}
+html.themeLight .io.live span:nth-child(2){color:#141821}
+html.themeLight .badgIco{fill:none;stroke:currentColor}
+@media(min-width:601px){
+html.themeLight #faults.bad::after{background:rgba(220,38,38,1);box-shadow:0 0 7px rgba(220,38,38,.504)}
+}
+html.themeLight #alerts #notice{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.137);box-shadow:0 10px 26px rgba(15,23,42,.101),inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #alerts #notice::before{background:#1c2230;box-shadow:0 0 6px rgba(15,23,42,.55)}
+html.themeLight #panel{background:#f6f7fa;border-top-color:rgba(15,23,42,.095)}
+html.themeLight #panel kbd{background:#ffffff;border-color:rgba(15,23,42,.116);color:#4b5565}
+@media(min-width:961px) and (min-height:421px){
+html.themeLight #panel #gIn .cbox,html.themeLight #panel #gIn .cbox:nth-child(n){background:#ffffff;border-color:rgba(15,23,42,.084);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #panel #gIn .cbox+.cbox{border-left-color:rgba(15,23,42,.084)}
+html.themeLight #panel #gIn .turnsel .seg{background:#e7ebf1;border-color:rgba(15,23,42,.095)}
+html.themeLight #panel #gIn .turnsel .seg button{color:#5f697b}
+html.themeLight #panel #gIn .turnsel .seg button.active{background:#ffffff;color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(15,23,42,.077)}
+html.themeLight #panel #gIn #trimBtn{background:#ffffff;border-color:rgba(15,23,42,.126);color:#141821}
+html.themeLight #panel #gIn #trimBtn:hover{background:#ffffff;border-color:rgba(15,23,42,.231);color:#141821}
+}
+@media(min-width:1320px) and (min-height:421px){
+html.themeLight #panel:not(.folded) .phead{background:#ffffff;border-color:rgba(15,23,42,.084)}
+}
+html.themeLight #body .choice{background:#ffffff;border-color:rgba(15,23,42,.095);color:#141821}
+html.themeLight #body .choice:hover:not(:disabled){background:#ffffff;border-color:rgba(15,23,42,.21);color:#141821}
+html.themeLight #body .choice.coverBtn{background:#ffffff}
+html.themeLight #body .choice.coverBtn.off{background:#1c2230;border-color:#1c2230;color:#ffffff}
+html.themeLight #body .choice.coverBtn.off b{color:#ffffff}
+html.themeLight #body .readout{background:#e7ebf1;border-color:rgba(15,23,42,.095);color:#141821}
+html.themeLight #body .striprow{background:#ffffff;border-color:rgba(15,23,42,.089)}
+html.themeLight #body .striprow:hover{border-color:rgba(15,23,42,.21);background:#ffffff}
+html.themeLight .gList{background:#ffffff;border-color:rgba(15,23,42,.084)}
+html.themeLight .gRow{border-bottom-color:rgba(15,23,42,.063)}
+html.themeLight .gHead{color:#5f697b}
+@media(max-width:740px){
+html.themeLight #panel{background:#f6f7fa}
+html.themeLight #gIn .cbox,html.themeLight .obox{background:#ffffff;border-color:rgba(15,23,42,.089)}
+html.themeLight #stage #hud,html.themeLight #stage #hud.fault{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.137);box-shadow:0 8px 24px rgba(15,23,42,.101)}
+}
+html.themeLight #modal::backdrop,html.themeLight #plcEditor::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #stage #socketDock:not([hidden]){background:#ffffff;border-color:rgba(15,23,42,.158);box-shadow:0 14px 36px rgba(15,23,42,.123),inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #stage #socketDock .dockHead{border-right-color:rgba(15,23,42,.137)}
+html.themeLight #stage #socketDock .dockHead::before{background:rgba(22,163,74,1);box-shadow:0 0 7px rgba(22,163,74,.455)}
+html.themeLight #stage #socketDock strong{color:#141821}
+html.themeLight #stage #socketDock .dockActions button,html.themeLight #stage #socketDock .dockActions button.primary{color:#2b3344;background:transparent;border-color:transparent}
+html.themeLight #stage #socketDock .dockActions button:hover{background:rgba(15,23,42,.06);border-color:rgba(15,23,42,.126);color:#141821}
+html.themeLight #stage #socketDock .dockActions button.primary{background:rgba(15,23,42,.078);border-color:rgba(15,23,42,.189);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #stage #socketDock .dockActions button.primary:hover{background:rgba(15,23,42,.126);border-color:rgba(15,23,42,.294)}
+html.themeLight #stage #socketDock .dockActions button:last-child{color:#4b5565}
+html.themeLight #stage #socketDock .dockActions button:last-child::before{background:rgba(15,23,42,.066)}
+html.themeLight #stage #socketDock .dockActions button:last-child:hover{color:#141821;background:rgba(15,23,42,.06)}
+@media(min-width:961px) and (min-height:421px){
+html.themeLight #panel{box-shadow:0 -10px 28px rgba(15,23,42,.084)}
+html.themeLight main.deck-off #panel{box-shadow:none}
+html.themeLight #stage .tools #deckBtn{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.063);color:#2b3344}
+html.themeLight #stage .tools #deckBtn svg{fill:none;stroke:currentColor}
+html.themeLight #stage .tools #deckBtn:hover{background:#ffffff;border-color:rgba(15,23,42,.168);color:#141821}
+html.themeLight #stage .tools #deckBtn.is-hidden{background:#ffffff;border-color:rgba(15,23,42,.189);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.077)}
+}
+@media(max-width:740px){
+html.themeLight header nav{background:#e7ebf1;border-color:rgba(15,23,42,.084);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight header nav button,html.themeLight header nav #terminals,html.themeLight header nav #plcProgram,html.themeLight header nav #info,html.themeLight header nav #sound,html.themeLight header nav #help,html.themeLight header nav #reset{color:#2b3344;background:transparent;border-color:transparent}
+html.themeLight header nav #sound::after{color:inherit}
+html.themeLight header nav button:active{background:#ffffff;color:#141821}
+html.themeLight #stage #hud,html.themeLight #stage #hud.fault{background:rgba(246,247,250,.94)!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 8px 22px rgba(15,23,42,.101)!important}
+html.themeLight #stage .tools{background:#f6f7fa!important;border-top-color:rgba(15,23,42,.095)!important}
+html.themeLight #stage .tools .group button{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important;color:#4b5565!important;box-shadow:none!important}
+html.themeLight #stage .tools .group button.iconButton[aria-pressed=true],html.themeLight #stage .tools .group button.chosen{background:#ffffff!important;border-color:rgba(15,23,42,.231)!important;color:#141821!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(15,23,42,.077)!important}
+html.themeLight #panel{background:#f6f7fa!important;border-top-color:rgba(15,23,42,.074)!important}
+html.themeLight #panel .driveStrip{background:#ffffff!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight #panel #gIn{background:#ffffff!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight #panel #gIn .cbox{background:transparent!important}
+html.themeLight #panel .phead{background:#ffffff!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight #panel .pbtn #fold{background:#ffffff!important;border-color:rgba(15,23,42,.116)!important;color:#141821!important}
+html.themeLight #panel .obox{background:#f6f7fa!important;border-color:rgba(15,23,42,.068)!important}
+html.themeLight #panel .obox.obox-sig .dev.sig{background:rgba(15,23,42,.017);border-color:rgba(15,23,42,.063)}
+html.themeLight aside{background:#f6f7fa!important}
+html.themeLight aside #signals{background:#ffffff!important;border-color:rgba(15,23,42,.084)!important}
+}
+html.themeLight #stage #socketDock:not([hidden]){background:#f6f7fa;background-image:none;border-color:rgba(15,23,42,.116);box-shadow:0 4px 16px rgba(15,23,42,.101);color:#141821}
+html.themeLight #stage #socketDock .dockHead{border-right-color:rgba(15,23,42,.095)}
+html.themeLight #stage #socketDock .dockHead::before{background:rgba(22,163,74,1);box-shadow:none}
+html.themeLight #stage #socketDock strong{color:#141821}
+html.themeLight #stage #socketDock .dockActions button,html.themeLight #stage #socketDock .dockActions button.primary{color:#2b3344;background:transparent;border-color:transparent;box-shadow:none}
+html.themeLight #stage #socketDock .dockActions button:hover{background:#ffffff;border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight #stage #socketDock .dockActions button:active{background:#ffffff;border-color:rgba(15,23,42,.168);color:#141821}
+html.themeLight #stage #socketDock .dockActions button:focus-visible{outline-color:#1c2230}
+html.themeLight #stage #socketDock .dockActions button.primary{background:#ffffff;border-color:rgba(15,23,42,.231);color:#141821;box-shadow:none}
+html.themeLight #stage #socketDock .dockActions button.primary:hover{background:#e9edf3;border-color:rgba(15,23,42,.357);color:#141821}
+html.themeLight #stage #socketDock .dockActions button.primary:active{background:#e9edf3;border-color:rgba(15,23,42,.42);color:#141821}
+html.themeLight #stage #socketDock .dockActions button.primary:focus-visible{outline-color:#1c2230}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Install fuse"],html.themeLight #stage #socketDock .dockActions button[aria-label="Replace fuse"]{background:#fdf3e2;border-color:rgba(217,119,6,.42);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Install fuse"]:hover,html.themeLight #stage #socketDock .dockActions button[aria-label="Replace fuse"]:hover{background:#fdf3e2;border-color:rgba(217,119,6,.62);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Install fuse"]:active,html.themeLight #stage #socketDock .dockActions button[aria-label="Replace fuse"]:active{background:#fdf3e2;border-color:rgba(217,119,6,.75);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Reset part"]{background:transparent;border-color:rgba(217,119,6,.24);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Reset part"]:hover{background:#fdf3e2;border-color:rgba(217,119,6,.48);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Reset part"]:active{background:#fdf3e2;border-color:rgba(217,119,6,.65);color:#b45309}
+html.themeLight #stage #socketDock .dockActions button:last-child{background:transparent;border-color:transparent;color:#4b5565}
+html.themeLight #stage #socketDock .dockActions button:last-child::before{background:rgba(15,23,42,.054)}
+html.themeLight #stage #socketDock .dockActions button:last-child:hover{background:#ffffff;border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight #stage #socketDock .dockActions button:last-child:active{background:#ffffff;border-color:rgba(15,23,42,.168);color:#141821}
+html.themeLight #stage #socketDock .dockActions button.primary:last-child{background:#ffffff;border-color:rgba(15,23,42,.231);color:#141821}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #stage #socketDock .dockHead{border-bottom-color:rgba(15,23,42,.084)}
+html.themeLight #stage #socketDock .dockActions button:not(.primary){background:#ffffff;border-color:rgba(15,23,42,.079)}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Install fuse"],html.themeLight #stage #socketDock .dockActions button[aria-label="Replace fuse"]{background:#fdf3e2;border-color:rgba(217,119,6,.42)}
+html.themeLight #stage #socketDock .dockActions button[aria-label="Reset part"]{background:#ffffff;border-color:rgba(217,119,6,.28)}
+html.themeLight #stage #socketDock .dockActions button:last-child{background:#ffffff;border-color:rgba(15,23,42,.063);color:#4b5565}
+}
+html.themeLight #slotOutlines .chev path:not(.rim){stroke:#f8fafc}
+html.themeLight #slotOutlines .chev path.rim{stroke:#0b0d11}
+html.themeLight #slotOutlines .chev.aim path:not(.rim){stroke:#ffffff}
+html.themeLight #slotOutlines .chev.aim path.rim{stroke:#0b0d11}
+html.themeLight #slotOutlines polygon.target{stroke:#ffffff;fill:rgba(255,255,255,.06);filter:drop-shadow(0 0 1px rgba(10,12,16,.96))}
+html.themeLight #slotOutlines polygon.loose{stroke:#e2e7ef;fill:rgba(20,22,26,.12);filter:drop-shadow(0 0 1px rgba(10,12,16,.92))}
+html.themeLight #slotOutlines polygon.held{stroke:#f0be6a;fill:rgba(240,190,106,.08);filter:drop-shadow(0 0 1px rgba(10,12,16,.96))}
+html.themeLight #slotOutlines polygon.solo.hover,html.themeLight #slotOutlines polygon.hover{stroke:#ffffff;fill:rgba(255,255,255,.08);filter:drop-shadow(0 0 1px rgba(10,12,16,.96))}
+html.themeLight #slotOutlines polygon.target.hover,html.themeLight #slotOutlines polygon.over{stroke:#ffffff;fill:rgba(255,255,255,.14);filter:drop-shadow(0 0 1.2px rgba(10,12,16,1))}
+html.themeLight #alerts #why .whyTag{background:rgba(217,119,6,.14);color:#b45309;border-color:rgba(217,119,6,.32)}
+html.themeLight #alerts #why.critical .whyTag{background:rgba(220,38,38,.2);color:#c81e1e;border-color:rgba(220,38,38,.46)}
+html.themeLight #alerts #why .whyHead{color:#141821}
+html.themeLight #alerts #why .whyAct{color:#2b3344}
+html.themeLight #alerts #why.critical .whyHead{color:#141821}
+html.themeLight #alerts #why.critical .whyAct{color:#c81e1e}
+html.themeLight #alerts #why .whyLoc{background:rgba(15,23,42,.042);border-color:rgba(15,23,42,.147);color:#141821}
+html.themeLight #alerts #why .whyLoc::after{border-color:currentColor}
+html.themeLight #alerts #why:hover .whyLoc{background:rgba(15,23,42,.09);border-color:rgba(15,23,42,.294);color:#141821}
+html.themeLight #alerts #why.critical .whyLoc{background:rgba(220,38,38,.2);border-color:rgba(220,38,38,.48);color:#c81e1e}
+html.themeLight #alerts #why.critical:hover .whyLoc{background:rgba(220,38,38,.32);border-color:rgba(220,38,38,.72);color:#141821}
+@media(min-width:741px) and (min-height:421px){
+html.themeLight #alerts #why,html.themeLight #alerts #why:hover{border-bottom-color:rgba(217,119,6,.34);background:rgba(246,247,250,.95);background-image:none;box-shadow:0 3px 12px rgba(15,23,42,.084);color:#141821}
+html.themeLight #alerts #why:hover{background:rgba(255,255,255,.97);border-bottom-color:rgba(217,119,6,.56)}
+html.themeLight #alerts #why:focus-visible{outline-color:#1c2230}
+html.themeLight #alerts #why.critical,html.themeLight #alerts #why.critical:hover{border-bottom-color:rgba(220,38,38,1);background:#fdeceb;box-shadow:0 4px 16px rgba(15,23,42,.106)}
+html.themeLight #alerts #why.critical:hover{background:#fdeceb}
+html.themeLight #alerts #why .whyAct::before{color:rgba(15,23,42,.32)}
+html.themeLight #alerts #notice{border-bottom-color:rgba(22,163,74,.34);background:rgba(246,247,250,.95);background-image:none;box-shadow:0 3px 12px rgba(15,23,42,.079);color:#141821}
+html.themeLight #alerts #notice::before{background:rgba(22,163,74,1);box-shadow:none}
+}
+@media(max-width:740px),(max-height:520px){
+html.themeLight #stage #alerts #why.fault:not(.critical){background:rgba(246,247,250,.94);background-image:none;border-color:rgba(217,119,6,.42);box-shadow:0 3px 10px rgba(15,23,42,.092);color:#141821}
+html.themeLight #stage #alerts #why.fault:not(.critical)::before{background:rgba(217,119,6,1)}
+html.themeLight #stage #alerts #why.fault:not(.critical) .whyAct{color:#4b5565}
+html.themeLight #stage #alerts #why.fault:not(.critical)::after{border-color:#1c2230}
+html.themeLight #stage #alerts #why.critical{border-bottom-color:rgba(220,38,38,1);background:#fdeceb;background-image:none;box-shadow:0 4px 14px rgba(15,23,42,.106);color:#141821}
+html.themeLight #stage #alerts #notice{background:rgba(246,247,250,.94);background-image:none;border-color:rgba(22,163,74,.42);box-shadow:0 3px 10px rgba(15,23,42,.092);color:#141821}
+html.themeLight #stage #alerts #notice::before{background:rgba(22,163,74,1)}
+html.themeLight #stage#stage.alertFault:not(.alertCrit) #hud,html.themeLight #stage#stage.alertNote #hud{background:rgba(246,247,250,.94)!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 3px 10px rgba(15,23,42,.088)!important}
+}
+html.themeLight #slotOutlines .chev path:not(.rim){stroke:#fff}
+html.themeLight #slotOutlines .chev path.rim{stroke:#0b0d11}
+html.themeLight #slotOutlines .chev.aim path:not(.rim){stroke:#fff}
+html.themeLight #slotOutlines .chev.aim path.rim{stroke:#0b0d11}
+html.themeLight .catSearch input#catQuery:focus,html.themeLight .catSearch input#catQuery:focus-visible{box-shadow:none}
+html.themeLight .catSearch:focus-within{border-color:rgba(15,23,42,.5)}
+html.themeLight #load{background:#ffffff!important;color:#2b3344!important}
+html.themeLight #load .ldMark{background:#ffffff;border-color:rgba(15,23,42,.126);box-shadow:0 10px 28px rgba(15,23,42,.106),inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #load .ldMark svg{fill:none}
+html.themeLight #load .ldBase{stroke:rgba(15,23,42,.22)}
+html.themeLight #load .ldTrace{stroke:#141821}
+html.themeLight #load .ldTitle{color:#141821}
+html.themeLight #load .ldRail{background:rgba(15,23,42,.054)}
+html.themeLight #load .ldRail i{background:linear-gradient(90deg,transparent,#1c2230,transparent)}
+html.themeLight #load .ldCap{color:#5f697b}
+/* ---- mirrored from closeup.css ---- */
+html.themeLight #pip{border-color:rgba(15,23,42,.095);background:#ffffff}
+html.themeLight #pip:hover,html.themeLight #pip.menuOpen{border-color:rgba(15,23,42,.179)}
+html.themeLight #pip[data-kind=short]{border-color:rgba(220,38,38,.52);box-shadow:0 0 0 1px rgba(220,38,38,.112)}
+html.themeLight #pip .pipStage{background:#ffffff}
+html.themeLight #pip .pipStage:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .pipLoc{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.147);color:#141821}
+html.themeLight #pip .pipLoc svg{fill:none;stroke:currentColor}
+html.themeLight #pip .pipSel{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.158);box-shadow:0 2px 10px rgba(15,23,42,.07)}
+html.themeLight #pip.pinned .pipSel{border-color:rgba(22,163,74,.44);background:rgba(246,247,250,.94)}
+html.themeLight #pip.menuOpen .pipSel{border-color:rgba(15,23,42,.273);background:rgba(255,255,255,.94)}
+html.themeLight #pip .pipSelBtn{background:transparent;color:#141821}
+html.themeLight #pip.pinned .pipSelBtn{color:#15803d}
+html.themeLight #pip .pipSelBtn:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .pipSelBtn i{background:rgba(22,163,74,1)}
+html.themeLight #pip .pipSelBtn svg{fill:none;stroke:currentColor}
+html.themeLight #pip .pipSelReset{border-left-color:rgba(15,23,42,.116);background:transparent;color:#4b5565}
+html.themeLight #pip .pipSelReset:hover{background:rgba(15,23,42,.054);color:#141821}
+html.themeLight #pip .pipSelReset:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .pipSelReset svg{fill:none;stroke:currentColor}
+html.themeLight #pip .pipMenu{background:rgba(246,247,250,.96);border-color:rgba(15,23,42,.158);box-shadow:0 10px 26px rgba(15,23,42,.136)}
+html.themeLight #pip .pipMenu button{border-color:transparent;background:transparent;color:#2b3344}
+html.themeLight #pip .pipMenu button:hover{background:rgba(15,23,42,.045);color:#141821}
+html.themeLight #pip .pipMenu button:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .pipMenu button.on{background:#ffffff;border-color:rgba(15,23,42,.158);color:#141821}
+html.themeLight #pip .pipMenu button.on::after{background:rgba(22,163,74,1)}
+html.themeLight #pip .pipMenu button.full{background:rgba(15,23,42,.018)}
+html.themeLight #pip .pipMenu button.full small{color:#5f697b}
+html.themeLight #pip .pipMenu button.full.on small{color:#15803d}
+html.themeLight #pip .cap{border-top-color:rgba(15,23,42,.084);background:#ffffff}
+html.themeLight #pip.folded .cap{border-top-color:transparent}
+html.themeLight #pip .capMain{background:transparent;color:#141821}
+html.themeLight #pip .capMain:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .capMain i{background:rgba(22,163,74,1)}
+html.themeLight #pip[data-kind=short] .capMain i{background:rgba(220,38,38,1)}
+html.themeLight #pip[data-kind=short] .capMain span{color:#c81e1e}
+html.themeLight #pip[data-kind=idle] .capMain i{background:#5b6270}
+html.themeLight #pip .capGo{color:#5f697b;fill:none;stroke:currentColor}
+html.themeLight #pip .capMain:hover .capGo,html.themeLight #pip:has(.pipStage:hover) .capGo{color:#141821}
+html.themeLight #pip .pipFold{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight #pip .pipFold:hover{background:rgba(15,23,42,.042);border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight #pip .pipFold:focus-visible{outline-color:#1c2230}
+html.themeLight #pip .pipFold svg{fill:none;stroke:currentColor}
+@media(min-width:741px) and (min-height:521px){
+html.themeLight #stage#stage #hud,html.themeLight #stage#stage #hud.mini{border-color:rgba(15,23,42,.147);background:#ffffff;box-shadow:0 10px 26px rgba(15,23,42,.092),inset 0 1px 0 rgba(255,255,255,.7);color:#5f697b}
+html.themeLight #hud .hudGears{background:rgba(231,235,241,.94);border-color:rgba(15,23,42,.079);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #hud .hudGears b{color:#475569}
+html.themeLight #stage #hud .hudGears b.on[data-g]{background:#ffffff;color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.themeLight #hud .hudRpm strong{color:#141821}
+html.themeLight #hud .hudRpm small{color:#5f697b}
+html.themeLight #hud .hudRev{background:#ffffff}
+html.themeLight #hud .hudRev i{background:linear-gradient(180deg,#1c2230 0%,#1c2230 68%,#1c2230 100%)}
+html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 39px,rgba(246,247,250,.94) 39px 40px)}
+html.themeLight #hud .hudScale{color:#5f697b;background:linear-gradient(#929aa8,#929aa8) 100% 0/1px 5.5px no-repeat,
+   repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px 40px) 0 0/100% 5.5px no-repeat,
+   repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px 8px) 0 0/100% 2.5px no-repeat}
+html.themeLight #hud .hudPedal{border-top-color:rgba(15,23,42,.079)}
+html.themeLight #hud .hudThr{background:#dde2ea}
+html.themeLight #hud .hudThr i{background:#a9b1be}
+html.themeLight #hud output{color:#141821}
+}
+@media(min-width:741px) and (min-height:521px) and (max-width:1100px),(min-width:741px) and (min-height:521px) and (max-height:700px){
+html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(246,247,250,.94) calc(20% - 1px) 20%)}
+}
+/* ---- mirrored from plc/ladder_view.css ---- */
+html.themeLight .lv{background-color:var(--lv-ground);background-image:radial-gradient(rgba(15,23,42,.024) 1px,transparent 1px);color:var(--lv-ink)}
+html.themeLight .lv::-webkit-scrollbar-track{background:transparent}
+html.themeLight .lv::-webkit-scrollbar-thumb{background:rgba(15,23,42,.096);border-color:transparent}
+html.themeLight .lv::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.3);border-color:transparent}
+html.themeLight .lv::-webkit-scrollbar-corner{background:transparent}
+html.themeLight .lv-addr{fill:#2b3344}
+html.themeLight .on>.lv-addr,html.themeLight .lv-fb.on>.lv-addr,html.themeLight .lv-fb.done>.lv-addr{fill:#141821}
+html.themeLight .lv-sym{fill:var(--lv-dim)}
+html.themeLight .lv-comment{fill:#5f697b}
+html.themeLight .lv-num{fill:#5f697b}
+html.themeLight .lv-mark{fill:#4b5565}
+html.themeLight .lv-fbname{fill:#2b3344}
+html.themeLight .lv-val{fill:var(--lv-dim)}
+html.themeLight .lv-now{fill:#141821}
+html.themeLight .lv-wire{fill:none;stroke:var(--lv-line)}
+html.themeLight .lv-wire.on{stroke:var(--lv-on)}
+html.themeLight .lv-dot{fill:var(--lv-line)}
+html.themeLight .lv-dot.on{fill:var(--lv-on)}
+html.themeLight .lv-rail{fill:none;stroke:rgba(15,23,42,.52)}
+html.themeLight .lv-bar{fill:none;stroke:var(--lv-off)}
+html.themeLight .lv-slash{fill:none;stroke:var(--lv-off)}
+html.themeLight .lv-fill{fill:none;stroke:none}
+html.themeLight .cond>.lv-fill{stroke:rgba(15,23,42,.46)}
+html.themeLight .on>.lv-fill{fill:var(--lv-on-fill);stroke:none}
+html.themeLight .lv-contact.on>.lv-bar,html.themeLight .lv-coil.on>.lv-bar{stroke:#141821}
+html.themeLight .on>.lv-slash{stroke:#141821}
+html.themeLight .on>.lv-mark{fill:#141821}
+html.themeLight .lv-fbbody{fill:#ffffff;stroke:var(--lv-off)}
+html.themeLight .lv-fbhead{fill:rgba(15,23,42,.021);stroke:var(--lv-off)}
+html.themeLight .lv-fb.on>.lv-fbbody{stroke:var(--lv-on)}
+html.themeLight .lv-fb.on>.lv-fbhead{stroke:var(--lv-on)}
+html.themeLight .lv-fb.done>.lv-fbhead{fill:rgba(15,23,42,.108);stroke:#1c2230}
+html.themeLight .lv-fb.done>.lv-fbname{fill:#141821}
+html.themeLight .lv-band{fill:transparent}
+html.themeLight .lv-band.sel{fill:#ffffff}
+html.themeLight .lv-sep{stroke:var(--lv-hair);fill:none}
+html.themeLight .lv-mbg{fill:var(--lv-ground)}
+html.themeLight .lv-selbar{fill:transparent}
+html.themeLight .lv-margin.sel .lv-selbar{fill:#1c2230}
+html.themeLight .lv-margin.sel .lv-mbg{fill:#ffffff}
+html.themeLight .lv-margin.sel .lv-num{fill:#141821}
+html.themeLight .lv-margin:focus-visible .lv-mbg{stroke:var(--lv-sel)}
+html.themeLight .lv-hit{fill:transparent}
+html.themeLight .lv-box{fill:transparent;stroke:transparent}
+html.themeLight .lv-reticle{fill:none;stroke:transparent}
+@media (hover:hover){
+html.themeLight .lv-node:hover>.lv-box,html.themeLight .lv-out:hover>.lv-box{fill:rgba(15,23,42,.015)}
+html.themeLight .lv-node:hover>.lv-reticle,html.themeLight .lv-out:hover>.lv-reticle{stroke:rgba(15,23,42,.32)}
+}
+html.themeLight .lv-item.sel>.lv-box{stroke:transparent;fill:rgba(15,23,42,.027)}
+html.themeLight .lv-item.sel>.lv-reticle{stroke:#141821}
+html.themeLight .lv-item:focus-visible>.lv-reticle{stroke:#141821}
+html.themeLight .lv-ins{fill:none;stroke:#141821}
+html.themeLight .lv-item.lv-err>.lv-box{stroke:transparent;fill:rgba(220,38,38,.08)}
+html.themeLight .lv-item.lv-err>.lv-reticle{stroke:var(--lv-err)}
+html.themeLight .lv-item.lv-warn>.lv-box{stroke:var(--lv-err)}
+html.themeLight .lv-item.sel.lv-err>.lv-box,html.themeLight .lv-item.sel.lv-warn>.lv-box{fill:rgba(220,38,38,.13)}
+html.themeLight .lv-item.sel.lv-err>.lv-reticle,html.themeLight .lv-item.sel.lv-warn>.lv-reticle{stroke:var(--lv-err)}
+html.themeLight .lv-flag>path{stroke:var(--lv-err)}
+html.themeLight .lv-flag.lv-err>path{fill:var(--lv-err)}
+html.themeLight .lv-flag.lv-warn>path{fill:var(--lv-ground)}
+html.themeLight .lv-flag.lv-err>.lv-bang{stroke:var(--lv-ground)}
+html.themeLight .lv-flag>.lv-bang{fill:none}
+html.themeLight .lv-combox{fill:rgba(15,23,42,.013)}
+html.themeLight .lv-com .lv-comment{fill:#5f697b}
+html.themeLight .lv-com.empty .lv-comment{fill:#8a94a6}
+html.themeLight .lv-com:hover .lv-combox{fill:rgba(15,23,42,.036)}
+html.themeLight .lv-com:focus-visible .lv-combox{stroke:#1c2230}
+html.themeLight #plcEditor .lv-comedit{color:#141821;background:#e7ebf1;border-color:rgba(15,23,42,.378)}
+/* ---- mirrored from plc/ladder_edit.css ---- */
+html.themeLight #plcEditor{background:rgba(246,247,250,.97);color:var(--le-ink);border-color:rgba(15,23,42,.126);box-shadow:0 28px 80px rgba(15,23,42,.158),0 0 0 1px rgba(15,23,42,.099)}
+html.themeLight #plcEditor::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #plcEditor ::placeholder{color:#8a94a6}
+html.themeLight #plcEditor button{color:var(--le-ink2);background:var(--le-raise);border-color:var(--le-hair);box-shadow:none}
+html.themeLight #plcEditor button:hover:not(:disabled){background:var(--le-raise-hi);border-color:var(--le-edge);color:#141821}
+html.themeLight #plcEditor button:disabled{background:transparent;border-color:transparent}
+html.themeLight #plcEditor :is(button,input,select):focus-visible{outline-color:#1c2230}
+html.themeLight #plcEditor :is(input,select){color:var(--le-ink);background:#f6f7fa;border-color:rgba(15,23,42,.137);box-shadow:none}
+html.themeLight #plcEditor :is(input,select):hover{border-color:rgba(15,23,42,.252)}
+html.themeLight #plcEditor :is(input,select):focus{border-color:rgba(15,23,42,.42);background:#e7ebf1}
+html.themeLight #plcEditor .le-head{background:rgba(255,255,255,.98);border-bottom-color:var(--le-hair)}
+html.themeLight #plcEditor .le-head h2{color:#141821}
+html.themeLight #plcEditor .le-name{color:#4b5565;background:#f6f7fa;border-color:var(--le-hair)}
+html.themeLight #plcEditor .le-state{background:#e7ebf1;border-color:var(--le-hair);color:#2b3344}
+html.themeLight #plcEditor .le-state::before{border-color:var(--le-dim)}
+html.themeLight #plcEditor .le-state[data-state=original]::before,html.themeLight #plcEditor .le-state[data-state=own]::before{background:rgba(22,163,74,1);border-color:rgba(22,163,74,1);box-shadow:0 0 7px rgba(22,163,74,.385)}
+html.themeLight #plcEditor .le-state[data-state=dirty]{border-color:rgba(15,23,42,.252);background:rgba(15,23,42,.06);color:#141821}
+html.themeLight #plcEditor .le-state[data-state=dirty]::before{background:rgba(217,119,6,1);border-color:rgba(217,119,6,1);box-shadow:0 0 6px rgba(217,119,6,.385)}
+html.themeLight #plcEditor .le-tools{background:#ffffff;border-bottom-color:var(--le-hair)}
+html.themeLight #plcEditor .le-group{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.059)}
+html.themeLight #plcEditor .le-group:first-child{border-left-color:rgba(15,23,42,.089)}
+html.themeLight #plcEditor .le-tools button{background:transparent;border-color:transparent;color:#4b5565}
+html.themeLight #plcEditor .le-tools button:hover:not(:disabled){background:#ffffff;border-color:rgba(15,23,42,.126);color:#141821}
+html.themeLight #plcEditor .le-tools svg{fill:none;stroke:#2b3344}
+html.themeLight #plcEditor .le-tools svg .le-dim{stroke:rgba(15,23,42,.42)}
+html.themeLight #plcEditor .le-tools svg .le-d{fill:#2b3344;stroke:none}
+html.themeLight #plcEditor .le-tools svg .le-f{fill:rgba(15,23,42,.075);stroke:none}
+html.themeLight #plcEditor .le-tools svg rect.le-f{fill:rgba(15,23,42,.06);stroke:#2b3344}
+html.themeLight #plcEditor .le-tools svg circle.le-f{fill:rgba(15,23,42,.08);stroke:#2b3344}
+html.themeLight #plcEditor .le-tools button:hover:not(:disabled) svg{stroke:#141821}
+html.themeLight #plcEditor .le-tools button:hover:not(:disabled) svg .le-d{fill:#141821}
+html.themeLight #plcEditor .le-tools button:hover:not(:disabled) svg rect.le-f,html.themeLight #plcEditor .le-tools button:hover:not(:disabled) svg circle.le-f{stroke:#141821;fill:rgba(15,23,42,.12)}
+html.themeLight #plcEditor .le-tools svg text{fill:#141821;stroke:none}
+html.themeLight #plcEditor .le-tools button[data-tool=del]:hover:not(:disabled){background:rgba(220,38,38,.16);border-color:rgba(220,38,38,.34);color:#c81e1e}
+html.themeLight #plcEditor .le-tools button[data-tool=del]:hover:not(:disabled) svg{stroke:#c81e1e}
+html.themeLight #plcEditor .le-cap{color:#5f697b}
+html.themeLight #plcEditor .le-tools .le-side button{color:#5f697b;background:transparent;border-color:transparent}
+html.themeLight #plcEditor .le-tools .le-side button[data-side=after]{border-left-color:transparent}
+html.themeLight #plcEditor .le-tools .le-side button:hover:not([aria-pressed=true]){background:#ffffff;color:#141821}
+html.themeLight #plcEditor .le-tools .le-side button[aria-pressed=true]{background:#ffffff;border-color:rgba(15,23,42,.158);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.077)}
+html.themeLight #plcEditor .le-diagram{background:var(--le-ground)}
+html.themeLight #plcEditor .le-diagram .le-run .lv-box{stroke:transparent;fill:rgba(15,23,42,.033)}
+html.themeLight #plcEditor .le-diagram .le-run .lv-reticle{stroke:#141821}
+html.themeLight #plcEditor .le-diagram .le-gap-on .lv-ins{stroke:var(--le-on)}
+html.themeLight #plcEditor .le-panel{background:#f6f7fa;border-left-color:var(--le-hair)}
+html.themeLight #plcEditor .le-scroll::-webkit-scrollbar-track,html.themeLight #plcEditor .le-chooser::-webkit-scrollbar-track,html.themeLight #plcEditor .le-box-body::-webkit-scrollbar-track{background:transparent}
+html.themeLight #plcEditor .le-scroll::-webkit-scrollbar-thumb,html.themeLight #plcEditor .le-chooser::-webkit-scrollbar-thumb,html.themeLight #plcEditor .le-box-body::-webkit-scrollbar-thumb{background:rgba(15,23,42,.096);border-color:transparent}
+html.themeLight #plcEditor .le-scroll::-webkit-scrollbar-thumb:hover,html.themeLight #plcEditor .le-chooser::-webkit-scrollbar-thumb:hover,html.themeLight #plcEditor .le-box-body::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.3);border-color:transparent}
+html.themeLight #plcEditor section{background:#ffffff;border-color:rgba(15,23,42,.089)}
+html.themeLight #plcEditor section:last-child{border-bottom-color:rgba(15,23,42,.089)}
+html.themeLight #plcEditor section h3{color:#5f697b}
+html.themeLight #plcEditor .le-field{color:#4b5565}
+html.themeLight #plcEditor .le-field.stack span{color:#5f697b}
+html.themeLight #plcEditor .le-name-line{color:#4b5565}
+html.themeLight #plcEditor .le-row button.le-del:hover:not(:disabled){background:rgba(220,38,38,.14);border-color:rgba(220,38,38,.35);color:#c81e1e}
+html.themeLight #plcEditor .le-bank h4{color:#4b5565}
+html.themeLight #plcEditor .le-bank button{background:transparent;border-color:transparent;color:#2b3344}
+html.themeLight #plcEditor .le-bank button:hover{background:rgba(15,23,42,.036);border-color:rgba(15,23,42,.063);color:#141821}
+html.themeLight #plcEditor .le-bank button.on{background:#ffffff;border-color:rgba(15,23,42,.231);color:#141821;box-shadow:none}
+html.themeLight #plcEditor .le-bank code{color:#141821}
+html.themeLight #plcEditor .le-bank span{color:#4b5565}
+html.themeLight #plcEditor .le-bank button.on span{color:#141821}
+html.themeLight #plcEditor .le-bank em{color:#5f697b;background:rgba(15,23,42,.024)}
+html.themeLight #plcEditor .le-bank button.free em{color:#4b5565;background:rgba(15,23,42,.045)}
+html.themeLight #plcEditor .le-bank button.le-more{color:#4b5565;background:rgba(15,23,42,.024);border-color:var(--le-hair)}
+html.themeLight #plcEditor .le-bank button.le-more:hover{background:rgba(15,23,42,.054);color:#141821}
+html.themeLight #plcEditor .le-none{color:#5f697b}
+html.themeLight #plcEditor .le-issue{background:rgba(15,23,42,.018);border-color:var(--le-hair);color:#2b3344}
+html.themeLight #plcEditor .le-issue:hover{background:rgba(15,23,42,.042);border-color:var(--le-edge)}
+html.themeLight #plcEditor :is(.le-issue,.le-box li) b{color:#4b5565}
+html.themeLight #plcEditor :is(.le-issue,.le-box li):is(.error,.danger){border-color:rgba(220,38,38,.38);background:rgba(220,38,38,.08)}
+html.themeLight #plcEditor :is(.le-issue,.le-box li):is(.error,.danger) b{color:#c81e1e}
+html.themeLight #plcEditor .le-foot{background:var(--le-bar);border-top-color:var(--le-hair)}
+html.themeLight #plcEditor .le-bico{fill:none;stroke:currentColor}
+html.themeLight #plcEditor .le-msg{color:#4b5565}
+html.themeLight #plcEditor .le-msg.bad{color:#c81e1e}
+html.themeLight #plcEditor .le-write,html.themeLight #plcEditor .le-box button.main{background:#1c2230;border-color:#1c2230;color:#ffffff}
+html.themeLight #plcEditor .le-write:hover:not(:disabled),html.themeLight #plcEditor .le-box button.main:hover:not(:disabled){background:#1c2230;color:#ffffff;border-color:#1c2230}
+html.themeLight #plcEditor .le-ask{background:rgba(30,41,59,.32)}
+html.themeLight #plcEditor .le-box{background:rgba(255,255,255,.98);border-color:rgba(15,23,42,.126);box-shadow:0 24px 60px rgba(15,23,42,.141)}
+html.themeLight #plcEditor .le-box h3{color:#141821;border-bottom-color:var(--le-hair)}
+html.themeLight #plcEditor .le-box-body p{color:#4b5565}
+html.themeLight #plcEditor .le-box li{background:rgba(15,23,42,.021);border-color:var(--le-hair);color:#2b3344}
+html.themeLight #plcEditor .le-box-foot{background:rgba(246,247,250,.94);border-top-color:var(--le-hair)}
+html.themeLight #plcEditor .le-box .le-example{background:rgba(15,23,42,.021);border-color:var(--le-hair)}
+html.themeLight #plcEditor .le-box .le-example:hover{background:rgba(15,23,42,.051);border-color:rgba(15,23,42,.21)}
+html.themeLight #plcEditor .le-example b{color:#141821}
+html.themeLight #plcEditor .le-example span{color:#4b5565}
+@media(max-width:740px),(max-height:520px) and (pointer:coarse){
+html.themeLight #plcEditor{box-shadow:none}
+html.themeLight #plcEditor .le-tools .le-side button[data-side=after]{border-left-color:var(--le-hair)}
+html.themeLight #plcEditor .le-panel{border-top-color:var(--le-edge)}
+html.themeLight #plcEditor .le-grip{background:rgba(15,23,42,.015);color:#141821}
+html.themeLight #plcEditor .le-grip em{background:rgba(15,23,42,.048);border-color:var(--le-hair);color:#141821}
+html.themeLight #plcEditor .le-scroll{border-top-color:var(--le-hair)}
+}
+html.themeLight #plcEditor .le-head .le-ic svg{fill:none;stroke:currentColor}
+html.themeLight #plcEditor section h3.le-title{color:#141821}
+html.themeLight #plcEditor .le-lead{color:#4b5565}
+html.themeLight #plcEditor .le-kinds button{background:rgba(15,23,42,.021);border-color:var(--le-hair);color:#4b5565}
+html.themeLight #plcEditor .le-kinds button:hover:not([aria-pressed=true]){background:#ffffff;color:#141821}
+html.themeLight #plcEditor .le-kinds button[aria-pressed=true]{background:#ffffff;border-color:rgba(15,23,42,.336);color:#141821;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
+html.themeLight #plcEditor .le-del:hover:not(:disabled){background:rgba(220,38,38,.14);border-color:rgba(220,38,38,.35);color:#c81e1e}
+html.themeLight #plcEditor .le-bank span{color:#141821}
+html.themeLight #plcEditor .le-bank code{color:#5f697b}
+html.themeLight #plcEditor .le-write:disabled{background:rgba(15,23,42,.042);color:#5f697b;border-color:var(--le-hair)}
+html.themeLight #plcEditor .le-tools kbd{color:#5f697b;background:rgba(15,23,42,.03);border-color:rgba(15,23,42,.074);box-shadow:none}
+html.themeLight #plcEditor .le-ins-msg{color:#c81e1e}
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+html.themeLight #plcEditor .le-panel.open{border-left-color:var(--le-edge)}
+}
+/* ---- mirrored from guide_settings.css ---- */
+@media(max-width:740px),(max-height:520px) and (max-width:960px){
+html.themeLight header nav #settingsBtn{color:#2b3344;background:transparent;border-color:transparent}
+}
+html.themeLight #modal.guideModal{background:#f6f7fa;border-color:rgba(15,23,42,.126)}
+html.themeLight #modal.guideModal>.spread{background:rgba(255,255,255,.98);border-bottom-color:rgba(15,23,42,.089)}
+html.themeLight #modal.guideModal>.spread h2{color:#141821}
+html.themeLight #modal.guideModal>.spread .gdTabs{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #modal.guideModal>.spread .gdTabs button{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight #modal.guideModal>.spread .gdTabs button:hover{color:#141821;background:rgba(15,23,42,.03)}
+html.themeLight #modal.guideModal>.spread .gdTabs button.on{background:#ffffff;border-color:rgba(15,23,42,.137);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(15,23,42,.077)}
+html.themeLight #modal.guideModal>.spread .gdTabs button:focus-visible{outline-color:#1c2230}
+html.themeLight .gdRail{border-bottom-color:rgba(15,23,42,.084)}
+html.themeLight .gdStep+.gdStep{border-left-color:rgba(15,23,42,.084)}
+html.themeLight .gdNum{color:#5f697b}
+html.themeLight .gdStep strong{color:#141821}
+html.themeLight .gdStep span{color:#475569}
+html.themeLight .gdStepArrow,html.themeLight .gdStepTop svg{color:#475569}
+html.themeLight #modal .gdShot,html.themeLight .gdShot{border-color:rgba(15,23,42,.1);background:#e7ebf1}
+html.themeLight .gdZoomHint{background:rgba(231,235,241,.94);border-color:rgba(15,23,42,.168);color:#141821}
+html.themeLight .gdZoomHint svg{fill:none;stroke:currentColor}
+html.themeLight .gdCap b{color:#141821}
+html.themeLight .gdCap span{color:#4b5565}
+html.themeLight .gdCap em{color:#141821}
+html.themeLight .gdNotes{border-top-color:rgba(15,23,42,.084)}
+html.themeLight .gdNote h4{color:#141821}
+html.themeLight .gdNote h4 small{color:#5f697b}
+html.themeLight .gdNote p{color:#4b5565}
+html.themeLight .gdNote b{color:#141821}
+html.themeLight .gdPrio span{background:#e7ebf1;border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight .gdPrio span.p4{border-color:rgba(220,38,38,.45);color:#c81e1e}
+html.themeLight .gdPrio span.p3{border-color:rgba(22,163,74,.4);color:#15803d}
+html.themeLight .gdPrio i{color:#8a94a6}
+html.themeLight .gdKbd{background:#e7ebf1;border-color:rgba(15,23,42,.147);color:#141821}
+html.themeLight .gdKeyRow{color:#4b5565;border-bottom-color:rgba(15,23,42,.058)}
+html.themeLight .gdDiag svg{color:#2b3344}
+html.themeLight .gdLinkBtn{border-color:rgba(15,23,42,.137);background:rgba(15,23,42,.033);color:#141821}
+html.themeLight .gdLinkBtn:hover{background:rgba(15,23,42,.066);border-color:rgba(15,23,42,.231)}
+html.themeLight .gdFoot{color:#5f697b;border-top-color:rgba(15,23,42,.063)}
+html.themeLight #gdZoom{background:rgba(30,41,59,.32)}
+html.themeLight #gdZoom img,html.themeLight #gdZoom video{border-color:rgba(15,23,42,.147);box-shadow:0 24px 64px rgba(15,23,42,.167);background:#fff}
+html.themeLight #gdZoom .gdZCap{color:#141821;background:#fff;padding:4px 10px;border-radius:6px}
+html.themeLight #modal.settingsModal{background:#f6f7fa;border-color:rgba(15,23,42,.126);box-shadow:-12px 0 48px rgba(15,23,42,.128),0 0 0 1px rgba(15,23,42,.099)}
+html.themeLight #modal.settingsModal::backdrop{background:rgba(30,41,59,.32)}
+html.themeLight #modal.settingsModal>.spread{background:rgba(255,255,255,.98);border-bottom-color:rgba(15,23,42,.089)}
+html.themeLight #modal.settingsModal>.spread h2{color:#141821}
+html.themeLight .stTabs{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #modal .stTabs button{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight #modal .stTabs button:hover{color:#141821;background:rgba(15,23,42,.024)}
+html.themeLight #modal .stTabs button.on{background:#ffffff;border-color:rgba(15,23,42,.137);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(15,23,42,.077)}
+html.themeLight .stSecLbl{color:#5f697b}
+html.themeLight .stSecLbl:not(:first-child){border-top-color:rgba(15,23,42,.095)}
+html.themeLight #modal .stTextBtn{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight #modal .stTextBtn:hover{color:#141821;background:rgba(15,23,42,.042)}
+html.themeLight .stRow{border-bottom-color:rgba(15,23,42,.058)}
+html.themeLight .stTxt b{color:#141821}
+html.themeLight .stTxt small{color:#5f697b}
+html.themeLight .stSeg{background:#e7ebf1;border-color:rgba(15,23,42,.089);box-shadow:inset 0 1px 2px rgba(15,23,42,.063)}
+html.themeLight #modal .stSeg button,html.themeLight .stSeg button{border-color:transparent;background:transparent;color:#5f697b}
+html.themeLight #modal .stSeg button:hover,html.themeLight .stSeg button:hover{color:#141821}
+html.themeLight #modal .stSeg button.on,html.themeLight .stSeg button.on{background:#ffffff;border-color:rgba(15,23,42,.147);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(15,23,42,.077)}
+html.themeLight #modal .stTog,html.themeLight .stTog{border-color:rgba(15,23,42,.158);background:#e7ebf1}
+html.themeLight #modal .stTog::after,html.themeLight .stTog::after{background:#767e8d}
+html.themeLight #modal .stTog[aria-pressed=true],html.themeLight .stTog[aria-pressed=true]{background:#ffffff;border-color:rgba(15,23,42,.42)}
+html.themeLight #modal .stTog[aria-pressed=true]::after,html.themeLight .stTog[aria-pressed=true]::after{background:#1c2230}
+html.themeLight .stMatRow{border-bottom-color:rgba(15,23,42,.058)}
+html.themeLight #modal .stMatBtn,html.themeLight .stMatBtn{border-color:rgba(15,23,42,.095);background:#e7ebf1;color:#4b5565}
+html.themeLight #modal .stMatBtn:hover{border-color:rgba(15,23,42,.21);color:#141821}
+html.themeLight #modal .stMatBtn.on{background:#ffffff;border-color:rgba(15,23,42,.336);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(15,23,42,.07)}
+html.themeLight .stSwatch{border-color:rgba(255,255,255,.18)}
+html.themeLight .stSwatch.gray{background:radial-gradient(circle at 38% 35%,#b4b9bf,#797e85)}
+html.themeLight .stSwatch.dark{background:radial-gradient(circle at 38% 35%,#3d424e,#1c1f26)}
+html.themeLight .stSwatch.esd{background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.14) 7px 8px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.14) 7px 8px),#2a5562}
+html.themeLight .stSwatch.wood{background:repeating-linear-gradient(92deg,#a4835f 0 3px,#8f6f4d 3px 6px,#9b7b58 6px 9px)}
+html.themeLight .stSwatch.steel{background:linear-gradient(135deg,#b5bcc4 0%,#777f89 48%,#a6aeb7 100%)}
+html.themeLight .stMixRow{border-bottom-color:rgba(15,23,42,.05)}
+html.themeLight .stMixRow.master .stMixLbl{color:#141821}
+html.themeLight #modal .stMixMute{border-color:transparent;background:transparent;color:#4b5565}
+html.themeLight #modal .stMixMute:hover{color:#141821;background:rgba(15,23,42,.042)}
+html.themeLight #modal .stMixMute[aria-pressed=true]{color:#c81e1e}
+html.themeLight #modal .stMixMute svg{fill:none;stroke:currentColor}
+html.themeLight .stMixLbl{color:#141821}
+html.themeLight .stMixRow input[type=range]{background:transparent}
+html.themeLight .stMixRow input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#1c2230 var(--p),#dde2ea var(--p))}
+html.themeLight .stMixRow.master input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#1c2230 var(--p),#dde2ea var(--p))}
+html.themeLight .stMixRow input[type=range]::-webkit-slider-thumb{background:#1c2230;border-color:rgba(15,23,42,.113);box-shadow:0 1px 3px rgba(15,23,42,.099)}
+html.themeLight .stMixRow output{color:#4b5565}
+html.themeLight .stFootAct{border-top-color:rgba(15,23,42,.084)}
+html.themeLight #modal .stResetBtn{border-color:rgba(15,23,42,.116);background:rgba(15,23,42,.024);color:#4b5565}
+html.themeLight #modal .stResetBtn:hover{color:#c81e1e;background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.3)}
+@media(max-width:740px),(max-height:520px) and (max-width:960px){
+html.themeLight #modal.settingsModal::backdrop{background:rgba(30,41,59,.32)}
+}
+html.themeLight.mLand .gdShot img{background:#e7ebf1}
+/* ---- mirrored from the phone styles injected by mobile_ui.js ---- */
+html.themeLight:is(.mPort,.mLand) #stage .tools{background:none!important}
+html.themeLight:is(.mPort,.mLand) #stage .camera{background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 3px 12px rgba(15,23,42,.101)!important}
+html.themeLight:is(.mPort,.mLand) #stage .tools .camera :is(#orbitBtn,#home,#viewBtn,#mOptBtn){border-color:transparent!important;background:transparent!important;color:#2b3344!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #stage .tools .camera :is(#orbitBtn,#home,#viewBtn,#mOptBtn).chosen,html.themeLight:is(.mPort,.mLand) #stage .tools .camera :is(#orbitBtn,#home,#viewBtn,#mOptBtn)[aria-pressed=true]{background:#ffffff!important;border-color:rgba(15,23,42,.168)!important;color:#141821!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #stage .tools .camera :is(#orbitBtn,#home,#viewBtn,#mOptBtn) svg{fill:none;stroke:currentColor}
+html.themeLight:is(.mPort,.mLand) #stage #mOptBtn.hasMode::before{background:rgba(22,163,74,1);box-shadow:0 0 0 1.5px rgba(15,23,42,.2)}
+html.themeLight:is(.mPort,.mLand) #stage .camera #mTool{background:transparent!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #stage .tools .camera.optOpen :is(#orbitBtn,#home,#viewBtn),html.themeLight:is(.mPort,.mLand) #stage .tools .camera #mTool button{border-color:transparent!important;background:transparent!important;box-shadow:none!important;color:#4b5565!important}
+html.themeLight:is(.mPort,.mLand) #stage .tools .camera.optOpen :is(#orbitBtn,#home,#viewBtn).chosen,html.themeLight:is(.mPort,.mLand) #stage .tools .camera.optOpen :is(#orbitBtn,#home,#viewBtn)[aria-pressed=true],html.themeLight:is(.mPort,.mLand) #stage .tools .camera #mTool button.chosen,html.themeLight:is(.mPort,.mLand) #stage .tools .camera #mTool button[aria-pressed=true]{background:#ffffff!important;border-color:rgba(15,23,42,.168)!important;color:#141821!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock:not([hidden]){background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 6px 20px rgba(15,23,42,.106)!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock .dockHead strong{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock .dockHead small{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock .dockHead .mDkTopActs button{background:rgba(15,23,42,.042)!important;border-color:rgba(15,23,42,.137)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock .dockActions button{background:#ffffff!important;border-color:rgba(15,23,42,.095)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #socketDock .dockActions button.primary{background:#ffffff!important;border-color:rgba(15,23,42,.21)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud{background:rgba(246,247,250,.94)!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 3px 12px rgba(15,23,42,.088)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud.mini .hudRpm small{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #mHudStat{border-left-color:rgba(15,23,42,.147);color:#2b3344}
+html.themeLight:is(.mPort,.mLand) #mHudStat i{background:#6c7484}
+html.themeLight:is(.mPort,.mLand) #mHudStat.ok i{background:rgba(22,163,74,1)}
+html.themeLight:is(.mPort,.mLand) #mHudStat.ok{color:#141821}
+html.themeLight:is(.mPort,.mLand) #mHudStat.warn i{background:rgba(217,119,6,1)}
+html.themeLight:is(.mPort,.mLand) #mHudStat.warn{color:#b45309}
+html.themeLight:is(.mPort,.mLand) #mHudStat.trip i{background:rgba(220,38,38,1)}
+html.themeLight:is(.mPort,.mLand) #mHudStat.trip{color:#c81e1e}
+html.themeLight:is(.mPort,.mLand) #stage#stage #hud:not(.mini){background:#ffffff!important;border-color:rgba(15,23,42,.147)!important;box-shadow:0 8px 22px rgba(15,23,42,.097),inset 0 1px 0 rgba(255,255,255,.7)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudGears{background:rgba(231,235,241,.94)!important;border-color:rgba(15,23,42,.079)!important;box-shadow:inset 0 1px 2px rgba(15,23,42,.063)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudGears b{color:#475569!important;background:transparent!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudGears b.on[data-g]{background:#ffffff!important;color:#141821!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRpm strong{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRpm small{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudFold{stroke:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev{background:#ffffff!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev i{background:linear-gradient(180deg,#1c2230 0%,#1c2230 68%,#1c2230 100%)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(246,247,250,.94) calc(20% - 1px) 20%)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudScale{color:#5f697b!important;background:linear-gradient(#929aa8,#929aa8) 100% 0/1px 4px no-repeat,
+  repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px 20%) 0 0/100% 4px no-repeat,
+  repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px 4%) 0 0/100% 2px no-repeat!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudScale span{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud.redline .hudRpm strong{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudPedal{border-top-color:rgba(15,23,42,.079)!important;color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudThr{background:#dde2ea!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudThr i{background:#a9b1be!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudPedal output{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat{border-top-color:rgba(15,23,42,.079);color:#2b3344}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat::before{background:#6c7484}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat.ok::before{background:rgba(22,163,74,1)}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat.warn::before{background:rgba(217,119,6,1)}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat.warn{color:#b45309}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat.trip::before{background:rgba(220,38,38,1)}
+html.themeLight:is(.mPort,.mLand) #mHudFullStat.trip{color:#c81e1e}
+html.themeLight:is(.mPort,.mLand) #mPip .mpPill{background:rgba(246,247,250,.94);border-color:rgba(15,23,42,.126);box-shadow:0 3px 12px rgba(15,23,42,.088);color:#141821}
+html.themeLight:is(.mPort,.mLand) #mPip .mpPill i{background:#5b6270}
+html.themeLight:is(.mPort,.mLand) #mPip[data-kind=run] .mpPill i,html.themeLight:is(.mPort,.mLand) #mPip[data-kind=step] .mpPill i,html.themeLight:is(.mPort,.mLand) #mPip[data-kind=lamp] .mpPill i{background:rgba(22,163,74,1)}
+html.themeLight:is(.mPort,.mLand) #mPip[data-kind=short] .mpPill i{background:rgba(220,38,38,1)}
+html.themeLight:is(.mPort,.mLand) #mPip .mpCard{background:#ffffff;border-color:rgba(15,23,42,.147);box-shadow:0 10px 26px rgba(15,23,42,.114)}
+html.themeLight:is(.mPort,.mLand) #mPip .mpView{background:#ffffff}
+html.themeLight:is(.mPort,.mLand) #mPip .mpBtns button{border-color:rgba(15,23,42,.168);background:rgba(246,247,250,.94);color:#2b3344}
+html.themeLight:is(.mPort,.mLand) #mPip .mpBtns button svg{fill:none;stroke:currentColor}
+html.themeLight:is(.mPort,.mLand) #mPip .mpBtns button[aria-pressed=true]{background:#ffffff;border-color:rgba(37,99,235,.45);color:#141821}
+html.themeLight:is(.mPort,.mLand) #mPip .mpCap{border-top-color:rgba(15,23,42,.084);background:#ffffff;color:#141821}
+html.themeLight:is(.mPort,.mLand) #mPip .mpCap i{background:rgba(22,163,74,1)}
+html.themeLight:is(.mPort,.mLand) #mPip[data-kind=short] .mpCap i{background:rgba(220,38,38,1)}
+html.themeLight:is(.mPort,.mLand) #mPip[data-kind=idle] .mpCap i{background:#5b6270}
+html.themeLight:is(.mPort,.mLand) #mViewPop{background:rgba(246,247,250,.97);border-color:rgba(15,23,42,.137);box-shadow:0 12px 32px rgba(15,23,42,.128)}
+html.themeLight:is(.mPort,.mLand) .mvpHead b{color:#141821}
+html.themeLight:is(.mPort,.mLand) .mvpHead small{color:#5f697b}
+html.themeLight:is(.mPort,.mLand) .mvpClose{background:rgba(15,23,42,.036);border-color:rgba(15,23,42,.105);color:#2b3344}
+html.themeLight:is(.mPort,.mLand) .mvpStrip button{background:#ffffff!important;border-color:rgba(15,23,42,.105)!important}
+html.themeLight:is(.mPort,.mLand) .mvpStrip span{color:#2b3344!important;background:#ffffff!important;border-top-color:rgba(15,23,42,.074)!important}
+html.themeLight:is(.mPort,.mLand) .mvpStrip button.on{border-color:rgba(15,23,42,.52)!important}
+html.themeLight:is(.mPort,.mLand) .mvpStrip button.on span{background:#ffffff!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel{background:#f6f7fa!important;border-top-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #mTabs{background:#e7ebf1!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight:is(.mPort,.mLand) #mTabs .sideTab{color:#5f697b!important;background:transparent!important;border-color:transparent!important}
+html.themeLight:is(.mPort,.mLand) #mTabs .sideTab.active{background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(1),html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(2),html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(4) .dev,html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .cbox:nth-child(3) .dev,html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #mLamp{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn{background:none!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(1) .dev>span,html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(2) .dev>span{color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn #brake+span{color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn #brake.active+span{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .cbox:nth-child(4) .dev:has(#pedalBtn)>span{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .pval :is(#pct,#brkPct){color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .pval .sep{color:#8a94a6!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn .pval :is(#pctV,#brkV){color:#4b5565!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn #trimBtn{background:#ffffff!important;border-color:rgba(15,23,42,.137)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn #trimBtn[aria-expanded=true]{background:#ffffff!important;border-color:rgba(15,23,42,.294)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=drive] #gIn #trimBtn.held{background:#ffffff!important;border-color:rgba(217,119,6,.55)!important;color:#b45309!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn{background:none!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .cbox:nth-child(3){background:none!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .dev:has(#light)>span{color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .dev:has(#light)>.pos b.on{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .dev:has(#light)>.pos b[data-pos="1"].on{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .turnsel>.seg{background:#e7ebf1!important;border-color:rgba(15,23,42,.105)!important;box-shadow:inset 0 1px 2px rgba(15,23,42,.063)!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .turnsel .seg button{border-color:transparent!important;background:transparent!important;box-shadow:none!important;color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .turnsel .seg button.active{background:#ffffff!important;border-color:rgba(15,23,42,.158)!important;color:#141821!important;box-shadow:0 1px 2px rgba(15,23,42,.077)!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .turnsel>span{color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #panel[data-t=lights] #gIn .dev:has(#hazard)>span{color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #mLamp .dev{color:#4b5565!important}
+
+html.themeLight:is(.mPort,.mLand) #panel[data-t=circuit] aside,html.themeLight:is(.mPort,.mLand) #panel[data-t=io] aside{background:none!important;box-shadow:none!important}
+html.themeLight:is(.mPort,.mLand) #panel .cirBlock{background:none!important}
+html.themeLight:is(.mPort,.mLand) #panel .cirBlock:nth-child(1){background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) #panel .cirChip{background:#f6f7fa!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight:is(.mPort,.mLand) #panel #ioList:not([hidden]){background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) dialog::backdrop,html.themeLight:is(.mPort,.mLand) #modal::backdrop,html.themeLight:is(.mPort,.mLand) #plcEditor::backdrop{background:rgba(30,41,59,.32)!important}
+html.themeLight:is(.mPort,.mLand) #modal{background:#f6f7fa!important;border-color:rgba(15,23,42,.137)!important;box-shadow:0 20px 56px rgba(15,23,42,.15)!important}
+html.themeLight:is(.mPort,.mLand) #modal:not(.catalogModal)>.spread,html.themeLight:is(.mPort,.mLand) #modal.catalogModal>.spread{background:#ffffff!important;border-bottom-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #modal>.spread h2{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #modal>.spread>button:last-child,html.themeLight:is(.mPort,.mLand) #panel #fine .spread>button,html.themeLight:is(.mPort,.mLand) #plcEditor .le-head button.le-close,html.themeLight:is(.mPort,.mLand) #plcEditor .le-head>button:last-child{background:rgba(15,23,42,.042)!important;border-color:rgba(15,23,42,.137)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #body:has(#readWire) .choices select,html.themeLight:is(.mPort,.mLand) #body:has(#readWire) .choices button{background:#ffffff!important;border-color:rgba(15,23,42,.116)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #body:has(#readWire) .choices select{background-color:#e7ebf1!important}
+html.themeLight:is(.mPort,.mLand) #body #readWire{background:#e7ebf1!important;border-color:rgba(15,23,42,.095)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #body .pinLegend{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #body .coverBar button{background:#ffffff!important;border-color:rgba(15,23,42,.116)!important;color:#2b3344!important}
+html.themeLight:is(.mPort,.mLand) #body .choice.coverBtn.off b{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #body .striprow{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catHdrPdf{background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catNav{background:#e7ebf1!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catNavBtn{color:#5f697b!important;border-color:transparent!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catNavBtn.active,html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catNavBtn[aria-selected=true]{background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catDoc{background:#f6f7fa!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catHero{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catPartsFilter{background:#f6f7fa!important;border-bottom-color:rgba(15,23,42,.084)!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catSearch{background:#e7ebf1!important;border-color:rgba(15,23,42,.105)!important}
+html.themeLight:is(.mPort,.mLand) #modal.catalogModal .catCard{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) #body .gHead{color:#5f697b!important}
+html.themeLight:is(.mPort,.mLand) #body .gSteps li,html.themeLight:is(.mPort,.mLand) #body .gSub,html.themeLight:is(.mPort,.mLand) #body .gList{background:#ffffff!important;border-color:rgba(15,23,42,.089)!important}
+html.themeLight:is(.mPort,.mLand) #body .gList .gRow{background:none!important}
+html.themeLight:is(.mPort,.mLand) #body .gList .gRow+.gRow{border-top-color:rgba(15,23,42,.074)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor{background:#f6f7fa!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-head{background:#ffffff!important;border-bottom-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-tools{background:#f6f7fa!important;border-bottom-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-group{background:#e7ebf1!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-tools button,html.themeLight:is(.mPort,.mLand) #plcEditor .le-tools .le-side button{background:transparent!important;border-color:transparent!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-grip{background:#ffffff!important;border-top-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-grip em{background:rgba(15,23,42,.048)!important;border-color:rgba(15,23,42,.137)!important}
+html.themeLight:is(.mPort,.mLand) #plcEditor .le-foot{background:#f6f7fa!important;border-top-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine:not([hidden]){background:#f6f7fa!important;border-color:rgba(15,23,42,.147)!important;box-shadow:0 16px 40px rgba(15,23,42,.158),0 0 0 100vmax rgba(15,23,42,.28)!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine .spread{border-bottom-color:rgba(15,23,42,.095)!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine .spread b{color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine .fineRow button{background:#ffffff!important;border-color:rgba(15,23,42,.105)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine .fineRow input{background:#e7ebf1!important;border-color:rgba(15,23,42,.147)!important;color:#141821!important}
+html.themeLight:is(.mPort,.mLand) #panel #fine p{color:#5f697b!important}
+html.themeLight.mLand body>header nav{background:#e7ebf1!important;border-color:rgba(15,23,42,.084)!important}
+html.themeLight.mLand #panel{background:transparent!important}
+html.themeLight.mLand #mPane::before,html.themeLight.mLand #mPane::after{background:#f6f7fa}
+html.themeLight.mLand #mPane::before{border-right-color:rgba(15,23,42,.095)}
+html.themeLight.mLand #mPane::after{border-left-color:rgba(15,23,42,.095)}
+html.themeLight.mLand #mTabs{background:#ffffff!important;border-color:rgba(15,23,42,.126)!important;box-shadow:0 3px 12px rgba(15,23,42,.101)!important}
+html.themeLight.mLand #panel #fine:not([hidden]){box-shadow:0 14px 36px rgba(15,23,42,.15)!important}
+
+/* ==================== HAND-SET DESIGN LAYER ==================== */
+/* Tokens (last, so they win over the mirrored :root) */
+html.themeLight{
+ color-scheme:light;
+ --deep:#e8ecf2;--page:#f6f7fa;--card:#ffffff;--raise:#e9edf3;
+ --line:rgba(15,23,42,.09);--line2:rgba(15,23,42,.16);
+ --t1:#141821;--t2:#4b5565;--t3:#727c8e;
+ --amber:#b45309;--green:#15803d;--red:#c81e1e;
+ --glass-bg:rgba(255,255,255,.94);--glass-bd:rgba(15,23,42,.12);--glass-sh:0 10px 28px rgba(15,23,42,.14);
+ --surface-1:#f6f7fa;--surface-2:#ffffff;--surface-3:#e9edf3;
+ --hairline:rgba(15,23,42,.09);--hairline-hi:rgba(15,23,42,.16)
+}
+html.themeLight body{color:#141821;background:#e8ecf2}
+
+/* Machined-aluminium chrome */
+html.themeLight header{background:linear-gradient(180deg,#fbfcfd,#f2f4f8);border-bottom-color:rgba(15,23,42,.11);box-shadow:0 1px 0 rgba(255,255,255,.8)}
+html.themeLight header h1 .brandMark{background:linear-gradient(160deg,#ffffff,#e9edf3);border-color:rgba(15,23,42,.14);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(15,23,42,.10);color:#141821}
+html.themeLight header nav button.chosen,html.themeLight header nav button[aria-pressed=true]:not(#sound){color:#11151d;background:#ffffff;border-color:rgba(15,23,42,.14);box-shadow:0 1px 3px rgba(15,23,42,.10)}
+html.themeLight header nav #reset:hover{color:#c81e1e;background:rgba(220,38,38,.11);border-color:rgba(220,38,38,.28)}
+
+/* Energised / warning / fault states */
+html.themeLight #topTelemetry .ttChip.on,
+html.themeLight #topTelemetry .ttState[data-kind=ready],
+html.themeLight #topTelemetry .ttState[data-kind=run]{background:rgba(22,163,74,.12);color:#15803d;box-shadow:inset 0 0 0 1px rgba(22,163,74,.24)}
+html.themeLight #topTelemetry .ttChip.on i,
+html.themeLight #topTelemetry .ttState[data-kind=ready] i,
+html.themeLight #topTelemetry .ttState[data-kind=run] i{background:#16a34a;border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.16)}
+html.themeLight #topTelemetry .ttState[data-kind=warn]{color:#b45309;background:rgba(217,119,6,.12)}
+html.themeLight #topTelemetry .ttState[data-kind=warn] i{background:#d97706}
+html.themeLight #topTelemetry .ttState[data-kind=crit]{color:#c81e1e;background:rgba(220,38,38,.11)}
+html.themeLight .io.live i,html.themeLight aside .io.live i{background:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.16)}
+html.themeLight .obox .dev.sig.lit{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45);color:#15803d}
+html.themeLight #panel .obox.obox-sig .dev.sig.lit{background:transparent;border-color:transparent;color:#11151d}
+html.themeLight .obox .dev.sig.lit .sigDot,html.themeLight #panel .obox .dev.sig.lit .sigDot{background:#16a34a;border-color:#16a34a}
+html.themeLight .obox .dev.sig.lit .sigName,html.themeLight #panel .lit .sigName{color:#11151d}
+html.themeLight .obox .dev.sig.lit .sigState,html.themeLight #panel .lit .sigState{background:#15803d;border-color:#15803d;color:#ffffff}
+html.themeLight #panel button.active+span,html.themeLight #panel .dev:has(.lens.lit)>span,html.themeLight #panel .pos b.on,html.themeLight #panel #brake.latched+span,html.themeLight #panel #gIn .dev>button.push.active+span{color:#11151d}
+
+/* Device cards: crisp white on alabaster, physical controls untouched */
+html.themeLight #panel{box-shadow:0 -6px 18px rgba(15,23,42,.07)}
+html.themeLight #panel #gIn .cbox,html.themeLight #panel #gIn .cbox:nth-child(n){box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.06)}
+html.themeLight .mcb-cap .mcb-tag{background:rgba(22,163,74,.12);color:#15803d;border-color:rgba(22,163,74,.35)}
+html.themeLight .mcb-cap .mcb-tag.on,html.themeLight #panel #gIn .mcb-tag.on{background:#c81e1e;border-color:#c81e1e;color:#ffffff}
+html.themeLight #panel .gas b,html.themeLight #panel #gIn #pct:is(.gas *),html.themeLight #panel .foot2 b{color:#ffffff}
+
+/* Gear selectors and tachometer */
+html.themeLight #stage #hud .hudGears b.on[data-g]{background:#ffffff!important;color:#11151d!important;box-shadow:inset 0 0 0 1px rgba(15,23,42,.22),0 1px 3px rgba(15,23,42,.14)!important}
+html.themeLight #stage #hud .hudRev{background:#dde2ea!important}
+html.themeLight #stage #hud .hudRev i{background:linear-gradient(180deg,#3a4358,#141821)!important}
+html.themeLight #stage #hud .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.8) 39px 40px)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after,html.themeLight #stage #hud.mini .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(255,255,255,.8) calc(20% - 1px) 20%)!important}
+html.themeLight #stage #hud .hudThr{background:#dde2ea!important}
+html.themeLight #stage #hud .hudThr i{background:#3a4358!important}
+html.themeLight #stage #hud .hudSig i.on{background:rgba(22,163,74,.14)!important;color:#15803d!important;box-shadow:inset 0 0 0 1px rgba(22,163,74,.3)!important}
+html.themeLight #stage #hud .hudInd i.on:not(.hudBrk){color:#d97706!important}
+html.themeLight #stage #hud .hudBrk.on{background:rgba(220,38,38,.12)!important;color:#c81e1e!important;box-shadow:inset 0 0 0 1px rgba(220,38,38,.3)!important}
+html.themeLight #stage{--hud:#15803d;--dim:#5f697b}
+html.themeLight #stage #hud,html.themeLight #stage #hud.fault{--hud:#15803d;--dim:#5f697b}
+html.themeLight #stage #hud.fault{border-color:rgba(220,38,38,.55)!important}
+
+/* Alerts */
+html.themeLight #stage #alerts #why.critical,html.themeLight #stage #alerts #why.critical:hover{background:#fdeceb;color:#7f1414;border-bottom-color:#dc2626}
+html.themeLight #alerts #why.critical .whyHead,html.themeLight #stage #alerts #why.critical .whyHead{color:#8f1616}
+html.themeLight #alerts #why.critical .whyAct,html.themeLight #stage #alerts #why.critical .whyAct{color:#a4302a}
+
+/* PLC ladder: graphite drawing on drafting paper, powered path in green */
+html.themeLight .lv,html.themeLight #plcEditor .lv{
+ --lv-ground:#fbfcfd;--lv-ink:#141821;--lv-dim:#667085;--lv-line:#a7b0bf;--lv-off:#6b7486;
+ --lv-hair:rgba(15,23,42,.08);--lv-on:#15803d;--lv-on-fill:rgba(22,163,74,.16);
+ --lv-sel:rgba(37,99,235,.70);--lv-err:#c81e1e;
+ background-image:radial-gradient(rgba(15,23,42,.09) 1px,transparent 1px)
+}
+html.themeLight .lv-rail{stroke:#4b5565}
+html.themeLight .lv-contact.on>.lv-bar,html.themeLight .lv-coil.on>.lv-bar,html.themeLight .on>.lv-slash{stroke:#15803d}
+html.themeLight .on>.lv-addr,html.themeLight .on>.lv-mark,html.themeLight .lv-fb.on>.lv-addr,html.themeLight .lv-fb.done>.lv-addr,html.themeLight .lv-fb.done>.lv-fbname{fill:#0f6b31}
+html.themeLight .lv-fb.done>.lv-fbhead{fill:rgba(22,163,74,.16);stroke:#15803d}
+html.themeLight #plcEditor{
+ --le-ground:#fbfcfd;--le-bar:#f2f4f8;--le-card:#ffffff;--le-raise:#ffffff;--le-raise-hi:#eef1f6;
+ --le-hair:rgba(15,23,42,.10);--le-edge:rgba(15,23,42,.18);
+ --le-ink:#141821;--le-ink2:#2b3344;--le-dim:#667085;--le-on:#141821;--le-err:#c81e1e;
+ box-shadow:0 28px 70px rgba(15,23,42,.24),0 0 0 1px rgba(15,23,42,.06)
+}
+html.themeLight #plcEditor select{color-scheme:light}
+html.themeLight #plcEditor .le-group{box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+html.themeLight #plcEditor .le-state[data-state=original]::before,html.themeLight #plcEditor .le-state[data-state=own]::before{background:#16a34a;border-color:#16a34a}
+
+/* Recessed pods */
+html.themeLight :is(#topTelemetry,header nav .navPod,.sideTabs,.stTabs,.stSeg,#modal.guideModal>.spread .gdTabs){background:#e7ebf1;border:1px solid rgba(15,23,42,.10);box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+html.themeLight :is(dialog,#modal,.catDoc,#modal>#body,aside,aside #signals,aside #ioList,.catDetailCard,.catDetailInfo,.lv,#plcEditor .le-scroll,#plcEditor .le-chooser,#plcEditor .le-box-body){scrollbar-color:#c3cad6 transparent}
+html.themeLight #body input[type=range],html.themeLight input[type=range]{accent-color:#2b3344}
+html.themeLight :is(button,summary,select,input,[tabindex]):focus-visible{outline-color:#2563eb}
+
+/* Settings: workbench material picker (swatches keep their real material colours) */
+html.themeLight .stMatRow{border-bottom-color:rgba(15,23,42,.09)}
+html.themeLight #modal .stMatBtn,html.themeLight .stMatBtn{background:#ffffff;border:1px solid rgba(15,23,42,.10);color:#4b5565;box-shadow:none}
+html.themeLight #modal .stMatBtn:hover{background:#ffffff;border-color:rgba(15,23,42,.24);color:#141821}
+html.themeLight #modal .stMatBtn.on{background:#ffffff;border-color:#2b3344;color:#11151d;box-shadow:0 0 0 1px #2b3344,0 2px 6px rgba(15,23,42,.14)}
+html.themeLight .stSwatch{border-color:rgba(15,23,42,.22)}
+html.themeLight .stLSwatch{border-color:rgba(15,23,42,.20)}
+html.themeLight .stFine{background:#ffffff;border-color:rgba(15,23,42,.10)}
+html.themeLight .stFine>summary{color:#5f697b}
+html.themeLight .stFine[open]>summary{color:#141821;border-bottom-color:rgba(15,23,42,.08)}
+html.themeLight .stSlRow{border-bottom-color:rgba(15,23,42,.07)}
+html.themeLight .stSlLbl{color:#141821}
+html.themeLight .stSlRow output{color:#4b5565}
+html.themeLight .stSlRow input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#4b5565 var(--p),#dde2ea var(--p))}
+html.themeLight .stSlRow input[type=range]::-webkit-slider-thumb{background:#ffffff;border:1px solid rgba(15,23,42,.35);box-shadow:0 1px 3px rgba(15,23,42,.28)}
+html.themeLight .stLowTag{background:rgba(15,23,42,.06);color:#5f697b}
+
+/* Settings: achromatic graphite toggle and slider */
+html.themeLight #modal .stTog,html.themeLight .stTog{background:#dde2ea;border-color:rgba(15,23,42,.16)}
+html.themeLight #modal .stTog::after,html.themeLight .stTog::after{background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.30)}
+html.themeLight #modal .stTog[aria-pressed=true],html.themeLight .stTog[aria-pressed=true]{background:#3a4358;border-color:#2b3344}
+html.themeLight #modal .stTog[aria-pressed=true]::after,html.themeLight .stTog[aria-pressed=true]::after{background:#ffffff}
+html.themeLight .stMixRow input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#4b5565 var(--p),#dde2ea var(--p))}
+html.themeLight .stMixRow.master input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#2b3344 var(--p),#dde2ea var(--p))}
+html.themeLight .stMixRow input[type=range]::-webkit-slider-thumb{background:#ffffff;border:1px solid rgba(15,23,42,.35);box-shadow:0 1px 3px rgba(15,23,42,.28)}
+html.themeLight .stMixRow.master input[type=range]::-webkit-slider-thumb{background:#2b3344;border-color:#141821}
+
+/* ==================== LIGHT-THEME NATIVE OPERATOR HARDWARE (PC + Mobile) ==================== */
+/* 1. Indicator Lamps (.lens): machined brushed-silver bezel + frosted pastel unlit glass + vivid lit LED dome */
+html.themeLight .lens.green{--off:#d8ece1;--on:#16a34a}
+html.themeLight .lens.red{--off:#f4dbda;--on:#dc2626}
+html.themeLight .lens.amber{--off:#f5e7c9;--on:#e69500}
+html.themeLight .lens.sq{--off:#dfe4ec;--on:#1e2532}
+html.themeLight #panel .lens,
+html.themeLight #panel .lens.lit,
+html.themeLight:is(.mPort,.mLand) #mLamp .lens,
+html.themeLight:is(.mPort,.mLand) #mLamp .lens.lit{
+ background:var(--off);
+ box-shadow:0 0 0 2px #e6ebf2,0 0 0 3px rgba(15,23,42,.22),0 1px 2px rgba(15,23,42,.08)
+}
+html.themeLight #panel .lens::before,
+html.themeLight:is(.mPort,.mLand) #mLamp .lens::before{
+ inset:2px;
+ border:1px solid rgba(15,23,42,.13);
+ box-shadow:inset 0 1px 2px rgba(15,23,42,.12)
+}
+html.themeLight #panel .lens::after,
+html.themeLight:is(.mPort,.mLand) #mLamp .lens::after{
+ background:radial-gradient(circle at 36% 32%,rgba(255,255,255,.55) 0%,var(--on) 48%,var(--on) 100%)
+}
+html.themeLight #panel .lens.lit,
+html.themeLight:is(.mPort,.mLand) #mLamp .lens.lit{
+ box-shadow:0 0 0 2px #ffffff,0 0 0 3px rgba(15,23,42,.25),0 0 8px color-mix(in srgb,var(--on) 46%,transparent)
+}
+html.themeLight:is(.mPort,.mLand) #mLamp .dev:has(.lens.lit){color:#141821!important}
+
+/* 2. Pushbuttons & Rotary Selectors: keep original real-hardware caps/wells/bars, soften ONLY the outer bezel border for Light Mode */
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob)::before{
+ background:#0b0c0e;
+ border-color:#dde3ec;
+ box-shadow:0 0 0 1px rgba(15,23,42,.20),0 1.5px 3px rgba(15,23,42,.10),inset 0 0 0 1px rgba(15,23,42,.26),0 -1px 0 0 rgba(255,255,255,.92)
+}
+html.themeLight #panel #gIn .devs .dev>button:is(.push,.knob):hover::before{
+ border-color:#e9eef5;
+ box-shadow:0 0 0 1px rgba(15,23,42,.28),0 2px 5px rgba(15,23,42,.13),inset 0 0 0 1px rgba(15,23,42,.28)
+}
+html.themeLight #panel #gIn .devs .dev>button.push.active::before{
+ box-shadow:0 0 0 1.5px #ffffff,0 0 0 3.5px #222938,0 3px 8px rgba(15,23,42,.18),inset 0 0 0 1px rgba(15,23,42,.28)
+}
+
+/* 3. Main Breaker (.mcb) & Pedals: keep original hardware bodies, soften Light Mode shadow/track border */
+html.themeLight #panel #gIn .mcb-svg{
+ filter:drop-shadow(0 1px 2px rgba(15,23,42,.16))
+}
+html.themeLight #panel #gIn .foot2::before{
+ background:#d6dde8
+}
+html.themeLight #panel #gIn .foot2::after,
+html.themeLight #panel #gIn #brake::after{
+ background:#2b3445
+}
+
+/* 4. Settings 3D Shaft Load Photo Picker & Visual Cards (Light Mode) */
+html.themeLight #modal .stLoadBtn,html.themeLight .stLoadBtn,
+html.themeLight #modal .stVisBtn,html.themeLight .stVisBtn{background:#e7ebf1;border-color:rgba(15,23,42,.10);color:#4b5565}
+html.themeLight .stLoadImg,html.themeLight .stVisImg{background:#eef1f6;border-color:rgba(15,23,42,.09)}
+html.themeLight #modal .stLoadBtn:hover,html.themeLight #modal .stVisBtn:hover{border-color:rgba(15,23,42,.24);color:#141821}
+html.themeLight #modal .stLoadBtn.on,html.themeLight #modal .stVisBtn.on{background:#ffffff;border-color:rgba(15,23,42,.38);color:#141821;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(15,23,42,.11)}
+html.themeLight #modal .stLoadBtn.on .stLoadImg,html.themeLight #modal .stVisBtn.on .stVisImg{border-color:rgba(15,23,42,.18)}
+@media (hover:hover) and (pointer:fine){
+ html.themeLight #modal .stLoadBtn:hover:not(:disabled) .stLoadImg,
+ html.themeLight #modal .stLoadBtn:focus-visible .stLoadImg,
+ html.themeLight #modal .stLoadBtn.is-playing .stLoadImg,
+ html.themeLight #modal .stVisBtn:hover:not(:disabled) .stVisImg,
+ html.themeLight #modal .stVisBtn:focus-visible .stVisImg,
+ html.themeLight #modal .stVisBtn.is-playing .stVisImg,
+ html.themeLight #modal .gdShot:hover:not(:disabled),
+ html.themeLight #modal .gdShot:focus-visible,
+ html.themeLight #modal .gdShot.is-playing{
+  border-color:rgba(15,23,42,.55);box-shadow:0 0 0 1px rgba(15,23,42,.14)
+ }
+}
+html.themeLight .stLoadHint{color:#5f697b}
+html.themeLight .stLoadWarn{color:#8a5d0a;background:rgba(217,119,6,.07);border-color:rgba(217,119,6,.24)}
+html.themeLight .stLoadWarn i{color:#b45309}
+html.themeLight .stLoadWarn.on{color:#78350f;background:rgba(217,119,6,.14);border-color:rgba(217,119,6,.46)}
+html.themeLight .stAngDial{color:#2b3344}
+html.themeLight #body .fltCard .fltImg{background:#dde2ea;border-color:rgba(15,23,42,.10)}
+html.themeLight #body .fltCard.bad{background:#fdeceb!important;border-color:#dc2626!important;color:#8f1616!important}
+html.themeLight .mhWrap{
+ --mh-surf:#ffffff;--mh-surf-h:#f3f5f8;--mh-line:rgba(15,23,42,.08);--mh-line2:rgba(15,23,42,.16);
+ --mh-t1:#141821;--mh-t2:#5a6475;--mh-t3:#8a94a6;--mh-ok:#1b804a;--mh-err:#c8342b;--mh-rev:#2c5f9e;
+ --mh-u:#bf8e1e;--mh-v:#2f8554;--mh-w:#3a6cad
+}
+html.themeLight .mhDot.w-rtn{background:#3a4358;box-shadow:none}
+html.themeLight .mhSt{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.08)}
+html.themeLight .mhSt.ok{background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.22)}
+html.themeLight .mhSt.err{background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.24)}
+html.themeLight .mhSt.rev{background:rgba(44,95,158,.09);border-color:rgba(44,95,158,.24)}
+html.themeLight .mhLoc:hover{background:rgba(15,23,42,.05)}
+html.themeLight .mhLoc.mhSwap{color:#4b5565}
+html.themeLight .mhLoc.mhSwap:hover{color:#141821;background:rgba(15,23,42,.06)}
+html.themeLight .mhPwrBtn{background:#f6f7fa;border-color:rgba(15,23,42,.11);color:#2b3344}
+html.themeLight .mhPwrBtn:hover{background:#ffffff;border-color:rgba(15,23,42,.22);color:#141821}
+html.themeLight .mhPwrBtn em{color:#15803d}
+html.themeLight .mhPDot{background:#16a34a}
+html.themeLight .mhPwrBtn.err{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.26);color:#b91c1c}
+html.themeLight .mhPwrBtn.err em{color:#b91c1c}
+html.themeLight #modal.terminalModal[open]{background:#f6f7fa;border-color:rgba(15,23,42,.126);box-shadow:0 24px 64px rgba(15,23,42,.18)}
+html.themeLight #modal.terminalModal>.spread{background:rgba(255,255,255,.98);border-bottom-color:rgba(15,23,42,.089)}
+html.themeLight #modal.terminalModal>.spread h2{color:#141821}
+html.themeLight #modal.terminalModal .secTrigger{background:#ffffff;color:#141821;border-color:rgba(15,23,42,.14)}
+html.themeLight #modal.terminalModal .secTrigger:hover{background:#f8fafc;border-color:rgba(15,23,42,.24)}
+html.themeLight #modal.terminalModal .secTrigger .stCat,html.themeLight #modal.terminalModal .secTrigger .stSep{color:#667085}
+html.themeLight #modal.terminalModal .secTrigger .stName{color:#141821}
+html.themeLight #modal.terminalModal .tpActPod{background:#e7ebf1;border-color:rgba(15,23,42,.085);box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+html.themeLight #modal.terminalModal .tpActPod button{color:#4b5565}
+html.themeLight #modal.terminalModal .tpActPod button:hover{color:#141821;background:#ffffff!important;border-color:rgba(15,23,42,.11)!important}
+html.themeLight #body .tpStageCard{background:#ffffff;border-color:rgba(15,23,42,.11);box-shadow:0 1px 3px rgba(15,23,42,.04)}
+html.themeLight #body .tpStage{background:#e7ebf1}
+html.themeLight #body .tpBar{background:#fafbfd;border-top-color:rgba(15,23,42,.09)}
+html.themeLight #body .tpMiniBar button{background:#ffffff!important;border-color:rgba(15,23,42,.11)!important;color:#4b5565}
+html.themeLight #body .tpMiniBar button:hover{color:#141821;background:#eef1f6!important}
+html.themeLight #body .tpMiniBar button.on{background:#141821!important;border-color:#141821!important;color:#ffffff!important}
+html.themeLight #body .tpMiniBar button.has:not(.on){border-color:rgba(180,120,24,.32)!important;color:#8a5a10}
+html.themeLight #body .tpMiniBar button.ok:not(.on){border-color:rgba(22,163,74,.28)!important;color:#15803d}
+html.themeLight #body .tpCard{background:#ffffff;border-color:rgba(15,23,42,.10);box-shadow:0 1px 3px rgba(15,23,42,.04)}
+html.themeLight #body .tpCardHead{background:#fafbfd;border-bottom-color:rgba(15,23,42,.085)}
+html.themeLight #body .termGrpL{color:#4b5565}
+html.themeLight #body .termGrpL b{color:#141821}
+html.themeLight #body .termGrpL em{background:rgba(15,23,42,.06);color:#5a6475}
+html.themeLight #body .termGrpCov{background:#ffffff!important;border-color:rgba(15,23,42,.13)!important;color:#2b3344}
+html.themeLight #body .termGrpCov:hover{background:#eef1f6!important;color:#141821}
+html.themeLight #body .termGrpCov.open{background:rgba(22,163,74,.09)!important;border-color:rgba(22,163,74,.30)!important;color:#15803d!important}
+html.themeLight #body .termGrpCov.open i{background:#16a34a}
+html.themeLight #body .tpRowWrap{border-bottom-color:rgba(15,23,42,.07)}
+html.themeLight #body .tpRowWrap.isSel{background:#f7f9fc}
+html.themeLight #body .tpRowBtn{color:#141821}
+html.themeLight #body .tpRowBtn:hover{background:rgba(15,23,42,.028)}
+html.themeLight #body .tpRowWrap.isLocked .tpRowBtn{color:#5a6475}
+html.themeLight #body .tpDot{background:#9aa3b2}
+html.themeLight #body .tpDot.ok{background:#16a34a}
+html.themeLight #body .tpDot.err{background:#dc2626}
+html.themeLight #body .tpDot.warn{background:#b47818}
+html.themeLight #body .tpRowTxt small{color:#667085}
+html.themeLight #body .tpRowTxt small.err{color:#c81e1e}
+html.themeLight #body .tpRowTxt small.warn{color:#8a5a10}
+html.themeLight #body .tpSt{color:#5a6475;background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.10)}
+html.themeLight #body .tpSt.ok{color:#15803d;background:rgba(22,163,74,.09);border-color:rgba(22,163,74,.24)}
+html.themeLight #body .tpSt.err{color:#b91c1c;background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.25)}
+html.themeLight #body .tpSt.warn{color:#8a5a10;background:rgba(180,120,24,.10);border-color:rgba(180,120,24,.26)}
+html.themeLight #body .tpChev{color:#8a94a6}
+html.themeLight #body .tpRowWrap.isSel .tpChev,html.themeLight #body .mhRow.isSel .tpChev{color:#141821}
+html.themeLight #body .tpRowLoc{border-left-color:rgba(15,23,42,.08);color:#5a6475}
+html.themeLight #body .tpRowLoc:hover{background:rgba(15,23,42,.05);color:#141821}
+html.themeLight #body .tpInline{background:#f3f5f9;border-top-color:rgba(15,23,42,.085)}
+html.themeLight #body .tpInNote{color:#785012}
+html.themeLight #body .tpInMeta b{color:#141821}
+html.themeLight #body .tpInMeta small{color:#5a6475}
+html.themeLight #body .tpBtn{background:#ffffff!important;border-color:rgba(15,23,42,.15)!important;color:#141821!important}
+html.themeLight #body .tpBtn:hover{background:#eef1f6!important;border-color:rgba(15,23,42,.26)!important}
+html.themeLight #body .tpBtn.pri{background:#141821!important;border-color:#141821!important;color:#ffffff!important}
+html.themeLight #body .tpBtn.pri:hover{background:#252c3b!important;border-color:#252c3b!important}
+html.themeLight #body .tpBtn.warn{background:rgba(220,38,38,.09)!important;border-color:rgba(220,38,38,.28)!important;color:#b91c1c!important}
+html.themeLight #body .tpBtn.warn:hover{background:rgba(220,38,38,.15)!important;border-color:rgba(220,38,38,.40)!important}
+html.themeLight #body .tpInSlots{border-top-color:rgba(15,23,42,.08)}
+html.themeLight #body .tpInSlotsLbl{color:#5a6475}
+html.themeLight #body .tpSlotChip{background:#ffffff!important;border-color:rgba(15,23,42,.13)!important;color:#141821!important}
+html.themeLight #body .tpSlotChip:hover:not(:disabled){background:#eef1f6!important;border-color:rgba(15,23,42,.28)!important}
+html.themeLight #body .tpSlotChip b{color:#141821}
+html.themeLight #body .tpSlotChip em{color:#5a6475}
+html.themeLight #body .tpSlotChip.empty{background:rgba(22,163,74,.08)!important;border-color:rgba(22,163,74,.28)!important}
+html.themeLight #body .tpSlotChip.empty em{color:#15803d}
+html.themeLight #body .tpSlotChip.stack{background:rgba(180,120,24,.08)!important;border-color:rgba(180,120,24,.28)!important}
+html.themeLight #body .tpSlotChip.stack em{color:#8a5a10}
+html.themeLight #body .tpSeg{background:#e7ebf1;border-color:rgba(15,23,42,.085);box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+html.themeLight #body .tpSeg button{color:#4b5565}
+html.themeLight #body .tpSeg button:hover{color:#141821;background:rgba(255,255,255,.55)!important}
+html.themeLight #body .tpSeg button.on{background:#ffffff!important;border-color:rgba(15,23,42,.15)!important;color:#141821!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(15,23,42,.09)}
+html.themeLight #body .tpSeg button i{background:#9aa3b2}
+html.themeLight #body .tpSeg button.covOpen i{background:#16a34a}
+html.themeLight #body .tpSeg button.hasMod{border-color:rgba(180,120,24,.34)!important}
+html.themeLight #body .tpName{color:#141821}
+html.themeLight #body .tpCov{background:#ffffff!important;border-color:rgba(15,23,42,.14)!important;color:#141821}
+html.themeLight #body .tpCov:hover{background:#f1f4f8!important;border-color:rgba(15,23,42,.24)!important}
+html.themeLight #body .tpCov.open{border-color:rgba(22,163,74,.32)!important;color:#15803d!important;background:rgba(22,163,74,.09)!important}
+html.themeLight #body .tpCov.open i{background:#16a34a}
+html.themeLight #body .tpIcoBtn{background:#ffffff!important;border-color:rgba(15,23,42,.12)!important;color:#4b5565}
+html.themeLight #body .tpIcoBtn:hover{background:#eef1f6!important;color:#141821}
+html.themeLight #body .tpIcoBtn.on{background:#141821!important;border-color:#141821!important;color:#ffffff!important}
+html.themeLight #body .mhRow.isSel{background:#eef1f6;box-shadow:inset 2px 0 0 #2b3344}
+html.themeLight #body .termEmpty{color:#5a6475}
+html.themeLight #body .tpPickerBd{background:rgba(15,23,42,.42)}
+html.themeLight #body .tpPickerSheet{background:#f6f7fa;color:#141821;border-color:rgba(15,23,42,.14);box-shadow:0 24px 60px rgba(15,23,42,.22)}
+html.themeLight #body .tpPickerHead{background:#ffffff;border-bottom-color:rgba(15,23,42,.09)}
+html.themeLight #body .tpPickerHead button{background:rgba(15,23,42,.04)!important;border-color:rgba(15,23,42,.13)!important;color:#2b3344}
+html.themeLight #body .tpPickerHead button:hover{background:rgba(15,23,42,.09)!important;color:#141821}
+html.themeLight #body .tpPGrpLbl{color:#667085}
+html.themeLight #body .tpPItem{background:#ffffff!important;border-color:rgba(15,23,42,.09)!important;color:#141821}
+html.themeLight #body .tpPItem:hover{background:#f8fafc!important;border-color:rgba(15,23,42,.20)!important}
+html.themeLight #body .tpPItem.on{background:#ffffff!important;border-color:rgba(15,23,42,.38)!important;box-shadow:0 1px 4px rgba(15,23,42,.09)}
+html.themeLight #body .tpPItemTxt small{color:#5a6475}
+html.themeLight #body .tpPTag{background:rgba(15,23,42,.06);border:1px solid rgba(15,23,42,.12);color:#3a4358}
+html.themeLight #body .tpPTag.ok{background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.24);color:#15803d}

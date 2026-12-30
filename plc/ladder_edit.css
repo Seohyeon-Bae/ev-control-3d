@@ -1,0 +1,364 @@
+/* LadderEdit — Unified Achromatic Minimal Frosted-Glass Theme (matched to EV Control Simulator) */
+#plcEditor{
+  --le-ground:#101114;--le-bar:#141518;--le-card:#1a1b20;--le-raise:rgba(255,255,255,.055);
+  --le-raise-hi:rgba(255,255,255,.105);--le-hair:rgba(255,255,255,.085);--le-edge:rgba(255,255,255,.15);
+  --le-ink:#f2f4f7;--le-ink2:#cfd4dc;--le-dim:#8b919d;--le-on:#eef1f6;--le-err:#e86357;
+  --le-ease:cubic-bezier(.22,1,.36,1);
+  --le-mono:ui-monospace,"Cascadia Mono",SFMono-Regular,Consolas,Menlo,monospace;
+  position:fixed;inset:0;margin:auto;padding:0;width:min(1360px,calc(100vw - 32px));max-width:none;
+  height:min(900px,calc(100dvh - 32px));max-height:none;overflow:hidden;
+  background:rgba(18,19,23,.97);color:var(--le-ink);
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  box-shadow:0 28px 80px rgba(0,0,0,.72),0 0 0 1px rgba(0,0,0,.45);
+  font:400 13px/1.45 'Pretendard Variable',Pretendard,'EV KR','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:anywhere;
+}
+#plcEditor[open]{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+#plcEditor::backdrop{background:rgba(7,8,11,.74)}
+#plcEditor *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#plcEditor ::placeholder{text-transform:none;color:#626874}
+#plcEditor h2,#plcEditor h3,#plcEditor h4,#plcEditor p,#plcEditor ul{margin:0;padding:0;letter-spacing:0;text-transform:none}
+
+#plcEditor button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;height:32px;min-width:0;padding:0 12px;
+  font:inherit;font-weight:500;line-height:1.2;color:var(--le-ink2);
+  background:var(--le-raise);border:1px solid var(--le-hair);border-radius:7px;
+  box-shadow:none;cursor:pointer;touch-action:manipulation;
+  transition:background-color .13s var(--le-ease),border-color .13s var(--le-ease),color .13s var(--le-ease);
+}
+#plcEditor button:hover:not(:disabled){background:var(--le-raise-hi);border-color:var(--le-edge);color:#ffffff}
+#plcEditor button:disabled{opacity:.35;cursor:default;background:transparent;border-color:transparent}
+#plcEditor :is(button,input,select):focus-visible{outline:1.5px solid #cfd4dc;outline-offset:1px}
+#plcEditor :is(input,select){
+  margin:0;width:100%;min-width:0;height:34px;padding:0 10px;font:inherit;color:var(--le-ink);
+  background:#101115;border:1px solid rgba(255,255,255,.13);border-radius:8px;box-shadow:none;
+  cursor:text;text-align:left;transition:border-color .13s var(--le-ease),background-color .13s var(--le-ease);
+}
+#plcEditor :is(input,select):hover{border-color:rgba(255,255,255,.24)}
+#plcEditor :is(input,select):focus{outline:none;border-color:rgba(255,255,255,.42);background:#0c0d11}
+#plcEditor select{cursor:pointer;color-scheme:dark}
+
+/* header */
+#plcEditor .le-head{
+  display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 18px;
+  background:rgba(20,21,26,.98);border-bottom:1px solid var(--le-hair);
+}
+#plcEditor .le-head h2{font-size:15px;font-weight:650;letter-spacing:-.015em;color:#f4f6f9;white-space:nowrap}
+#plcEditor .le-name{
+  color:#9ea5b2;font:550 11px/1 var(--le-mono);padding:4px 9px;border-radius:999px;
+  background:#0d0e12;border:1px solid var(--le-hair);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+#plcEditor .le-name:empty{display:none}
+#plcEditor .le-state{
+  margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;
+  border-radius:999px;background:#0c0d11;border:1px solid var(--le-hair);
+  color:#cfd4dc;white-space:nowrap;font-size:11.5px;font-weight:540;
+}
+#plcEditor .le-state::before{content:'';width:6px;height:6px;border-radius:50%;border:1.2px solid var(--le-dim);flex:none}
+#plcEditor .le-state[data-state=original]::before,#plcEditor .le-state[data-state=own]::before{
+  background:#46d98c;border-color:#46d98c;box-shadow:0 0 7px rgba(70,217,140,.55);
+}
+#plcEditor .le-state[data-state=dirty]{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#ffffff}
+#plcEditor .le-state[data-state=dirty]::before{background:#f0c368;border-color:#f0c368;box-shadow:0 0 6px rgba(240,195,104,.55)}
+#plcEditor .le-close{min-width:64px;height:32px;font-size:12.5px}
+
+/* tools: Catalog-style recessed dark segmented pods */
+#plcEditor .le-tools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;
+  background:#131419;border-bottom:1px solid var(--le-hair);
+}
+#plcEditor .le-group{
+  display:flex;align-items:center;gap:2px;padding:3px;
+  background:#0c0d11;border:1px solid rgba(255,255,255,.085);border-radius:10px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.42);
+}
+#plcEditor .le-group:first-child{border-left:1px solid rgba(255,255,255,.085);padding-left:3px}
+#plcEditor .le-tools button{
+  flex-direction:column;gap:3px;height:50px;min-width:52px;padding:5px 7px 4px;
+  background:transparent;border:1px solid transparent;border-radius:7px;
+  font-size:10.5px;font-weight:520;color:#989fab;
+}
+#plcEditor .le-tools button span{white-space:nowrap}
+#plcEditor .le-tools button:hover:not(:disabled){background:#20232c;border-color:rgba(255,255,255,.12);color:#ffffff}
+#plcEditor .le-tools svg{display:block;fill:none;stroke:#cfd4dc;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;width:32px;height:18px;transition:stroke .13s var(--le-ease)}
+#plcEditor .le-tools svg .le-b{stroke-width:1.9}
+#plcEditor .le-tools svg .le-dim{stroke:rgba(207,212,220,.42)}
+#plcEditor .le-tools svg .le-d{fill:#cfd4dc;stroke:none}
+#plcEditor .le-tools svg .le-f{fill:rgba(255,255,255,.075);stroke:none}
+#plcEditor .le-tools svg rect.le-f{fill:rgba(255,255,255,.06);stroke:#cfd4dc;stroke-width:1.35}
+#plcEditor .le-tools svg circle.le-f{fill:rgba(255,255,255,.08);stroke:#cfd4dc;stroke-width:1.35}
+#plcEditor .le-tools button:hover:not(:disabled) svg{stroke:#ffffff}
+#plcEditor .le-tools button:hover:not(:disabled) svg .le-d{fill:#ffffff}
+#plcEditor .le-tools button:hover:not(:disabled) svg rect.le-f,#plcEditor .le-tools button:hover:not(:disabled) svg circle.le-f{stroke:#ffffff;fill:rgba(255,255,255,.12)}
+#plcEditor .le-tools svg text{fill:#e4e7ee;stroke:none;font:700 8.5px var(--le-mono);text-anchor:middle}
+#plcEditor .le-tools button[data-tool=del]:hover:not(:disabled){background:rgba(232,99,87,.16);border-color:rgba(232,99,87,.34);color:#ffaca1}
+#plcEditor .le-tools button[data-tool=del]:hover:not(:disabled) svg{stroke:#ffaca1}
+
+/* Insert position: recessed segmented pill pod */
+#plcEditor .le-side{
+  margin-left:auto;gap:4px;padding:3px 3px 3px 10px;
+}
+#plcEditor .le-cap{color:#787f8d;font:650 10px/1 var(--le-mono);letter-spacing:.08em;text-transform:uppercase;margin:0 4px 0 0}
+#plcEditor .le-tools .le-side button{
+  flex-direction:row;height:28px;min-width:54px;padding:0 10px;font-size:11.5px;font-weight:520;
+  color:#8f96a3;background:transparent;border:1px solid transparent;border-radius:7px;margin:0;
+}
+#plcEditor .le-tools .le-side button[data-side=before]{border-radius:7px;margin-right:0}
+#plcEditor .le-tools .le-side button[data-side=after]{border-radius:7px;border-left-color:transparent}
+#plcEditor .le-tools .le-side button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.07);color:#eef1f6}
+#plcEditor .le-tools .le-side button[aria-pressed=true]{
+  background:#22252e;border-color:rgba(255,255,255,.15);color:#ffffff;font-weight:620;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 1px 4px rgba(0,0,0,.35);
+  position:relative;z-index:1;
+}
+
+/* diagram and right inspector panel */
+#plcEditor .le-body{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 320px;min-height:0;position:relative}
+#plcEditor .le-diagram{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--le-ground)}
+#plcEditor .le-diagram:focus,#plcEditor .le-diagram:focus-visible{outline:none}
+#plcEditor .le-diagram .le-run .lv-box{stroke:transparent;fill:rgba(255,255,255,.055)}
+#plcEditor .le-diagram .le-run .lv-reticle{stroke:#f2f5fa;stroke-width:1.85}
+#plcEditor .le-diagram .le-gap-on .lv-ins{opacity:1;stroke:var(--le-on)}
+#plcEditor .le-panel{display:flex;flex-direction:column;min-height:0;background:#121317;border-left:1px solid var(--le-hair)}
+#plcEditor .le-grip{display:none}
+#plcEditor .le-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:10px}
+#plcEditor .le-scroll::-webkit-scrollbar,#plcEditor .le-chooser::-webkit-scrollbar,#plcEditor .le-box-body::-webkit-scrollbar{width:10px;height:10px}
+#plcEditor .le-scroll::-webkit-scrollbar-button,#plcEditor .le-chooser::-webkit-scrollbar-button,#plcEditor .le-box-body::-webkit-scrollbar-button{display:none;width:0;height:0}
+#plcEditor .le-scroll::-webkit-scrollbar-track,#plcEditor .le-chooser::-webkit-scrollbar-track,#plcEditor .le-box-body::-webkit-scrollbar-track{background:transparent;margin:10px}
+#plcEditor .le-scroll::-webkit-scrollbar-thumb,#plcEditor .le-chooser::-webkit-scrollbar-thumb,#plcEditor .le-box-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border:3px solid transparent;background-clip:content-box;border-radius:999px}
+#plcEditor .le-scroll::-webkit-scrollbar-thumb:hover,#plcEditor .le-chooser::-webkit-scrollbar-thumb:hover,#plcEditor .le-box-body::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.30);border:3px solid transparent;background-clip:content-box}
+
+#plcEditor section{
+  margin:0 0 10px;padding:13px 14px;border-radius:11px;
+  background:linear-gradient(160deg,#181a21,#14161b);
+  border:1px solid rgba(255,255,255,.085);
+}
+#plcEditor section:last-child{margin-bottom:0;border-bottom:1px solid rgba(255,255,255,.085)}
+#plcEditor section h3{
+  font:650 10px/1.2 var(--le-mono);letter-spacing:.09em;text-transform:uppercase;
+  color:#7f8694;margin-bottom:10px;
+}
+#plcEditor .le-field{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:8px;color:#9ca3af;font-size:12.5px}
+#plcEditor .le-field.stack{display:block}
+#plcEditor .le-field.stack span{display:block;margin-bottom:5px;font-size:12px;color:#949ba8}
+#plcEditor input.le-addr{font-family:var(--le-mono);font-size:14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+#plcEditor .le-name-line{color:#9ca3b0;font-size:12px;min-height:18px;margin-bottom:4px}
+#plcEditor .le-row{display:flex;gap:5px;margin-top:8px}
+#plcEditor .le-row.le-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#plcEditor .le-row button{
+  flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:32px;padding:0 9px;font-size:12px;font-weight:530;white-space:nowrap
+}
+#plcEditor .le-row button.le-del:hover:not(:disabled){background:rgba(232,99,87,.14);border-color:rgba(232,99,87,.35);color:#ffaca1}
+
+/* Address chooser */
+#plcEditor .le-chooser{position:relative;padding:4px 0 8px;max-height:clamp(150px,34dvh,330px);overflow:auto}
+#plcEditor .le-bank h4{
+  font-size:10px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;
+  color:#949ca9;padding:10px 15px 4px;
+}
+#plcEditor .le-bank button{
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto;justify-content:stretch;align-items:center;gap:8px;
+  width:calc(100% - 16px);margin:1px 8px;height:28px;padding:0 9px;
+  text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;color:#cfd4dc;
+}
+#plcEditor .le-bank button:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.06);color:#ffffff}
+#plcEditor .le-bank button.on{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#ffffff;box-shadow:none}
+#plcEditor .le-bank code{font:600 12px var(--le-mono);color:#e8ebf0}
+#plcEditor .le-bank span{font-size:12px;color:#aeb5c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plcEditor .le-bank button.on span{color:#eef1f6}
+#plcEditor .le-bank em{
+  font-style:normal;font-size:10.5px;font-weight:500;padding:1px 6px;border-radius:999px;
+  color:#7c8390;background:rgba(255,255,255,.04);
+}
+#plcEditor .le-bank button.free em{color:#b7bfcc;background:rgba(255,255,255,.075)}
+#plcEditor .le-bank button.le-more{
+  display:inline-flex;width:auto;margin:4px 0 2px 15px;height:24px;padding:0 9px;
+  color:#98a0ad;font-size:11.5px;text-decoration:none;
+  background:rgba(255,255,255,.04);border:1px solid var(--le-hair);border-radius:999px;
+}
+#plcEditor .le-bank button.le-more:hover{background:rgba(255,255,255,.09);color:#ffffff}
+
+/* Issues & messages */
+#plcEditor .le-none{color:#787f8c;font-size:12px}
+#plcEditor .le-issue{
+  display:block;width:100%;height:auto;padding:7px 10px;margin-bottom:5px;text-align:left;
+  background:rgba(255,255,255,.03);border:1px solid var(--le-hair);
+  border-radius:7px;line-height:1.4;font-size:12px;color:#cfd4dc;
+}
+#plcEditor .le-issue:hover{background:rgba(255,255,255,.07);border-color:var(--le-edge)}
+#plcEditor :is(.le-issue,.le-box li) b{display:block;font-size:11px;font-weight:650;letter-spacing:.02em;color:#9ea5b2;margin-bottom:1px}
+#plcEditor :is(.le-issue,.le-box li):is(.error,.danger){border-color:rgba(232,99,87,.42);background:rgba(232,99,87,.08)}
+#plcEditor :is(.le-issue,.le-box li):is(.error,.danger) b{color:#ff9e92}
+
+/* footer */
+#plcEditor .le-foot{
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:9px 14px;
+  background:var(--le-bar);border-top:1px solid var(--le-hair);
+}
+#plcEditor .le-foot button{height:34px;border-radius:8px;font-size:12.5px}
+#plcEditor .le-bico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+#plcEditor .le-msg{flex:1;min-width:0;padding:0 8px;color:#989fab;font-size:12.5px}
+#plcEditor .le-msg.bad{color:#ff9e92;font-weight:500}
+#plcEditor .le-write,#plcEditor .le-box button.main{
+  min-width:104px;padding:0 18px;
+  background:#eef0f4;border-color:#eef0f4;color:#111317;font-weight:650;
+}
+#plcEditor .le-write:hover:not(:disabled),#plcEditor .le-box button.main:hover:not(:disabled){
+  background:#ffffff;color:#0b0c0f;border-color:#ffffff;
+}
+
+/* sub-dialogs (Examples, Confirm, Warnings) */
+#plcEditor .le-ask{
+  position:absolute;inset:0;z-index:5;background:rgba(7,8,11,.74);
+  display:grid;place-items:center;padding:18px;
+}
+#plcEditor .le-ask[hidden]{display:none}
+#plcEditor .le-box{
+  display:flex;flex-direction:column;width:min(540px,100%);max-height:100%;
+  background:rgba(20,21,26,.98);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.64);overflow:hidden;
+}
+#plcEditor .le-box h3{
+  font-size:15px;font-weight:650;letter-spacing:-.01em;color:#f3f5f8;
+  padding:15px 18px 13px;border-bottom:1px solid var(--le-hair);
+}
+#plcEditor .le-box-body{overflow:auto;padding:14px 18px;min-height:0}
+#plcEditor .le-box-body p{color:#9ca3b0;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+#plcEditor .le-box ul{list-style:none}
+#plcEditor .le-box li{
+  padding:8px 12px;margin-bottom:8px;border-radius:8px;
+  background:rgba(255,255,255,.035);border:1px solid var(--le-hair);
+  font-size:12.5px;color:#cfd4dc;
+}
+#plcEditor .le-box-foot{
+  display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;
+  padding:12px 18px;background:rgba(16,17,21,.6);border-top:1px solid var(--le-hair);
+}
+#plcEditor .le-box .le-example{
+  display:block;width:100%;height:auto;text-align:left;padding:11px 14px;margin-bottom:7px;
+  border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--le-hair);
+}
+#plcEditor .le-box .le-example:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.20)}
+#plcEditor .le-example b{display:block;font-size:13px;font-weight:600;color:#f3f5f8;margin-bottom:2px}
+#plcEditor .le-example span{display:block;font-size:12px;color:#9ea5b2;line-height:1.45}
+
+@media(max-width:1020px){
+  #plcEditor .le-body{grid-template-columns:minmax(0,1fr) 268px}
+  #plcEditor .le-side{margin-left:0}
+}
+
+/* phones: full-screen minimal sheet, 2-row tool grid, bottom inspector drawer */
+@media(max-width:740px),(max-height:520px) and (pointer:coarse){
+  #plcEditor{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  #plcEditor .le-head{gap:8px;height:46px;padding:0 8px 0 12px}
+  #plcEditor .le-name{display:none}
+  #plcEditor .le-state{font-size:11px;padding:0 8px;height:24px}
+  #plcEditor .le-head button{height:36px}
+  #plcEditor .le-tools{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:6px}
+  #plcEditor .le-group{display:contents}
+  #plcEditor .le-cap{display:none}
+  #plcEditor .le-tools button,#plcEditor .le-tools .le-side button{
+    height:46px;min-width:0;width:100%;padding:3px 1px;font-size:10px;border-radius:7px;margin:0;
+  }
+  #plcEditor .le-tools .le-side button[data-side=before]{border-radius:7px;margin-right:0}
+  #plcEditor .le-tools .le-side button[data-side=after]{border-radius:7px;border-left-color:var(--le-hair)}
+  #plcEditor .le-tools button[data-tool] span{font-size:10px}
+  #plcEditor .le-tools svg{width:26px;height:15px}
+  #plcEditor .le-body{display:flex;flex-direction:column;min-width:0;max-width:100%}
+  #plcEditor .le-diagram{flex:1 1 0;min-width:0;max-width:100%;overflow:hidden}
+  #plcEditor .le-panel{flex:none;border-left:0;border-top:1px solid var(--le-edge);max-height:58%}
+  #plcEditor .le-grip{
+    display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 14px;
+    flex:none;border:0;border-radius:0;background:rgba(255,255,255,.025);
+    font-family:var(--le-mono);font-size:13px;font-weight:600;color:#eef1f6;
+  }
+  #plcEditor .le-grip em{
+    font:500 11.5px system-ui,sans-serif;font-style:normal;text-decoration:none;
+    padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--le-hair);color:#e4e7ee;
+  }
+  #plcEditor .le-scroll{display:none;border-top:1px solid var(--le-hair)}
+  #plcEditor .le-panel.open{height:58%}
+  #plcEditor .le-panel.open .le-scroll{display:block}
+  #plcEditor :is(input,select){height:42px;font-size:16px}
+  #plcEditor .le-row button{height:40px}
+  #plcEditor .le-bank button{height:40px}
+  #plcEditor .le-bank button.le-more{height:36px}
+  #plcEditor .le-chooser{max-height:none;overflow:visible}
+  #plcEditor .le-foot{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  #plcEditor .le-foot button{height:40px}
+  #plcEditor .le-msg{order:-1;flex:1 0 100%;padding:0 2px;font-size:12px;min-height:17px}
+  #plcEditor .le-write{margin-left:auto}
+  #plcEditor .le-box button{min-height:42px}
+}
+@media(pointer:coarse){
+  #plcEditor .le-bank button,#plcEditor .le-row button{height:40px}
+  #plcEditor .le-bank button.le-more{height:36px}
+  #plcEditor :is(input,select){height:40px}
+}
+
+/* simple inspector — matched to simulator achromatic minimal pills */
+#plcEditor .le-head .le-ic{width:32px;height:32px;padding:0;flex:none}
+#plcEditor .le-head .le-ic svg{width:24px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#plcEditor section h3.le-title{font-size:15px;font-weight:650;letter-spacing:-.01em;text-transform:none;color:#f3f5f8;margin-bottom:8px}
+#plcEditor .le-lead{color:#9ca3b0;font-size:12px;margin-bottom:8px}
+#plcEditor .le-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:10px}
+#plcEditor .le-kinds button{
+  height:32px;justify-content:flex-start;gap:7px;padding:0 10px;border-radius:7px;
+  background:rgba(255,255,255,.035);border:1px solid var(--le-hair);color:#aeb5c2;font-size:12.5px;
+}
+#plcEditor .le-kinds button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.08);color:#eef1f6}
+#plcEditor .le-kinds button[aria-pressed=true]{
+  background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.32);color:#ffffff;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+#plcEditor .le-kinds b{font-weight:600}
+#plcEditor .le-kinds span{font-size:11.5px;opacity:.72;white-space:nowrap}
+#plcEditor .le-row{flex-wrap:wrap}
+#plcEditor .le-del:hover:not(:disabled){background:rgba(232,99,87,.14);border-color:rgba(232,99,87,.35);color:#ffaca1}
+#plcEditor .le-bank button{grid-template-columns:minmax(0,1fr) auto;height:30px}
+#plcEditor .le-bank span{font-size:12.5px;color:#dce0e8}
+#plcEditor .le-bank code{font-weight:500;font-size:11px;color:#7f8694}
+#plcEditor .le-messages .le-issue:last-child{margin-bottom:0}
+@media(pointer:coarse),(max-width:740px){#plcEditor .le-kinds button{height:40px}}
+#plcEditor .le-state{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#plcEditor .le-write:disabled{background:rgba(255,255,255,.07);color:#8a919e;border-color:var(--le-hair);opacity:.55}
+@media(max-width:740px){
+  #plcEditor{
+    width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+    border-radius:0;border:0;
+  }
+  #plcEditor .le-foot{
+    padding-bottom:max(9px,env(safe-area-inset-bottom,0px));
+  }#plcEditor .le-head{gap:4px}#plcEditor .le-head h2{font-size:14px}#plcEditor .le-close{min-width:0;padding:0 10px}#plcEditor .le-foot button{padding:0 11px}}
+
+/* tool strip: crisp symbol, label, subtle keycap */
+#plcEditor .le-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 12px}
+#plcEditor .le-tools::-webkit-scrollbar{display:none}
+#plcEditor .le-tools button{height:56px;min-width:54px;gap:3px;padding:4px 6px;flex:none;border-radius:8px}
+#plcEditor .le-tools kbd{
+  font:500 9.5px/1.2 var(--le-mono);color:#7b8290;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);
+  border-radius:4px;padding:1px 4px;box-shadow:none;min-width:0;
+}
+#plcEditor .le-ins{font-family:var(--le-mono);font-size:15px;font-weight:600;height:40px;text-transform:uppercase;margin-bottom:8px}
+#plcEditor .le-ins-msg{color:#ff9e92;font-size:12px;margin:8px 0 0;min-height:18px}
+@media(max-width:740px),(max-height:520px) and (pointer:coarse){
+  #plcEditor .le-tools{display:flex;gap:2px;padding:5px 20px 5px 6px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%)}
+  #plcEditor .le-group{display:flex;padding:0 5px;flex:none}
+  #plcEditor .le-tools button{width:auto;min-width:48px;height:44px}
+  #plcEditor .le-tools kbd{display:none}
+}
+@media(max-height:320px) and (orientation:landscape) and (pointer:coarse){
+  #plcEditor .le-tools button{height:36px;padding:2px 5px;font-size:10px}
+  #plcEditor .le-head{padding:5px 10px}
+  #plcEditor .le-foot{padding:5px 10px}
+}
+/* phone held sideways: the open inspector stands on the right, beside the diagram */
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+  #plcEditor .le-body:has(.le-panel.open){flex-direction:row}
+  #plcEditor .le-body:has(.le-panel.open) .le-diagram{min-width:0}
+  #plcEditor .le-panel.open{width:300px;height:auto;max-height:none;align-self:stretch;border-top:0;border-left:1px solid var(--le-edge)}
+  #plcEditor .le-panel.open .le-grip{height:38px}
+}

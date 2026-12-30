@@ -1,0 +1,388 @@
+/* ==================== PRINCIPLES LAB ====================
+   1 tokens · 2 list · 3 lab shell · 4 ctx.ui controls · 5 SVG stage · 6 live bar · 7 responsive */
+
+/* ---------- 1. Tokens ----------
+   Drawings are neutral. Accents are good, warn and danger only, at most two in any one state; info is a neutral highlight. */
+.plRoot,.plLiveBar{
+ /* Surfaces, lines and text come straight from the app tokens (style.css, theme_light.css), so both themes follow the simulator. */
+ --ink:var(--t1);--sub:var(--t2);--ln:var(--line);--ln2:var(--line2);--card2:var(--raise);
+ --well:var(--deep);--stage:var(--deep);--sheet:#121317;--key:#22252e;--inv:#141415;--glass:rgba(20,20,21,.94);
+ /* flat schematic materials: monochrome-first with muted low-saturation accents */
+ --wire:var(--t3);--iron:color-mix(in srgb,var(--t3) 22%,var(--card));--cond:color-mix(in srgb,var(--t3) 56%,var(--card));--fill:color-mix(in srgb,var(--t3) 36%,var(--card));
+ --good:#7bb698;--good-bg:rgba(123,182,152,.08);
+ --info:var(--t1);--info-bg:rgba(255,255,255,.05);
+ --warn:#c9a975;--warn-bg:rgba(201,169,117,.08);
+ --danger:#cc7a74;--danger-bg:rgba(204,122,116,.09);
+ --grid:rgba(255,255,255,.03);--grid2:var(--line);
+ --au-fill:var(--ink);--au-rest:var(--ln2);--au-knob:#fff;--b:1px solid var(--ln);
+ --math-font:'Cambria Math','STIX Two Math','STIXGeneral','Times New Roman',var(--ui-font);
+ font-family:var(--ui-font);font-size:12px;
+ font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all
+}
+/* Low-saturation light accents calibrated to clear 5.5:1 on white and tinted cells. */
+html.themeLight :is(.plRoot,.plLiveBar){
+ --stage:var(--card);--sheet:var(--page);--key:#fff;--inv:#fff;--glass:rgba(255,255,255,.96);
+ --good:#3b6e56;--good-bg:rgba(59,110,86,.07);
+ --info:var(--t1);--info-bg:rgba(15,23,42,.04);
+ --warn:#826332;--warn-bg:rgba(130,99,50,.07);
+ --danger:#98423d;--danger-bg:rgba(152,66,61,.07);
+ --grid:rgba(15,23,42,.035);
+}
+.plStage{--well:var(--page)}
+.plRoot{min-width:0;max-width:100%}
+.plRoot *{box-sizing:border-box}
+#modal .plRoot :is(h3,h4,p,dl,dd,dt,figure){margin:0}
+#modal .plRoot button{margin:0;font-family:inherit;color:var(--ink);cursor:pointer}
+#modal .plRoot button:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.plRoot [data-tone=good]{--tone:var(--good)}
+.plRoot [data-tone=info]{--tone:var(--info)}
+.plRoot [data-tone=warn]{--tone:var(--warn)}
+.plRoot [data-tone=danger]{--tone:var(--danger)}
+.plChev{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.plChev.back{transform:scaleX(-1)}
+
+/* ---------- 2. List ---------- */
+.plHead h3{font-size:14px;font-weight:600}
+.plHead p{margin-top:4px!important;font-size:13px;color:var(--sub)}
+.plFilter{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px;padding:4px;border-radius:10px;background:var(--well);border:var(--b)}
+#modal .plFilter button{flex:1 0 auto;height:40px;min-height:0;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:6px;background:none;color:var(--sub);font-size:13px;font-weight:500;white-space:nowrap}
+#modal .plFilter button:hover{color:var(--ink)}
+#modal .plFilter button[aria-pressed=true]{background:var(--key);border-color:var(--ln2);color:var(--ink);font-weight:600}
+.plFilter i{font-style:normal;font-size:11px;color:var(--sub)}
+.plGroup{margin-top:16px}
+.plGroup h4{display:flex;align-items:center;gap:12px;margin-bottom:8px!important;font-size:13px;font-weight:600}
+.plGroup h4::after{content:'';flex:1;height:1px;background:var(--ln)}
+.plCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#modal .plCard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;width:100%;height:auto;min-height:0;padding:8px;align-items:center;text-align:left;border-radius:10px;border:var(--b);background:var(--card);transition:border-color .16s,background-color .16s}
+#modal .plCard:hover{background:var(--key);border-color:var(--ln2)}
+.plThumb{position:relative;display:block;width:96px;height:80px;overflow:hidden;border-radius:4px;background:var(--well)}
+.plThumb img{display:block;width:100%;height:100%;object-fit:cover}
+.plThumb::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--ln)}
+.plTxt{min-width:0;padding-right:4px;line-height:1.35}
+.plTxt>*{display:block}
+.plTxt b{font-size:13px;font-weight:600;color:var(--ink);text-wrap:balance}
+.plTxt small{margin-top:4px;font-size:12px;line-height:1.4;color:var(--sub);text-wrap:pretty}
+.plTxt em{margin-top:4px;font-size:11px;font-style:normal;font-weight:500;color:var(--sub)}
+
+/* ---------- 3. Lab shell ---------- */
+.plLab{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-areas:'bar bar' 'hook hook' 'stage side' 'under side' 'theory theory';grid-template-rows:auto auto auto 1fr auto;gap:12px 16px;align-items:start}
+.plBar{grid-area:bar;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.plTitle{min-width:0;text-align:center}
+.plTitle h3{font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
+.plTitle p{margin-top:2px!important;font-size:12px;line-height:1.35;color:var(--sub)}
+#modal .plBar button{display:flex;align-items:center;justify-content:center;height:40px;min-height:0;padding:0 12px 0 8px;gap:4px;border-radius:8px;border:var(--b);background:var(--card);font-size:13px;font-weight:600}
+#modal .plBar button:hover{border-color:var(--ln2)}
+.plNav{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12px;white-space:nowrap}
+#modal .plNav button{width:40px;padding:0}
+#modal .plNav button:disabled{opacity:.35;cursor:default}
+.plNav span{min-width:3.6em;text-align:center}
+.plNav span b{color:var(--ink);font-weight:600}
+.plHook{grid-area:hook;font-size:13px;line-height:1.5;color:var(--sub);text-align:center;text-wrap:balance}
+.plHook:empty{display:none}
+.plStage{grid-area:stage;min-width:0;overflow:hidden;border:1px solid var(--ln2);border-radius:10px;background-color:var(--stage)}
+.plStageBar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:28px;padding:0 12px;border-bottom:var(--b);font-size:11px;font-weight:500;color:var(--sub);white-space:nowrap}
+.plStageBar b{margin-right:8px;font-weight:600;color:var(--ink)}
+.plStageBar span:last-child{display:flex;align-items:center;gap:8px}
+.plStageBar i{width:8px;height:8px;border-radius:50%;background:var(--tone,var(--wire));transition:background-color .16s}
+#modal #body .plReadout{margin:0;padding:6px 12px;border-top:var(--b);font-size:13px;font-weight:500;line-height:1.4;color:var(--tone,var(--ink));text-wrap:pretty}
+#modal #body .plReadout:empty{display:none}
+.plSide{grid-area:side;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.plUnder{grid-area:under;min-width:0;display:flex;flex-direction:column;gap:14px}
+.plUnder:empty{display:none}
+.plTheory{grid-area:theory;display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:14px;border-top:var(--b)}
+.plEqCard{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);border:var(--b);border-radius:10px;background:var(--card);overflow:hidden}
+.plEqCol{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.plEqRow{padding:11px 14px 12px;border-top:var(--b)}
+.plEqRow:first-child{border-top:0}
+.plEqLbl{display:block;margin-bottom:5px;font-size:11px;font-weight:500;letter-spacing:.01em;line-height:1.35;color:var(--sub)}
+.plMath{font-family:var(--math-font);font-size:16px;font-weight:400;line-height:1.58;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em;color:var(--ink);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.plMath::-webkit-scrollbar{display:none}
+.plMath i{font-style:italic;padding-right:.05em}
+.plEqGroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.plExpr{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.plCond{font-family:var(--ui-font);font-size:11.5px;font-weight:400;color:var(--sub);white-space:nowrap}
+.plCond i{font-family:var(--math-font);font-size:13px;font-style:italic;color:var(--ink)}
+.plOp{margin:0 .28em;font-style:normal;font-weight:400;color:var(--sub)}
+.plDot{margin:0 .16em;font-style:normal;font-weight:400;color:var(--sub)}
+.plBig{font-family:var(--math-font);font-size:1.28em;line-height:1;vertical-align:-.06em;margin-right:.14em;font-style:normal;font-weight:400;color:var(--sub)}
+.plMath sub,.plMath sup,.plVars sub,.plVars sup,.plDeep sub,.plDeep sup{font-family:var(--math-font);font-size:.73em;line-height:0;position:relative;vertical-align:baseline;font-style:normal;font-weight:400}
+.plMath sub,.plVars sub,.plDeep sub{bottom:-.24em;margin-left:.03em;opacity:.92}
+.plMath sup,.plVars sup,.plDeep sup{top:-.44em;margin-left:.04em}
+.plFrac sub,.plFrac sup{font-size:.76em}
+.plSym{display:inline;white-space:nowrap}
+.plSS{display:inline-grid;grid-template-rows:1fr 1fr;align-items:center;justify-items:start;row-gap:.1em;vertical-align:middle;margin-left:.03em;font-family:var(--math-font);font-size:.72em;line-height:.95;font-style:normal;font-weight:400}
+.plSS sup,.plSS sub{position:static;top:auto;bottom:auto;margin:0;font-size:1em;line-height:.98;color:var(--ink)}
+.plSS sup{align-self:end;padding-left:.1em}
+.plSS sub{align-self:start;opacity:.9}
+.plFrac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 .2em;font-size:.9em;line-height:1.16}
+.plFrac>span:first-child{padding:0 5px 2.5px;border-bottom:1px solid color-mix(in srgb,var(--ink) 52%,transparent)}
+.plFrac>span:last-child{padding:2.5px 5px 0}
+.plFence{display:inline-flex;align-items:center;vertical-align:middle;position:relative;padding:2px 8px;margin:0 1px}
+.plFence::before,.plFence::after{content:'';position:absolute;top:1px;bottom:1px;width:6px;border:1.15px solid color-mix(in srgb,var(--ink) 56%,transparent);pointer-events:none}
+.plFence::before{left:0;border-right:0;border-radius:100% 0 0 100% / 50%}
+.plFence::after{right:0;border-left:0;border-radius:0 100% 100% 0 / 50%}
+.plPow{display:inline-flex;align-items:flex-start;vertical-align:middle}
+.plPow>sup{position:static;top:auto;line-height:1;margin-left:2px;font-size:.74em}
+.plAbs{display:inline-flex;align-items:center;padding:0 4px;margin:0 1px;border-left:1.1px solid color-mix(in srgb,var(--ink) 56%,transparent);border-right:1.1px solid color-mix(in srgb,var(--ink) 56%,transparent);line-height:1.14}
+.plOver{display:inline-block;border-top:1.1px solid currentColor;padding-top:1.5px;line-height:1.04;font-style:normal}
+.plSqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .14em}
+.plRad{width:.64em;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.plRadBody{display:inline-flex;align-items:center;border-top:1.1px solid currentColor;padding:2px 4px 0 2px;margin-left:-1px}
+.plVars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;align-items:baseline;align-content:center;padding:12px 14px;border-left:var(--b);background:color-mix(in srgb,var(--well) 44%,var(--card))}
+.plVars>div{display:contents}
+.plVars dt{min-width:56px;font-family:var(--math-font);font-size:14px;font-weight:400;line-height:1.5;color:var(--ink);white-space:nowrap}
+.plVars dt i{font-style:italic;padding-right:.04em}
+.plVars dd{font-size:12.5px;line-height:1.56;color:var(--sub);text-wrap:pretty}
+.plVars dd i{font-family:var(--math-font);font-size:1.08em;font-style:italic;font-weight:400;color:var(--ink);padding-right:.04em}
+.plDeep{padding:2px 2px 0;font-size:13px;line-height:1.7;color:color-mix(in srgb,var(--ink) 84%,var(--sub));text-wrap:pretty}
+.plDeep i{font-family:var(--math-font);font-size:1.1em;font-style:italic;font-weight:400;color:var(--ink);padding-right:.05em}
+.plDeep sub,.plDeep sup{margin-right:.06em}
+.plErr{padding:16px;font-size:13px;color:var(--danger)}
+
+/* ---------- 4. ctx.ui controls ---------- */
+.plTele{display:grid;grid-template-columns:repeat(var(--n,4),minmax(max-content,1fr));border-radius:10px;border:var(--b);background:var(--card);overflow:hidden}
+.plTele>div{min-width:0;padding:8px 4px 8px 8px;border-left:var(--b);}
+.plTele>div:first-child{border-left:0}
+.plTele dt{font-size:11px;line-height:1.3;color:var(--sub);white-space:nowrap}
+.plTele dd{margin-top:2px!important;font-size:14px;font-weight:600;line-height:1.35;white-space:nowrap;color:var(--tone,var(--ink))}
+.plTele dd.word{font-size:13px;line-height:1.51}
+.plTele dd i{margin-left:2px;font-size:11px;font-style:normal;font-weight:600;letter-spacing:0}
+.plMain{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.plMain.act{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+.plMain:has(:disabled){opacity:.45}
+.plMain label{grid-column:1;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.plMain output{white-space:nowrap;font-weight:600}
+#modal .plMain .auRange{grid-column:1;height:40px;min-height:0;touch-action:pan-y}
+#modal .plMain .auRange::-webkit-slider-runnable-track{height:5px}
+#modal .plMain .auRange::-moz-range-track,#modal .plMain .auRange::-moz-range-progress{height:5px}
+#modal .plMain .auRange::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7.5px}
+#modal .plMain .auRange::-moz-range-thumb{width:19px;height:19px}
+#modal .plMain .plBtn{grid-area:1/2/3}
+#modal .plRoot .plBtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;min-height:0;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:var(--key);color:var(--ink);font-size:13px;font-weight:600;line-height:1.25;transition:background-color .16s,border-color .16s}
+#modal .plRoot .plBtn:hover{border-color:var(--sub)}
+#modal .plRoot .plBtn[aria-pressed=true]{border-color:var(--info);color:var(--info);background:var(--info-bg)}
+#modal .plRoot .plBtn:disabled{opacity:.45;cursor:default}
+#modal .plRoot .plBtn.hot{background:var(--ink);border-color:var(--ink);color:var(--inv)}
+.plRow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;min-width:0}
+.plRow>*{flex:1 1 auto;min-width:0}
+.plSegs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.plField{min-width:0;font-size:12px;color:var(--sub)}
+.plField>span{display:block;margin-bottom:4px;font-weight:500}
+.plSeg{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--well);border:var(--b)}
+#modal .plSeg button{flex:1 1 auto;min-width:0;height:40px;min-height:0;padding:0 4px;border:1px solid transparent;border-radius:8px;background:none;color:var(--sub);font-size:12px;font-weight:500;line-height:1.2}
+#modal .plSeg button:hover{color:var(--ink)}
+#modal .plSeg [aria-pressed=true]{background:var(--key);border-color:var(--ln2);color:var(--ink);font-weight:600}
+.plCmp{border-radius:10px;border:var(--b);background:var(--card);overflow:hidden}
+.plCmp>p{padding:8px 12px;font-size:12px;font-weight:500;color:var(--sub)}
+.plCmp>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:8px 12px;border-top:var(--b);color:var(--sub);transition:background-color .16s}
+.plCmp>div:first-child{border-top:0}
+.plCmp b{font-size:13px;font-weight:600}
+.plCmp span{font-size:12px;line-height:1.35}
+.plCmp strong{font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.plCmp .on{color:var(--ink);background:var(--card2)}
+.plCmp .on strong{color:var(--tone,var(--ink))}
+.plNote{padding-top:12px;border-top:var(--b)}
+.plNote b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.plNote b:empty{display:none}
+.plNote p{margin-top:5px!important;font-size:13px;line-height:1.64;color:var(--sub);text-wrap:pretty}
+.plClips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.plClips figure{min-width:0;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:var(--b);background:var(--card)}
+.plClips .plClipBox{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--well);flex:0 0 auto}
+.plClips figure:only-child .plClipBox{aspect-ratio:16/9}
+.plClips .plClipBox img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--well)}
+.plClips .plClipBox video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:cover;background:var(--well)}
+.plClips figure[data-key^="plc_rung"] .plClipBox{aspect-ratio:auto;overflow:visible}
+.plClips figure[data-key^="plc_rung"] .plClipBox img{position:static;width:100%;height:auto;object-fit:contain}
+.plClips figcaption{padding:6px 12px;font-size:12px;font-weight:500;line-height:1.35;color:var(--sub);border-top:var(--b)}
+.plCta{display:flex;flex-wrap:wrap;gap:8px}
+.plCta p{width:100%;font-size:13px;line-height:1.5;color:var(--ink)}
+.plCta .plBtn{flex:1}
+
+/* ---------- 5. SVG stage ---------- */
+.plSvg{position:relative;display:block;width:100%;height:auto;font-size:12px;font-weight:500;text-anchor:middle}
+:where(.plSvg) :where(text:not([fill])){fill:var(--ink)}
+:where(.plSvg) :where(path,polyline,line):where(:not([fill])){fill:none}
+:where(.plSvg) :where(path,polyline,line):where(:not([stroke])){stroke:var(--wire)}
+:where(.plSvg) :where(path,polyline,line):where(:not([stroke-width])){stroke-width:1.4}
+:where(.plSvg) :where(path,polyline,line){stroke-linecap:round;stroke-linejoin:round}
+.plSvg .sub{fill:var(--sub)}
+.plSvg .big{font-size:20px;font-weight:600}
+.plSvg .mid{font-size:15px;font-weight:600}
+.plSvg .num{font-weight:600}
+.plSvg .end{text-anchor:end}
+.plSvg .start{text-anchor:start}
+/* text and stroke tones */
+/* the app styles "#body .good" at 11px, so size and tracking are restated here */
+#modal .plSvg .good{fill:var(--good);font-size:12px;letter-spacing:0}
+#modal .plSvg .good.mid{font-size:15px}
+#modal .plSvg .good.big{font-size:20px}
+.plSvg text.info{fill:var(--info)}
+.plSvg text.warn{fill:var(--warn)}
+.plSvg text.danger{fill:var(--danger)}
+.plSvg :is(.sGood,.sInfo,.sWarn,.sDanger,.sInk){fill:none}
+.plSvg .sGood{stroke:var(--good)}
+.plSvg .sInfo{stroke:var(--info)}
+.plSvg .sWarn{stroke:var(--warn)}
+.plSvg .sDanger{stroke:var(--danger)}
+.plSvg .sInk{stroke:var(--ink)}
+.plSvg .sZone{stroke:var(--wire)}
+.plSvg .fOff{fill:var(--card);stroke:var(--wire)}
+.plSvg :is(.fGood,.fInfo,.fWarn,.fDanger,.fInk,.fWire,.fWell){stroke:none}
+.plSvg .fGood{fill:var(--good)}
+.plSvg .fInfo{fill:var(--info)}
+.plSvg .fWarn{fill:var(--warn)}
+.plSvg .fDanger{fill:var(--danger)}
+.plSvg .fInk{fill:var(--ink)}
+.plSvg .fWire{fill:var(--wire)}
+.plSvg .fWell{fill:var(--well)}
+.plSvg .box{fill:var(--card);stroke:var(--ln2);stroke-width:1}
+.plSvg .scope{fill:var(--well);stroke:var(--ln2);stroke-width:1}
+.plSvg .axis{stroke:var(--wire);stroke-width:1}
+.plSvg .tick{stroke:var(--grid2);stroke-width:1}
+.plSvg .dash{stroke-dasharray:3 4;stroke-linecap:butt}
+.plSvg .lead{stroke-width:2.2}
+/* switch levers and proportional core current pulses (Style D) */
+.plSvg :is(.sw,.dots){stroke:var(--ink);stroke-width:1.6}
+.plSvg .dots{stroke-width:2.8;stroke-dasharray:6 8;stroke-linecap:butt}
+.plSvg .dots.fine{stroke-width:1.4;stroke-dasharray:4 6;stroke-linecap:butt}
+.plSvg .dots.sGood{stroke:var(--good)}
+.plSvg .dots.sInfo{stroke:var(--info)}
+.plSvg .dots.sWarn{stroke:var(--warn)}
+.plSvg .dots.sDanger{stroke:var(--danger)}
+/* flat parts drawn inside labs 1-10 */
+.plSvg .hs{fill:var(--card2);stroke:var(--wire);stroke-width:1.2}
+.plSvg .pt{fill:var(--card);stroke:var(--sub);stroke-width:1.2}
+.plSvg .fe{fill:var(--iron);stroke:var(--wire);stroke-width:1}
+.plSvg .cu{fill:var(--cond);stroke:none}
+.plSvg .hair{stroke:var(--wire);stroke-width:1;opacity:.55}
+.plSvg .mk{stroke:var(--ink);stroke-width:1.6}
+.plSvg .mN{fill:var(--ink);stroke:var(--ink);stroke-width:1}
+.plSvg .mS{fill:var(--card);stroke:var(--ink);stroke-width:1}
+.plSvg text.onN{fill:var(--stage)}
+.plSvg .ic{fill:none;stroke:var(--sub);stroke-width:1.4}
+.plSvg .ldRow .box{transition:stroke .16s,fill .16s}
+.plSvg .ldRow[data-lit="1"] .box{stroke:var(--info);fill:var(--info-bg)}
+.plSvg .ldRow[data-lit="1"] .ic{stroke:var(--info)}
+.plSvg .ldRow[data-lit="1"] g{opacity:var(--blink,1)}
+.plSvg .ldRow[data-lit="0"] text{fill:var(--sub)}
+.plSvg .coil rect{fill:var(--card2);stroke:var(--wire);stroke-width:1}
+.plSvg .coil path{stroke:var(--wire);stroke-width:1}
+.plSvg .coilT[data-v="1"]{fill:var(--stage)}
+.plSvg .coil[data-v="1"] rect{fill:var(--good);stroke:var(--good)}
+.plSvg .coil[data-v="1"] path{stroke:var(--stage)}
+.plSvg .coil[data-v="-1"] :is(rect,path){stroke:var(--good)}
+.plSvg .coil[data-v="-1"] rect{stroke-width:1.6}
+.plSvg .hall{fill:var(--card2);stroke:var(--ink);stroke-width:1.2}
+.plSvg .hall[data-on="1"]{fill:var(--info)}
+.plSvg .fet rect{fill:var(--card);stroke:var(--wire);stroke-width:1.2}
+.plSvg .fet path{stroke:var(--sub)}
+.plSvg .fet[data-on="1"] rect{fill:var(--good-bg);stroke:var(--good);stroke-width:1.6}
+.plSvg .fet[data-on="1"] path{stroke:var(--good)}
+.plSvg .fet[data-on="2"] rect{stroke:var(--good);stroke-dasharray:3 3}
+.plSvg .fade{transition:opacity .16s}
+.plSvg [hidden]{display:none}
+
+/* ---------- 6. Live bar on the 3D board (matches #socketDock pill system) ---------- */
+.plLiveBar{
+ position:absolute;left:50%;bottom:calc(var(--bar,41px) + var(--deck-h,0px) + 10px);transform:translateX(-50%);z-index:6;
+ display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:0;width:max-content;max-width:calc(100% - 20px);
+ padding:4px 5px 4px 13px;border-radius:999px;background:#101217;background-image:none;
+ border:1px solid rgba(255,255,255,.11);box-shadow:0 4px 16px rgba(0,0,0,.46);color:#eef1f6;white-space:nowrap;
+ animation:dockEnter .22s cubic-bezier(.16,1,.3,1) both
+}
+.plLiveRow{
+ display:inline-flex;flex-direction:row;align-items:center;gap:9px;flex:0 1 auto;min-width:0;
+ padding:0 11px 0 0;border-right:1px solid rgba(255,255,255,.09)
+}
+.plLiveProg{
+ display:inline-flex;align-items:center;gap:4px;flex:none;
+ padding:0 10px 0 1px;border-right:1px solid rgba(255,255,255,.10)
+}
+.plLiveDot{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.16);transition:background-color .16s,box-shadow .16s,opacity .16s}
+.plLiveDot.done{background:#46d98c;opacity:.55}
+.plLiveDot.cur{background:#46d98c;box-shadow:0 0 6px rgba(70,217,140,.55)}
+.plLiveCount{margin-left:3px;font:600 11px/1 var(--mono,var(--ui-font));font-variant-numeric:tabular-nums;color:#9aa3b2}
+.plLiveStep{font:600 12.5px/1.25 var(--ui-font);letter-spacing:-.01em;color:#f2f5fa;white-space:nowrap}
+.plLiveRead{
+ font:500 11.5px/1.25 var(--mono,var(--ui-font));font-variant-numeric:tabular-nums;
+ overflow:hidden;text-overflow:ellipsis;color:#9398a1;padding-left:9px;border-left:1px solid rgba(255,255,255,.08)
+}
+.plLiveActions{display:flex;flex-direction:row;align-items:center;gap:3px;flex:0 0 auto;padding-left:5px}
+#plLiveBar .plLiveBtn{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ height:32px;min-width:0;padding:0 11px;margin:0;border-radius:999px;
+ font:550 12px/1 var(--ui-font);color:#d4dae4;background:transparent;border:1px solid transparent;
+ box-shadow:none;cursor:pointer;transition:background-color .13s ease-out,border-color .13s ease-out,color .13s ease-out
+}
+#plLiveBar .plLiveBtn:hover{background:#1c202a;border-color:rgba(255,255,255,.10);color:#ffffff}
+#plLiveBar .plLiveBtn:active{background:#252a36;border-color:rgba(255,255,255,.16);color:#ffffff}
+#plLiveBar .plLiveBtn:focus-visible{outline:2px solid #dfe5ef;outline-offset:-2px}
+#plLiveBar .plLiveBtn.primary{background:#252a36;border-color:rgba(255,255,255,.22);color:#ffffff;font-weight:600}
+#plLiveBar .plLiveBtn.primary:hover{background:#303747;border-color:rgba(255,255,255,.34);color:#ffffff}
+#plLiveBar .plLiveBtn.primary:active{background:#394154;border-color:rgba(255,255,255,.42);color:#ffffff}
+#plLiveBar .plLiveBtn:last-child{width:32px;padding:0;color:#9aa2b0}
+#plLiveBar .plLiveBtn:last-child:hover{color:#ffffff}
+.plLiveBtn::after{content:'';position:absolute;inset:-6px -2px}
+html.themeLight .plLiveBar{background:#f6f7fa;border-color:rgba(15,23,42,.116);box-shadow:0 4px 16px rgba(15,23,42,.101);color:#141821}
+html.themeLight .plLiveRow{border-right-color:rgba(15,23,42,.095)}
+html.themeLight .plLiveProg{border-right-color:rgba(15,23,42,.10)}
+html.themeLight .plLiveDot{background:rgba(15,23,42,.16)}
+html.themeLight .plLiveDot.done{background:rgba(22,163,74,.55);opacity:1}
+html.themeLight .plLiveDot.cur{background:#16a34a;box-shadow:0 0 6px rgba(22,163,74,.38)}
+html.themeLight .plLiveCount{color:#5f697b}
+html.themeLight .plLiveStep{color:#141821}
+html.themeLight .plLiveRead{color:#5f697b;border-left-color:rgba(15,23,42,.08)}
+html.themeLight #plLiveBar .plLiveBtn{color:#2b3344;background:transparent;border-color:transparent}
+html.themeLight #plLiveBar .plLiveBtn:hover{background:#ffffff;border-color:rgba(15,23,42,.105);color:#141821}
+html.themeLight #plLiveBar .plLiveBtn.primary{background:#ffffff;border-color:rgba(15,23,42,.231);color:#141821}
+html.themeLight #plLiveBar .plLiveBtn.primary:hover{background:#e9edf3;border-color:rgba(15,23,42,.357);color:#141821}
+html.themeLight #plLiveBar .plLiveBtn:last-child{color:#4b5565}
+
+/* ---------- 7. Responsive ---------- */
+@media(max-width:740px),(max-height:520px){
+ .plLiveBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;max-width:min(370px,96%);padding:6px 6px 6px 12px;border-radius:14px}
+ .plLiveRow{display:contents;border:0;padding:0}
+ .plLiveProg{grid-column:1/-1;border-right:0;padding:0 0 2px}
+ .plLiveStep{grid-column:1/-1;white-space:normal}
+ .plLiveRead{align-self:center;font-size:11px;padding-left:0;border-left:0}
+ .plLiveActions{padding-left:0}
+ .plTheory{padding-top:12px}
+ .plEqCard{grid-template-columns:minmax(0,1fr)}
+ .plEqRow{padding:10px 12px}
+ .plMath{font-size:15px}
+ .plEqGroup{gap:7px 16px}
+ .plVars{padding:10px 12px 11px;gap:6px 12px;border-left:0;border-top:var(--b)}
+ .plVars dt{min-width:48px;font-size:13.5px}
+}
+@media(max-width:740px) and (min-height:521px){
+ .plCards{grid-template-columns:minmax(0,1fr)}
+ #modal .plFilter button{padding:0 4px;gap:4px;font-size:12px}
+ .plLab{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .plTheory{order:4}
+ .plUnder{order:5}
+ .plBar{grid-template-columns:1fr auto}
+ .plBack{justify-self:start}
+ .plTitle{grid-area:2/1/3/-1;text-align:left}
+ .plTitle h3{font-size:16px}
+ .plHook{text-align:left;text-wrap:pretty}
+}
+/* Tall phones keep the drawing in view while the controls scroll under it. */
+@media(max-width:740px) and (min-height:760px){
+ .plStage{position:sticky;top:-8px;margin-top:5px;z-index:2;box-shadow:0 -14px 0 var(--sheet)}
+}
+@media(max-height:520px){
+ .plLab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'stage bar' 'stage hook' 'stage side' 'stage theory' 'stage under';grid-template-rows:auto auto auto auto 1fr;gap:8px 12px}
+ .plStage{position:sticky;top:0;width:min(100%,calc((100dvh - 116px)*1.25));justify-self:center}
+ .plStageBar{display:none}
+ #modal #body .plReadout{padding:4px 12px;font-size:12px}
+ .plBar{grid-template-columns:1fr auto}
+ .plBack{justify-self:start}
+ .plTitle{grid-area:2/1/3/-1;text-align:left}
+ .plHook{text-align:left}
+ #modal .plCard{grid-template-columns:78px minmax(0,1fr);gap:10px}
+ .plThumb{width:78px;height:70px}
+ .plLiveBar{bottom:72px}
+}
+@media(max-height:520px) and (max-width:640px){.plCards{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:520px) and (min-width:840px){.plLiveBar{bottom:8px}}
+@media(prefers-reduced-motion:reduce){.plRoot *{transition:none!important}}

@@ -1,0 +1,159 @@
+[
+ {
+  "box": "C1",
+  "bodyTag": "box0",
+  "lidTag": "box0Lid",
+  "bounds": [
+   429.6,
+   219.6,
+   53.0,
+   510.4,
+   370.4,
+   64.0
+  ],
+  "operators": [
+   "start"
+  ],
+  "gland": [
+   470,
+   223.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C2",
+  "bodyTag": "box1",
+  "lidTag": "box1Lid",
+  "bounds": [
+   531.6,
+   210.6,
+   53.0,
+   612.4,
+   411.4,
+   64.0
+  ],
+  "operators": [
+   "D",
+   "N",
+   "R"
+  ],
+  "gland": [
+   572,
+   214.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C3",
+  "bodyTag": "box2",
+  "lidTag": "box2Lid",
+  "bounds": [
+   633.6,
+   210.6,
+   53.0,
+   714.4,
+   411.4,
+   64.0
+  ],
+  "operators": [
+   "light",
+   "turn",
+   "hazard"
+  ],
+  "gland": [
+   674,
+   214.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C4",
+  "bodyTag": "box3",
+  "lidTag": "box3Lid",
+  "bounds": [
+   787.6,
+   219.6,
+   53.0,
+   868.4,
+   370.4,
+   64.0
+  ],
+  "operators": [
+   "Lpower",
+   "Lstart"
+  ],
+  "gland": [
+   828,
+   223.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C5",
+  "bodyTag": "box4",
+  "lidTag": "box4Lid",
+  "bounds": [
+   889.6,
+   210.6,
+   53.0,
+   970.4,
+   411.4,
+   64.0
+  ],
+  "operators": [
+   "Ld",
+   "Ln",
+   "Lr"
+  ],
+  "gland": [
+   930,
+   214.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C6",
+  "bodyTag": "box5",
+  "lidTag": "box5Lid",
+  "bounds": [
+   991.6,
+   210.6,
+   53.0,
+   1072.4,
+   411.4,
+   64.0
+  ],
+  "operators": [
+   "Lbrake",
+   "Llamp",
+   "LrevLight"
+  ],
+  "gland": [
+   1032,
+   214.5,
+   14.0
+  ]
+ },
+ {
+  "box": "C7",
+  "bodyTag": "box6",
+  "lidTag": "box6Lid",
+  "bounds": [
+   1093.6,
+   219.6,
+   53.0,
+   1174.4,
+   370.4,
+   64.0
+  ],
+  "operators": [
+   "Lleft",
+   "Lright"
+  ],
+  "gland": [
+   1134,
+   223.5,
+   14.0
+  ]
+ }
+]

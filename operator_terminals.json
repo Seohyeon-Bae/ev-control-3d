@@ -1,0 +1,1889 @@
+{
+ "series": 30,
+ "units": "mm",
+ "frames": {
+  "local": "origin = hole centre on panel front face; u right, v up, w out of panel",
+  "centre": "local; top of screw head",
+  "seat": "local; underside of head",
+  "clampFace": "local; face that pinches the fork lug (under head + washer)",
+  "axis": "unit vector from screw head towards the screwdriver",
+  "scene": "three.js world of centre (x, -anchorY, z)",
+  "anchorCoords": "same frame as operator_anchors.json / box_ends.json (y down)"
+ },
+ "operators": [
+  {
+   "tag": "start",
+   "box": "C1",
+   "kind": "pushbutton",
+   "label": "START",
+   "model": "KOINO KPB30M",
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "local": [
+      -8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      461.3,
+      -251.4,
+      33.9
+     ],
+     "seat": [
+      461.3,
+      -252.32,
+      36.44
+     ],
+     "clampFace": [
+      461.3,
+      -252.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      461.3,
+      251.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "local": [
+      8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      478.7,
+      -251.4,
+      33.9
+     ],
+     "seat": [
+      478.7,
+      -252.32,
+      36.44
+     ],
+     "clampFace": [
+      478.7,
+      -252.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      478.7,
+      251.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "local": [
+      -8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      461.3,
+      -280.6,
+      33.9
+     ],
+     "seat": [
+      461.3,
+      -279.68,
+      36.44
+     ],
+     "clampFace": [
+      461.3,
+      -279.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      461.3,
+      280.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "local": [
+      8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      478.7,
+      -280.6,
+      33.9
+     ],
+     "seat": [
+      478.7,
+      -279.68,
+      36.44
+     ],
+     "clampFace": [
+      478.7,
+      -279.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      478.7,
+      280.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "D",
+   "box": "C2",
+   "kind": "pushbutton",
+   "label": "D",
+   "model": "KOINO KPB30M",
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "local": [
+      -8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -238.4,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -239.32,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -239.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      238.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "local": [
+      8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -238.4,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -239.32,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -239.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      238.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "local": [
+      -8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -267.6,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -266.68,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -266.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      267.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "local": [
+      8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -267.6,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -266.68,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -266.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      267.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "N",
+   "box": "C2",
+   "kind": "pushbutton",
+   "label": "N",
+   "model": "KOINO KPB30M",
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "local": [
+      -8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -294.4,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -295.32,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -295.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      294.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "local": [
+      8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -294.4,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -295.32,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -295.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      294.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "local": [
+      -8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -323.6,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -322.68,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -322.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      323.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "local": [
+      8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -323.6,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -322.68,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -322.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      323.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "R",
+   "box": "C2",
+   "kind": "pushbutton",
+   "label": "R",
+   "model": "KOINO KPB30M",
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "local": [
+      -8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -350.4,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -351.32,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -351.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      350.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "local": [
+      8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -350.4,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -351.32,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -351.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      350.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "local": [
+      -8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      563.3,
+      -379.6,
+      33.9
+     ],
+     "seat": [
+      563.3,
+      -378.68,
+      36.44
+     ],
+     "clampFace": [
+      563.3,
+      -378.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      563.3,
+      379.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "local": [
+      8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      580.7,
+      -379.6,
+      33.9
+     ],
+     "seat": [
+      580.7,
+      -378.68,
+      36.44
+     ],
+     "clampFace": [
+      580.7,
+      -378.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      580.7,
+      379.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "light",
+   "box": "C3",
+   "kind": "selector",
+   "label": "HEAD/REAR LAMP",
+   "model": "KOINO KSL30S2",
+   "positions": {
+    "count": 2,
+    "states": {
+     "OFF": {
+      "rotationZ": 0,
+      "closed": "21-22"
+     },
+     "ON": {
+      "rotationZ": -1.2,
+      "closed": "13-14"
+     }
+    },
+    "note": "KSL30S2"
+   },
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "closedAt": "ON (physics rotation.z=-1.2)",
+     "local": [
+      -8.7,
+      14.6,
+      -34.1
+     ],
+     "centre": [
+      665.3,
+      -238.4,
+      29.9
+     ],
+     "seat": [
+      665.3,
+      -239.32,
+      32.44
+     ],
+     "clampFace": [
+      665.3,
+      -239.55,
+      33.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      238.4,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "closedAt": "ON (physics rotation.z=-1.2)",
+     "local": [
+      8.7,
+      14.6,
+      -34.1
+     ],
+     "centre": [
+      682.7,
+      -238.4,
+      29.9
+     ],
+     "seat": [
+      682.7,
+      -239.32,
+      32.44
+     ],
+     "clampFace": [
+      682.7,
+      -239.55,
+      33.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      238.4,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "closedAt": "OFF (rotation.z=0)",
+     "local": [
+      -8.7,
+      -14.6,
+      -34.1
+     ],
+     "centre": [
+      665.3,
+      -267.6,
+      29.9
+     ],
+     "seat": [
+      665.3,
+      -266.68,
+      32.44
+     ],
+     "clampFace": [
+      665.3,
+      -266.45,
+      33.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      267.6,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "closedAt": "OFF (rotation.z=0)",
+     "local": [
+      8.7,
+      -14.6,
+      -34.1
+     ],
+     "centre": [
+      682.7,
+      -267.6,
+      29.9
+     ],
+     "seat": [
+      682.7,
+      -266.68,
+      32.44
+     ],
+     "clampFace": [
+      682.7,
+      -266.45,
+      33.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      267.6,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "turn",
+   "box": "C3",
+   "kind": "selector",
+   "label": "TURN SIGNAL",
+   "model": "KOINO KSL30S2",
+   "positions": {
+    "count": 3,
+    "states": {
+     "LEFT": {
+      "rotationZ": 0.66,
+      "closed": "13-14"
+     },
+     "OFF": {
+      "rotationZ": 0,
+      "closed": null
+     },
+     "RIGHT": {
+      "rotationZ": -0.66,
+      "closed": "23-24"
+     }
+    },
+    "note": "3-position (KSL30S3 class); no S3 drawing, KSL30S2 outline used"
+   },
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "closedAt": "LEFT (rotation.z=+0.66)",
+     "local": [
+      -8.7,
+      14.6,
+      -34.1
+     ],
+     "centre": [
+      665.3,
+      -294.4,
+      29.9
+     ],
+     "seat": [
+      665.3,
+      -295.32,
+      32.44
+     ],
+     "clampFace": [
+      665.3,
+      -295.55,
+      33.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      294.4,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "closedAt": "LEFT (rotation.z=+0.66)",
+     "local": [
+      8.7,
+      14.6,
+      -34.1
+     ],
+     "centre": [
+      682.7,
+      -294.4,
+      29.9
+     ],
+     "seat": [
+      682.7,
+      -295.32,
+      32.44
+     ],
+     "clampFace": [
+      682.7,
+      -295.55,
+      33.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      294.4,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "23",
+     "contact": "NO",
+     "closedAt": "RIGHT (rotation.z=-0.66)",
+     "local": [
+      -8.7,
+      -14.6,
+      -34.1
+     ],
+     "centre": [
+      665.3,
+      -323.6,
+      29.9
+     ],
+     "seat": [
+      665.3,
+      -322.68,
+      32.44
+     ],
+     "clampFace": [
+      665.3,
+      -322.45,
+      33.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      323.6,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "24",
+     "contact": "NO",
+     "closedAt": "RIGHT (rotation.z=-0.66)",
+     "local": [
+      8.7,
+      -14.6,
+      -34.1
+     ],
+     "centre": [
+      682.7,
+      -323.6,
+      29.9
+     ],
+     "seat": [
+      682.7,
+      -322.68,
+      32.44
+     ],
+     "clampFace": [
+      682.7,
+      -322.45,
+      33.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      323.6,
+      29.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "hazard",
+   "box": "C3",
+   "kind": "pushbutton",
+   "label": "EMERGENCY LIGHT",
+   "model": "KOINO KPB30M",
+   "terminals": [
+    {
+     "id": "13",
+     "contact": "NO",
+     "local": [
+      -8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      665.3,
+      -350.4,
+      33.9
+     ],
+     "seat": [
+      665.3,
+      -351.32,
+      36.44
+     ],
+     "clampFace": [
+      665.3,
+      -351.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      350.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "14",
+     "contact": "NO",
+     "local": [
+      8.7,
+      14.6,
+      -30.1
+     ],
+     "centre": [
+      682.7,
+      -350.4,
+      33.9
+     ],
+     "seat": [
+      682.7,
+      -351.32,
+      36.44
+     ],
+     "clampFace": [
+      682.7,
+      -351.55,
+      37.05
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      350.4,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "21",
+     "contact": "NC",
+     "local": [
+      -8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      665.3,
+      -379.6,
+      33.9
+     ],
+     "seat": [
+      665.3,
+      -378.68,
+      36.44
+     ],
+     "clampFace": [
+      665.3,
+      -378.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      665.3,
+      379.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "22",
+     "contact": "NC",
+     "local": [
+      8.7,
+      -14.6,
+      -30.1
+     ],
+     "centre": [
+      682.7,
+      -379.6,
+      33.9
+     ],
+     "seat": [
+      682.7,
+      -378.68,
+      36.44
+     ],
+     "clampFace": [
+      682.7,
+      -378.45,
+      37.05
+     ],
+     "axis": [
+      0,
+      -0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      682.7,
+      379.6,
+      33.9
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lpower",
+   "box": "C4",
+   "kind": "lamp",
+   "label": "POWER",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      819.3,
+      -251.4,
+      37.2
+     ],
+     "seat": [
+      819.3,
+      -252.32,
+      39.74
+     ],
+     "clampFace": [
+      819.3,
+      -252.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      819.3,
+      251.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      836.7,
+      -251.4,
+      37.2
+     ],
+     "seat": [
+      836.7,
+      -252.32,
+      39.74
+     ],
+     "clampFace": [
+      836.7,
+      -252.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      836.7,
+      251.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lstart",
+   "box": "C4",
+   "kind": "lamp",
+   "label": "START",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      819.3,
+      -307.4,
+      37.2
+     ],
+     "seat": [
+      819.3,
+      -308.32,
+      39.74
+     ],
+     "clampFace": [
+      819.3,
+      -308.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      819.3,
+      307.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      836.7,
+      -307.4,
+      37.2
+     ],
+     "seat": [
+      836.7,
+      -308.32,
+      39.74
+     ],
+     "clampFace": [
+      836.7,
+      -308.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      836.7,
+      307.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Ld",
+   "box": "C5",
+   "kind": "lamp",
+   "label": "D",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      921.3,
+      -238.4,
+      37.2
+     ],
+     "seat": [
+      921.3,
+      -239.32,
+      39.74
+     ],
+     "clampFace": [
+      921.3,
+      -239.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      921.3,
+      238.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      938.7,
+      -238.4,
+      37.2
+     ],
+     "seat": [
+      938.7,
+      -239.32,
+      39.74
+     ],
+     "clampFace": [
+      938.7,
+      -239.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      938.7,
+      238.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Ln",
+   "box": "C5",
+   "kind": "lamp",
+   "label": "N",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      921.3,
+      -294.4,
+      37.2
+     ],
+     "seat": [
+      921.3,
+      -295.32,
+      39.74
+     ],
+     "clampFace": [
+      921.3,
+      -295.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      921.3,
+      294.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      938.7,
+      -294.4,
+      37.2
+     ],
+     "seat": [
+      938.7,
+      -295.32,
+      39.74
+     ],
+     "clampFace": [
+      938.7,
+      -295.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      938.7,
+      294.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lr",
+   "box": "C5",
+   "kind": "lamp",
+   "label": "R",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      921.3,
+      -350.4,
+      37.2
+     ],
+     "seat": [
+      921.3,
+      -351.32,
+      39.74
+     ],
+     "clampFace": [
+      921.3,
+      -351.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      921.3,
+      350.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      938.7,
+      -350.4,
+      37.2
+     ],
+     "seat": [
+      938.7,
+      -351.32,
+      39.74
+     ],
+     "clampFace": [
+      938.7,
+      -351.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      938.7,
+      350.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lbrake",
+   "box": "C6",
+   "kind": "lamp",
+   "label": "BRAKE LAMP",
+   "model": "HANYOUNG CRP-30 (envelope estimated from CR-3010)",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -10,
+      9,
+      -28
+     ],
+     "centre": [
+      1022,
+      -244,
+      36
+     ],
+     "seat": [
+      1022,
+      -244,
+      38.7
+     ],
+     "clampFace": [
+      1022,
+      -244,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1022,
+      244,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      10,
+      9,
+      -28
+     ],
+     "centre": [
+      1042,
+      -244,
+      36
+     ],
+     "seat": [
+      1042,
+      -244,
+      38.7
+     ],
+     "clampFace": [
+      1042,
+      -244,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1042,
+      244,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Llamp",
+   "box": "C6",
+   "kind": "lamp",
+   "label": "HEAD/REAR LAMP",
+   "model": "HANYOUNG CRP-30 (envelope estimated from CR-3010)",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -10,
+      9,
+      -28
+     ],
+     "centre": [
+      1022,
+      -300,
+      36
+     ],
+     "seat": [
+      1022,
+      -300,
+      38.7
+     ],
+     "clampFace": [
+      1022,
+      -300,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1022,
+      300,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      10,
+      9,
+      -28
+     ],
+     "centre": [
+      1042,
+      -300,
+      36
+     ],
+     "seat": [
+      1042,
+      -300,
+      38.7
+     ],
+     "clampFace": [
+      1042,
+      -300,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1042,
+      300,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "LrevLight",
+   "box": "C6",
+   "kind": "lamp",
+   "label": "REVERSE LIGHT",
+   "model": "HANYOUNG CRP-30 (envelope estimated from CR-3010)",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -10,
+      9,
+      -28
+     ],
+     "centre": [
+      1022,
+      -356,
+      36
+     ],
+     "seat": [
+      1022,
+      -356,
+      38.7
+     ],
+     "clampFace": [
+      1022,
+      -356,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1022,
+      356,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      10,
+      9,
+      -28
+     ],
+     "centre": [
+      1042,
+      -356,
+      36
+     ],
+     "seat": [
+      1042,
+      -356,
+      38.7
+     ],
+     "clampFace": [
+      1042,
+      -356,
+      39.35
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "anchorCoords": [
+      1042,
+      356,
+      36
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lleft",
+   "box": "C7",
+   "kind": "lamp",
+   "label": "<",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      1125.3,
+      -251.4,
+      37.2
+     ],
+     "seat": [
+      1125.3,
+      -252.32,
+      39.74
+     ],
+     "clampFace": [
+      1125.3,
+      -252.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      1125.3,
+      251.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      1142.7,
+      -251.4,
+      37.2
+     ],
+     "seat": [
+      1142.7,
+      -252.32,
+      39.74
+     ],
+     "clampFace": [
+      1142.7,
+      -252.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      1142.7,
+      251.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  },
+  {
+   "tag": "Lright",
+   "box": "C7",
+   "kind": "lamp",
+   "label": ">",
+   "model": "KOINO KPL30",
+   "terminals": [
+    {
+     "id": "X2",
+     "contact": "LAMP (-)",
+     "local": [
+      -8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      1125.3,
+      -307.4,
+      37.2
+     ],
+     "seat": [
+      1125.3,
+      -308.32,
+      39.74
+     ],
+     "clampFace": [
+      1125.3,
+      -308.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      1125.3,
+      307.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    },
+    {
+     "id": "X1",
+     "contact": "LAMP (+)",
+     "local": [
+      8.7,
+      14.6,
+      -26.8
+     ],
+     "centre": [
+      1142.7,
+      -307.4,
+      37.2
+     ],
+     "seat": [
+      1142.7,
+      -308.32,
+      39.74
+     ],
+     "clampFace": [
+      1142.7,
+      -308.55,
+      40.35
+     ],
+     "axis": [
+      0,
+      0.34,
+      -0.94
+     ],
+     "anchorCoords": [
+      1142.7,
+      307.4,
+      37.2
+     ],
+     "screw": "M3.5 ISO 7045 PH2"
+    }
+   ]
+  }
+ ],
+ "lidZ": 64
+}
