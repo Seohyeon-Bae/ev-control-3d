@@ -1295,9 +1295,72 @@ function taperBush(k,g,front){
   if(i)socketScrew(k,g,x,front+1.6,z,3.1,6,3.2);
   else k.turn(g,0x08090b,x,front+12,z,[[.01,0],[3.4,0]],24);
  });
- // DIN 6885-B 6x6 mm parallel steel key seated in both the recessed shaft keyway (z=6..9.5) and bush slot (z=9.5..12.3).
- const keySteel=machined(0xd6dce2,.24,.92);
- k.put(g,solid(softened([[-2.95,6.02],[2.95,6.02],[2.95,12.02],[-2.95,12.02]],.22,2),[],22.0,.32,'y'),keySteel,0,front+11.05,0);
+ // DIN 6885-B 6x6 mm cold-drawn C45 steel parallel key: crisp 45 deg front chamfer + ground/saw-cut end face + top clearance shadow.
+ const keyTex=(()=>{
+  const mk=(draw,srgb)=>{
+   const cv=document.createElement('canvas');cv.width=256;cv.height=256;draw(cv.getContext('2d'));
+   const t=new T.CanvasTexture(cv);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=8;return t;
+  };
+  let s=6885;const rn=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);
+  const col=mk(c=>{
+   const gr=c.createLinearGradient(0,0,256,256);
+   gr.addColorStop(0,'#cfd5dc');gr.addColorStop(.5,'#bcc3cb');gr.addColorStop(1,'#aeb6bf');
+   c.fillStyle=gr;c.fillRect(0,0,256,256);
+   // Subtle cold-saw cut arcs across the sheared end face of 6x6 keystock.
+   for(let i=0;i<54;i++){
+    const r=140+i*4.6+(rn()-.5)*1.4;
+    c.strokeStyle=rn()>.5?'rgba(255,255,255,.11)':'rgba(24,28,34,.13)';
+    c.lineWidth=0.9+rn()*1.2;c.beginPath();c.arc(-70,295,r,-1.35,0.1);c.stroke();
+   }
+   // Fine horizontal surface-grind striations.
+   for(let y=0;y<256;y+=2){
+    const a=(rn()-.5)*22;
+    c.fillStyle=a>0?`rgba(255,255,255,${(a/260).toFixed(3)})`:`rgba(18,22,28,${(-a/240).toFixed(3)})`;
+    c.fillRect(0,y,256,1);
+   }
+   // Darkened chamfer/edge vignette for seated depth.
+   c.strokeStyle='rgba(20,24,30,.28)';c.lineWidth=14;c.strokeRect(0,0,256,256);
+  },true);
+  const rgh=mk(c=>{
+   c.fillStyle='#5c5c5c';c.fillRect(0,0,256,256);
+   for(let i=0;i<54;i++){
+    const r=140+i*4.6,v=74+Math.round(rn()*46);
+    c.strokeStyle=`rgb(${v},${v},${v})`;c.lineWidth=1.1;c.beginPath();c.arc(-70,295,r,-1.35,0.1);c.stroke();
+   }
+   for(let y=0;y<256;y+=2){
+    const v=82+Math.round(rn()*34);c.fillStyle=`rgba(${v},${v},${v},.45)`;c.fillRect(0,y,256,1);
+   }
+  },false);
+  return {col,rgh};
+ })();
+ const keyBodyMat=new T.MeshStandardMaterial({color:0xdce1e7,map:keyTex.col,roughness:1,roughnessMap:keyTex.rgh,bumpMap:keyTex.rgh,bumpScale:.065,metalness:.91});
+ keyBodyMat.userData.alloy=.91;
+ const keyChamfMat=machined(0xe6ebf0,.18,.95);keyChamfMat.polygonOffset=true;keyChamfMat.polygonOffsetFactor=-1;
+ // Sharp 45 deg chamfered key body (bevelSegments=1 for crisp machined facets, front safely behind -11.16 blur plane).
+ const kShape=new T.Shape([[-2.94,6.03],[2.94,6.03],[2.94,12.03],[-2.94,12.03]].map(p=>new T.Vector2(...p)));
+ const kLen=22.0,kBev=.42;
+ const kGeo=new T.ExtrudeGeometry(kShape,{depth:kLen-2*kBev,bevelEnabled:true,bevelThickness:kBev,bevelSize:kBev,bevelOffset:-kBev,bevelSegments:1});
+ kGeo.translate(0,0,kBev-kLen/2);
+ kGeo.applyMatrix4(new T.Matrix4().makeBasis(new T.Vector3(1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,-1,0)));
+ const kSharp=crease(kGeo),kp=kSharp.attributes.position,kn=kSharp.attributes.normal,kuv=[];
+ for(let i=0;i<kp.count;i++){
+  const nx=Math.abs(kn.getX(i)),ny=Math.abs(kn.getY(i)),nz=Math.abs(kn.getZ(i));
+  kuv.push(...(ny>=nx&&ny>=nz?[(kp.getX(i)+2.94)/5.88,(kp.getZ(i)-6.03)/6.0]:[(kp.getY(i)+11)/22,(kp.getZ(i)-6.03)/6.0]));
+ }
+ kSharp.setAttribute('uv',new T.Float32BufferAttribute(kuv,2));
+ k.put(g,kSharp,keyBodyMat,0,front+11.04,0);
+ // Bright machined 45 deg catchlight lip inset along the 4 front bevel edges + recessed dark DIN top radial clearance slot.
+ const rimPts=[[-2.94,6.03],[2.94,6.03],[2.94,12.03],[-2.94,12.03]];
+ const innerPts=[[-2.52,6.45],[2.52,6.45],[2.52,11.61],[-2.52,11.61]];
+ const bf=[];
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4,[ax,az]=rimPts[i],[bx,bz]=rimPts[j],[cx,cz]=innerPts[j],[dx,dz]=innerPts[i];
+  const y0=front+kBev+0.04,y1=front+0.03;
+  bf.push(ax,y0,az, bx,y0,bz, cx,y1,cz, ax,y0,az, cx,y1,cz, dx,y1,dz);
+ }
+ facets(k,g,keyChamfMat,bf);
+ // Subtle dark radial clearance shadow above the key (z=12.03..12.29) inside the 1108 bush keyway roof.
+ plate(k,g,k.paint(0x111418),[[-3.0,12.03],[3.0,12.03],[3.0,12.29],[-3.0,12.29]],[],front+.45,front+21.8);
 }
 function wheel(g,k){
  // Account for LOAD_STANDOFF=7 so total offset remains 8 mm off the motor and the shaft end seats cleanly inside the centre lock.
