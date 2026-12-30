@@ -51,7 +51,6 @@ python build.py --out preview.html
 대용량 영상 및 빌드 산출물은 [GitHub Releases v1.0.0](https://github.com/Seohyeon-Bae/ev-control-3d/releases/tag/v1.0.0)에서 받을 수 있습니다.
 
 - `film_final_v11_ko.mp4` (`439.2 MB`) — 한국어 최종 티저 영상 (2× 고화질 마스터, `2880×1936`, `-23.0 LUFS`)
-- `film_final_v11_ko_mobile.mp4` (`87.3 MB`) — 한국어 최종 티저 영상 모바일 최적화판 (`1440×968`, `+faststart`)
 - `EV_Simulator.html` (`90.5 MB`) — 오프라인 단일 실행 HTML
 - `EV_Circuit.pdf` (`3.3 MB`) — 전기차 제어반 회로도 및 PLC 시퀀스도 도면집
 
