@@ -638,6 +638,8 @@ html.themeLight .catBlockHead h3{color:#141821}
 html.themeLight .catBlockHead p{color:#5f697b!important}
 html.themeLight .catMapPhoto{background:#ffffff;border-right-color:var(--hairline)}
 html.themeLight .catMapFrame{background:#c8cbce;box-shadow:0 8px 24px rgba(0,0,0,.36)}
+html.themeLight .catWaitBadge{background:rgba(255,255,255,.88);color:#1c2230;border-color:rgba(15,23,42,.12);box-shadow:0 6px 18px rgba(15,23,42,.12)}
+html.themeLight .catSpin{border-color:rgba(15,23,42,.18);border-top-color:#1c2230}
 html.themeLight .catLeader .clHalo{stroke:rgba(255,255,255,.88)}
 html.themeLight .catLeader .clCore{stroke:#181b22}
 html.themeLight .catLeader .clDotHalo{fill:rgba(255,255,255,.92)}
@@ -1082,17 +1084,17 @@ html.themeLight #hud .hudRpm strong{color:#141821}
 html.themeLight #hud .hudRpm small{color:#5f697b}
 html.themeLight #hud .hudRev{background:#ffffff}
 html.themeLight #hud .hudRev i{background:linear-gradient(180deg,#1c2230 0%,#1c2230 68%,#1c2230 100%)}
-html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 39px,rgba(246,247,250,.94) 39px 40px)}
+html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--hud-k, 5) - 1px),rgba(246,247,250,.94) calc(100% / var(--hud-k, 5) - 1px) calc(100% / var(--hud-k, 5)))}
 html.themeLight #hud .hudScale{color:#5f697b;background:linear-gradient(#929aa8,#929aa8) 100% 0/1px 5.5px no-repeat,
-   repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px 40px) 0 0/100% 5.5px no-repeat,
-   repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px 8px) 0 0/100% 2.5px no-repeat}
+   repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px calc(100% / var(--hud-k, 5))) 0 0/100% 5.5px no-repeat,
+   repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px calc(100% / (var(--hud-k, 5) * 5))) 0 0/100% 2.5px no-repeat}
 html.themeLight #hud .hudPedal{border-top-color:rgba(15,23,42,.079)}
 html.themeLight #hud .hudThr{background:#dde2ea}
 html.themeLight #hud .hudThr i{background:#a9b1be}
 html.themeLight #hud output{color:#141821}
 }
 @media(min-width:741px) and (min-height:521px) and (max-width:1100px),(min-width:741px) and (min-height:521px) and (max-height:700px){
-html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(246,247,250,.94) calc(20% - 1px) 20%)}
+html.themeLight #hud .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--hud-k, 5) - 1px),rgba(246,247,250,.94) calc(100% / var(--hud-k, 5) - 1px) calc(100% / var(--hud-k, 5)))}
 }
 /* ---- mirrored from plc/ladder_view.css ---- */
 html.themeLight .lv{background-color:var(--lv-ground);background-image:radial-gradient(rgba(15,23,42,.024) 1px,transparent 1px);color:var(--lv-ink)}
@@ -1403,12 +1405,12 @@ html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudGears b.on[data-g]{
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRpm strong{color:#141821!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRpm small{color:#5f697b!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudFold{stroke:#5f697b!important}
-html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev{background:#ffffff!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev{background:#dde2ea!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev i{background:linear-gradient(180deg,#1c2230 0%,#1c2230 68%,#1c2230 100%)!important}
-html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(246,247,250,.94) calc(20% - 1px) 20%)!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--hud-k, 5) - 1px),rgba(246,247,250,.94) calc(100% / var(--hud-k, 5) - 1px) calc(100% / var(--hud-k, 5)))!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudScale{color:#5f697b!important;background:linear-gradient(#929aa8,#929aa8) 100% 0/1px 4px no-repeat,
-  repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px 20%) 0 0/100% 4px no-repeat,
-  repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px 4%) 0 0/100% 2px no-repeat!important}
+  repeating-linear-gradient(90deg,#929aa8 0 1px,transparent 1px calc(100% / var(--hud-k, 5))) 0 0/100% 4px no-repeat,
+  repeating-linear-gradient(90deg,#484e5c 0 1px,transparent 1px calc(100% / (var(--hud-k, 5) * 5))) 0 0/100% 2px no-repeat!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudScale span{color:#5f697b!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud.redline .hudRpm strong{color:#141821!important}
 html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudPedal{border-top-color:rgba(15,23,42,.079)!important;color:#5f697b!important}
@@ -1572,8 +1574,8 @@ html.themeLight #panel .gas b,html.themeLight #panel #gIn #pct:is(.gas *),html.t
 html.themeLight #stage #hud .hudGears b.on[data-g]{background:#ffffff!important;color:#11151d!important;box-shadow:inset 0 0 0 1px rgba(15,23,42,.22),0 1px 3px rgba(15,23,42,.14)!important}
 html.themeLight #stage #hud .hudRev{background:#dde2ea!important}
 html.themeLight #stage #hud .hudRev i{background:linear-gradient(180deg,#3a4358,#141821)!important}
-html.themeLight #stage #hud .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.8) 39px 40px)!important}
-html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after,html.themeLight #stage #hud.mini .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),rgba(255,255,255,.8) calc(20% - 1px) 20%)!important}
+html.themeLight #stage #hud .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--hud-k, 5) - 1px),rgba(255,255,255,.8) calc(100% / var(--hud-k, 5) - 1px) calc(100% / var(--hud-k, 5)))!important}
+html.themeLight:is(.mPort,.mLand) #stage #hud:not(.mini) .hudRev::after,html.themeLight #stage #hud.mini .hudRev::after{background-image:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--hud-k, 5) - 1px),rgba(255,255,255,.8) calc(100% / var(--hud-k, 5) - 1px) calc(100% / var(--hud-k, 5)))!important}
 html.themeLight #stage #hud .hudThr{background:#dde2ea!important}
 html.themeLight #stage #hud .hudThr i{background:#3a4358!important}
 html.themeLight #stage #hud .hudSig i.on{background:rgba(22,163,74,.14)!important;color:#15803d!important;box-shadow:inset 0 0 0 1px rgba(22,163,74,.3)!important}

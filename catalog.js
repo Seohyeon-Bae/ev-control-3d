@@ -83,7 +83,42 @@ const trCat=s=>typeof EV_I18N==='object'&&EV_I18N?EV_I18N.t(enShow(s),'catalog')
  const PDF_URL='./EV_Circuit.pdf'+_qs('EV_Circuit.pdf');
  const SHEET_BASE='./sheets/';
  const SHEET_FALLBACK='https://ev-control-3d.vercel.app/sheets/';
- const sheetImgAttrs=f=>'src="'+SHEET_BASE+esc(f)+_qs(f)+'" data-sh="'+esc(f)+'" data-sv="'+esc(_sv[f]||'')+'" onerror="var d=this.dataset;if(!d.fb){d.fb=\'1\';var q=d.sv?\'?v=\'+d.sv:\'?r=1\';this.src=(location.hostname===\'ev-control-3d.vercel.app\'?\'./sheets/\'+d.sh+q:\''+SHEET_FALLBACK+'\'+d.sh+q)}"';
+ const sheetImgAttrs=f=>'src="'+SHEET_BASE+esc(f)+_qs(f)+'" data-sh="'+esc(f)+'" data-sv="'+esc(_sv[f]||'')+'" onerror="var d=this.dataset;if(!d.fb){d.fb=\'1\';var q=d.sv?\'?v=\'+d.sv:\'?r=1\';this.src=(location.hostname===\'ev-control-3d.vercel.app\'?\'./sheets/\'+d.sh+q:\''+SHEET_FALLBACK+'\'+d.sh+q)}else{d.fb=\'2\'}"';
+ function bindCatalogLoaders(root){
+  if(!root)return;
+  const ko=typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
+  const waitTxt=ko?'도면 불러오는 중…':'Loading sheet…';
+  const errTxt=ko?'이미지를 불러오지 못했습니다':'Failed to load image';
+  for(const img of root.querySelectorAll('img[data-sh]')){
+   const box=img.closest('.catMapFrame,.catHeroImg,.catSheetBtn,.catZoomVp');
+   if(!box)continue;
+   if(img.complete&&img.naturalWidth>0){
+    box.classList.remove('catImgWait','catImgErr');
+    box.querySelector(':scope > .catWaitBadge')?.remove();
+    continue;
+   }
+   box.classList.remove('catImgErr');
+   box.classList.add('catImgWait');
+   let badge=box.querySelector(':scope > .catWaitBadge');
+   if(!badge){
+    badge=document.createElement('div');
+    badge.className='catWaitBadge';
+    badge.setAttribute('aria-live','polite');
+    badge.innerHTML='<span class="catSpin" aria-hidden="true"></span><span>'+esc(waitTxt)+'</span>';
+    box.appendChild(badge);
+   }
+   const ok=()=>{box.classList.remove('catImgWait','catImgErr');badge.remove()};
+   const fail=()=>{
+    if(img.dataset.fb==='1')return;
+    box.classList.remove('catImgWait');
+    box.classList.add('catImgErr');
+    badge.innerHTML='<span>'+esc(errTxt)+'</span>';
+   };
+   img.addEventListener('load',ok,{once:true});
+   img.addEventListener('error',fail);
+   if(img.complete&&img.naturalWidth===0&&img.dataset.fb==='2')fail();
+  }
+ }
  const SHEETS_DATA=(typeof CATALOG_SHEETS!=='undefined'&&CATALOG_SHEETS)?CATALOG_SHEETS:{overview:{},sheets:[]};
  const CAT_ICO={
   locate:'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.6v2.7M9 13.7v2.7M1.6 9h2.7M13.7 9h2.7M5.5 3.4A6.4 6.4 0 0 1 12.5 3.4M14.6 5.5A6.4 6.4 0 0 1 14.6 12.5M12.5 14.6A6.4 6.4 0 0 1 5.5 14.6M3.4 12.5A6.4 6.4 0 0 1 3.4 5.5"/><circle cx="9" cy="9" r="1.75" fill="currentColor" stroke="none"/></svg>',
@@ -293,6 +328,7 @@ const trCat=s=>typeof EV_I18N==='object'&&EV_I18N?EV_I18N.t(enShow(s),'catalog')
    +'</div>';
 
   focusOverlay(ov,sh.code+' '+sh.title);
+  bindCatalogLoaders(ov);
   $('catZIn').onclick=()=>{zState.scale=clamp(zState.scale*1.35,1,4);applySheetZoom()};
   $('catZOut').onclick=()=>{zState.scale=clamp(zState.scale/1.35,1,4);applySheetZoom()};
   $('catZFit').onclick=()=>{zState.scale=1;zState.x=0;zState.y=0;applySheetZoom()};
@@ -620,6 +656,7 @@ const trCat=s=>typeof EV_I18N==='object'&&EV_I18N?EV_I18N.t(enShow(s),'catalog')
   window._evCleanupModal=cleanupCatalog;
   mountHeaderNav();
   renderPartsGrid();
+  bindCatalogLoaders(modal);
 
   const sc=$('catDoc');
   if(opts.scrollTop&&sc)sc.scrollTop=opts.scrollTop;

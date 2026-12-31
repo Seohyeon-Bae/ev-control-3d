@@ -28,8 +28,17 @@ function wireNets(){
   if(!tag||!G[tag])continue;if(!up.has(tag))up.set(tag,tag);
   for(const p of [a,b]){const k=key(p);if(!joint.has(k))joint.set(k,[]);joint.get(k).push(tag)}
  }
- const joined=new Map();
- for(const l of joint.values())if(new Set(l).size>1){for(const t of l)up.set(find(t),find(l[0]));for(const t of l)joined.set(t,(joined.get(t)||0)+1)}
+ const joined=new Map(),chainAdj=new Map(),branchJoints=[];
+ const linkChain=(a,b)=>{if(a===b)return;if(!chainAdj.has(a))chainAdj.set(a,new Set());if(!chainAdj.has(b))chainAdj.set(b,new Set());chainAdj.get(a).add(b);chainAdj.get(b).add(a)};
+ for(const l of joint.values()){
+  const uniq=[...new Set(l)];
+  if(uniq.length>1){
+   for(const t of uniq)up.set(find(t),find(uniq[0]));
+   for(const t of uniq)joined.set(t,(joined.get(t)||0)+1);
+   if(uniq.length===2)linkChain(uniq[0],uniq[1]);
+   else branchJoints.push(uniq);
+  }
+ }
  // A cable and the conductor it becomes behind the gland of its control box are one wire.
  for(const b of boxes){
   const pairs=[];
@@ -41,7 +50,28 @@ function wireNets(){
    }
   }
   const used=new Set();
-  for(const [d,p,q] of pairs.sort((x,y)=>x[0]-y[0])){if(d>11)break;if(used.has(p)||used.has(q))continue;used.add(p).add(q);for(const t of [p,q])if(!up.has(t))up.set(t,t);up.set(find(p),find(q))}
+  for(const [d,p,q] of pairs.sort((x,y)=>x[0]-y[0])){if(d>11)break;if(used.has(p)||used.has(q))continue;used.add(p).add(q);for(const t of [p,q])if(!up.has(t))up.set(t,t);up.set(find(p),find(q));linkChain(p,q)}
+ }
+ // For multi-way common splices (e.g. TB7 GND feeding Drive relay / Contactor / SSR, or PLC P24 splitting to C5/C6),
+ // picking a leaf branch traces cleanly from that terminal back to the feed trunk; picking the trunk shows all branches.
+ const branchMap=new Map();
+ const traceArm=start=>{
+  const seen=new Set([start]),q=[start];
+  while(q.length){const cur=q.pop();for(const nxt of chainAdj.get(cur)||[])if(!seen.has(nxt)){seen.add(nxt);q.push(nxt)}}
+  return [...seen];
+ };
+ for(const uniq of branchJoints){
+  const arms=uniq.map(traceArm);
+  const minLen=Math.min(...arms.map(a=>a.length));
+  const trunks=arms.filter(a=>a.length===minLen);
+  if(trunks.length===1){
+   const trunk=trunks[0];
+   for(const arm of arms){
+    if(arm===trunk)continue;
+    const run=[...arm,...trunk];
+    for(const t of arm)branchMap.set(t,run);
+   }
+  }
  }
  const members=new Map();
  for(const t of up.keys()){const r=find(t);if(!members.has(r))members.set(r,[]);members.get(r).push(t)}
@@ -99,12 +129,13 @@ function wireNets(){
   for(const l of lines){if(l.tag===tag||l.r>2)continue;const P=lineOf(l).pts;if([P[0],P.at(-1)].some(q=>E.some(e=>e.distanceTo(q)<9)))cores.push({root:find(l.tag),col:l.mesh.userData.mat})}
   if(cores.length>1)jackets.push({root:find(tag),cores,tag})
  }
- return wireNet={find,members,lines,jackets,known:new Set(up.keys())}
+ return wireNet={find,members,branchMap,lines,jackets,known:new Set(up.keys())}
 }
 // Jacket, filler and shield are exported with one of the cores; for the outline they are a thing of their own.
 const SHEATHED=/^flex\.(motor\.(28|30)|foot\.31)$/,ofSheath=(tag,m)=>SHEATHED.test(tag)&&/^(boot|case|black|ink|slate|steel)/.test(m.userData.mat||'');
 function wireTags(tag){
  const n=wireNets();if(!n.known.has(tag)||!G[tag])return [tag];
+ if(n.branchMap?.has(tag))return n.branchMap.get(tag);
  const me=n.find(tag),roots=new Set([me]);
  for(const j of n.jackets){
   // A sheathed cable is outlined one conductor at a time: the core picked and its own colour at the far end. The jacket stands for all of them.
@@ -320,13 +351,18 @@ function makeEdgePass(){
   fragmentShader:'precision highp float;precision highp sampler2D;varying vec3 p;uniform vec3 lo,hi;uniform float level,layered;uniform sampler2D dep;uniform vec2 size;void main(){if(any(lessThan(p,lo))||any(greaterThan(p,hi)))discard;'
    +(layered?'if(layered>.5&&gl_FragCoord.z>texture2D(dep,gl_FragCoord.xy/size).x+1.2e-4)discard;':'')+'gl_FragColor=vec4(level,'+(fill?'1.':'0.')+','+(layered?'1.':'0.')+',level);}'});
  const paint=shader(1,false),part=shader(1,false),railed=shader(1,false),aim=shader(1,true,1),near=shader(.86,true),seen=shader(1,true);
+ // Depth-aware wire silhouette: crisp dark-rimmed white outline on visible runs, soft translucent x-ray under closed ducts/boxes.
+ const wireVis=new T.ShaderMaterial({depthTest:false,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.MaxEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,
+  uniforms:{lo:{value:V(-1e5,-1e5,-1e5)},hi:{value:V(1e5,1e5,1e5)},level:{value:1},dep:{value:null},size:{value:new T.Vector2(1,1)},layered:{value:0}},
+  vertexShader:'varying vec3 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:'precision highp float;precision highp sampler2D;varying vec3 p;uniform vec3 lo,hi;uniform float level,layered;uniform sampler2D dep;uniform vec2 size;void main(){if(any(lessThan(p,lo))||any(greaterThan(p,hi)))discard;bool hid=layered>.5&&gl_FragCoord.z>texture2D(dep,gl_FragCoord.xy/size).x+1.8e-4;gl_FragColor=hid?vec4(.44,0.,.46,.44):vec4(level,0.,.85,level);}'});
  const line=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{tex:{value:target.texture},stepSize:{value:new T.Vector2()}},
   vertexShader:'precision highp float;varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader:'precision highp float;precision highp sampler2D;varying vec2 v;uniform sampler2D tex;uniform vec2 stepSize;void main(){vec3 a=texture2D(tex,v).rgb;float outer=0.,halo=0.;for(int i=0;i<16;i++){float t=float(i)*.392699;vec2 d=stepSize*vec2(cos(t),sin(t));outer=max(outer,max(texture2D(tex,v+d).r,texture2D(tex,v+d*.5).r));halo=max(halo,max(texture2D(tex,v+d*2.1).b,texture2D(tex,v+d*1.4).b));}'
    // Terminals also get a thin dark rim: white alone is lost on zinc and on white marker strips.
    +'float e=.97*max(0.,outer-a.r),h=.55*max(0.,halo-a.b);float al=max(max(e,h),.2*a.g);gl_FragColor=vec4(vec3(e>=h||a.g>0.?1.:e/max(h,1e-4)),al);}'});
  pass.add(new T.Mesh(new T.PlaneGeometry(2,2),line));mask.background=new T.Color(0);
- return {target,mask,pass,pool,paint,part,railed,aim,near,seen,line}
+ return {target,mask,pass,pool,paint,part,railed,aim,near,seen,wireVis,line}
 }
 function drawEdge(){
  const items=[];let limit=null;
@@ -339,18 +375,18 @@ function drawEdge(){
   if(edgePart.startsWith('sheath:')){
    // The jacket stands for the whole cable: itself and every core, from terminal to terminal.
    const n=wireNets(),tag=edgePart.slice(7),all=new Set([tag]);for(const j of n.jackets)if(j.tag===tag)for(const c of j.cores)for(const t of n.members.get(c.root)||[])all.add(t);
-   for(const t of all)for(const o of G[t]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'paint'])
+   for(const t of all)for(const o of G[t]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'wireVis'])
   }else if(wire){
    // Batched wire meshes are flagged invisible; their own geometry stays current, so take it directly.
-   // Picking needs the pointer on a visible stretch; the wire picked is then outlined whole, also where others cross it.
-   // It is one object from terminal to terminal: the runs under duct lids and inside boxes belong to it as well.
-   for(const tag of wireTags(wire))for(const o of G[tag]?.children||[])if(o.isMesh&&!ofSheath(tag,o))items.push([shownGeometry(o),o.matrixWorld,'paint']);
-   for(const g of coreInJacket(wireTags(wire)))items.push([g,coreFrame,'paint'])
+   // Visible runs get a crisp dark-rimmed white outline; runs hidden under closed duct lids/boxes render as a soft x-ray trace.
+   const wtags=wireTags(wire);
+   for(const tag of wtags)for(const o of G[tag]?.children||[])if(o.isMesh&&!ofSheath(tag,o))items.push([shownGeometry(o),o.matrixWorld,'wireVis']);
+   for(const g of coreInJacket(wtags))items.push([g,coreFrame,'wireVis'])
   }else{
    const roots=edgeRoots(edgePart).filter(Boolean);
-   if(edgePart.startsWith('plug:'))for(const tag of plugLeads(sockets.find(t=>t.id===edgePart.slice(5))?.group))for(const o of G[tag]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'paint']);
+   if(edgePart.startsWith('plug:'))for(const tag of plugLeads(sockets.find(t=>t.id===edgePart.slice(5))?.group))for(const o of G[tag]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'wireVis']);
    for(const root of roots)root?.traverseVisible(o=>{
-    if(o.isMesh&&!/^(silicone|cable|vinyl|shrink|ply|duct|pvcRail|floor)/.test(o.userData.mat||''))items.push([o.geometry,o.matrixWorld,'paint'])
+    if(o.isMesh&&!o.isInstancedMesh&&!/^(silicone|cable|vinyl|shrink|ply|duct|pvcRail|floor)/.test(o.userData.mat||''))items.push([o.geometry,o.matrixWorld,'paint'])
    })
   }
  }
@@ -361,8 +397,10 @@ function drawEdge(){
  const ratio=clamp(devicePixelRatio||1,1.25,2),w=Math.ceil(W*ratio),h=Math.ceil(H*ratio);
  if(target.width!==w||target.height!==h)target.setSize(w,h);
  line.uniforms.stepSize.value.set(1.8/W,1.8/H);
- for(const m of [paint,E.aim,E.near,E.seen]){m.uniforms.lo.value.setScalar(-1e5);m.uniforms.hi.value.setScalar(1e5)}
- for(const m of [E.aim,E.near,E.seen]){m.uniforms.layered.value=0;m.uniforms.dep.value=quality&&rt?rt.depthTexture:null;m.uniforms.size.value.set(w,h)}
+ for(const m of [paint,E.aim,E.near,E.seen,E.wireVis]){m.uniforms.lo.value.setScalar(-1e5);m.uniforms.hi.value.setScalar(1e5)}
+ const depthTex=quality&&rt?rt.depthTexture:null;
+ for(const m of [E.aim,E.near,E.seen]){m.uniforms.layered.value=0;m.uniforms.dep.value=depthTex;m.uniforms.size.value.set(w,h)}
+ E.wireVis.uniforms.layered.value=depthTex?1:0;E.wireVis.uniforms.dep.value=depthTex;E.wireVis.uniforms.size.value.set(w,h);
  if(limit){E.part.uniforms.lo.value.set(limit[0],-limit[4],limit[2]);E.part.uniforms.hi.value.set(limit[3],-limit[1],limit[5]);
   // The DIN rail a part sits on runs on past it and is not outlined with it.
   E.railed.uniforms.lo.value.set(limit[0],-limit[4],limit[2]<0?-4.4:7.6);E.railed.uniforms.hi.value.copy(E.part.uniforms.hi.value)}
@@ -388,9 +426,9 @@ function drawTermEdge(eyeCam,w,h,cssW,cssH,k,hilite){
  };
  if(wire){
   if(wire.group){
-   for(const tag of plugLeads(wire.group))for(const o of G[tag]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'paint']);
+   for(const tag of plugLeads(wire.group))for(const o of G[tag]?.children||[])if(o.isMesh)items.push([o.geometry,o.matrixWorld,'wireVis']);
   }else if(wire.refs?.[0]?.tag){
-   for(const tag of wireTags(wire.refs[0].tag))for(const o of G[tag]?.children||[])if(o.isMesh&&!ofSheath(tag,o))items.push([shownGeometry(o),o.matrixWorld,'paint']);
+   for(const tag of wireTags(wire.refs[0].tag))for(const o of G[tag]?.children||[])if(o.isMesh&&!ofSheath(tag,o))items.push([shownGeometry(o),o.matrixWorld,'wireVis']);
   }
   const curSlot=wiring.open.has(wire.id)?wire:target(wire);
   addSlot(curSlot,hover?'near':'aim');
@@ -410,8 +448,8 @@ function drawTermEdge(eyeCam,w,h,cssW,cssH,k,hilite){
  const prevMask=eyeCam.layers.mask;
  line.uniforms.tex.value=tpEdgeRt.texture;
  line.uniforms.stepSize.value.set(1.85/Math.max(64,cssW),1.85/Math.max(48,cssH));
- for(const m of [paint,E.aim,E.near,E.seen]){m.uniforms.lo.value.setScalar(-1e5);m.uniforms.hi.value.setScalar(1e5)}
- for(const m of [E.aim,E.near,E.seen]){m.uniforms.layered.value=0;m.uniforms.dep.value=null;m.uniforms.size.value.set(w,h)}
+ for(const m of [paint,E.aim,E.near,E.seen,E.wireVis]){m.uniforms.lo.value.setScalar(-1e5);m.uniforms.hi.value.setScalar(1e5)}
+ for(const m of [E.aim,E.near,E.seen,E.wireVis]){m.uniforms.layered.value=0;m.uniforms.dep.value=null;m.uniforms.size.value.set(w,h)}
  items.forEach(([geo,mw,kind],i)=>{
   if(!pool[i]){const q=new T.Mesh(geo,paint);q.matrixAutoUpdate=false;q.frustumCulled=false;pool.push(q);mask.add(q)}
   const q=pool[i];q.geometry=geo;q.material=E[kind];q.visible=true;q.matrix.copy(mw);q.matrixWorldNeedsUpdate=true

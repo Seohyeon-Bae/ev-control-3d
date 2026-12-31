@@ -331,7 +331,7 @@ $('keysBtn').onclick=()=>{[...down].forEach(release);keyDialog()};$('modal').add
 drawKeys();
 
 // Phone HUD: gear, rpm, throttle and power chain at a glance. Replaces the dial on small screens.
-const hudEl=$('hud'),hudGears=[...hudEl.querySelectorAll('[data-g]')],hudSigs=[...hudEl.querySelectorAll('[data-hs]')],hudLamps=[...hudEl.querySelectorAll('[data-hl]')];
+const hudEl=$('hud'),hudGears=[...hudEl.querySelectorAll('[data-g]')],hudSigs=[...hudEl.querySelectorAll('[data-hs]')],hudLamps=[...hudEl.querySelectorAll('[data-hl]')],hudMarks=hudEl.querySelector('.hudScale');
 // Scale end in thousands of rpm. The target rises with battery voltage, so 5000 rpm at 52 V needs the 6 scale.
 function gaugeK(){return (ev.specs?.maxRpm||5000)*(ev.specs?.batteryV||48)/48>5000?6:5}
 function updateHud(h,d,l,m){
@@ -339,8 +339,9 @@ function updateHud(h,d,l,m){
  for(const b of hudGears)b.classList.toggle('on',!!l[b.dataset.g]);
  setText('hudRpm',Math.abs(Math.round(m.rpm)).toLocaleString('en-US'));
  $('hudThr').style.transform='scaleX('+(h.pedalPct/100).toFixed(3)+')';
- const k=gaugeK(),hudScale=k*1000,marks=hudEl.querySelector('.hudScale');
- if(marks&&marks.childElementCount!==k+1)marks.innerHTML=Array.from({length:k+1},(_,i)=>'<span>'+i+'</span>').join('');
+ const k=gaugeK(),hudScale=k*1000;
+ if(hudEl.dataset.k!==String(k)){hudEl.dataset.k=String(k);hudEl.style.setProperty('--hud-k',String(k))}
+ if(hudMarks&&hudMarks.childElementCount!==k+1)hudMarks.innerHTML=Array.from({length:k+1},(_,i)=>'<span>'+i+'</span>').join('');
  $('hudRev').style.transform='scaleX('+Math.min(1,Math.abs(m.rpm)/hudScale).toFixed(3)+')';
  setText('hudPct',Math.round(h.pedalPct)+'%');
  for(const s of hudSigs)s.classList.toggle('on',!!(s.dataset.hs==='start'?ev.plc.M00000:d[s.dataset.hs]));

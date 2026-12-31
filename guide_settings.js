@@ -962,15 +962,9 @@
    clearTimeout(clip._t);
    clip._t = setTimeout(() => { if (clip.tagName === 'VIDEO') disposeVideo(clip); else clip.remove(); }, 340);
   };
-  const isTouchAuto = !!window.matchMedia?.('(hover: none), (pointer: coarse)')?.matches
-   || document.documentElement.classList.contains('mobile');
-  if (isTouchAuto) {
-   pane.onpointerover = pane.onpointerout = pane.onfocusin = pane.onfocusout = pane.onpointermove = null;
-   if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-   const all = [...pane.querySelectorAll('.stLoadBtn, .stVisBtn, .gdShot')].filter(c => c.querySelector('img[data-anim-k]'));
   for (const img of pane.querySelectorAll('.gdShot img, .stLoadBtn img, .stVisImg img')) {
    const s = img.getAttribute('src') || '';
-   if (!s || s.startsWith('data:') || img.complete) continue;
+   if (!s || s.startsWith('data:') || (img.complete && img.naturalWidth > 0)) continue;
    const box = img.closest('.gdShot, .stLoadBtn, .stVisImg');
    if (!box) continue;
    box.classList.add('evMediaWait');
@@ -978,6 +972,12 @@
    img.addEventListener('load', done, { once: true });
    img.addEventListener('error', done, { once: true });
   }
+  const isTouchAuto = !!window.matchMedia?.('(hover: none), (pointer: coarse)')?.matches
+   || document.documentElement.classList.contains('mobile');
+  if (isTouchAuto) {
+   pane.onpointerover = pane.onpointerout = pane.onfocusin = pane.onfocusout = pane.onpointermove = null;
+   if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+   const all = [...pane.querySelectorAll('.stLoadBtn, .stVisBtn, .gdShot')].filter(c => c.querySelector('img[data-anim-k]'));
    for (const c of all) if (c.disabled) stop(c);
    const cards = all.filter(c => !c.disabled);
    if (typeof IntersectionObserver === 'function' && cards.length) {
