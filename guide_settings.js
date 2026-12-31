@@ -944,18 +944,28 @@
     if (clip.tagName === 'VIDEO' && !document.documentElement.classList.contains('mLand')) fitCover(clip, img.parentNode);
    }
    clearTimeout(clip._t);
+   const host = img.parentNode;
+   const clearWait = () => host?.classList.remove('evMediaWait');
    const show = () => {
+    clearWait();
     if (!card.classList.contains('is-playing')) return;
     void clip.offsetWidth;
     clip.classList.add('show');
    };
    // Autoplay refused (low power mode, in-app browser policy): the still stays.
-   if (clip.tagName === 'VIDEO') clip.play().then(show, () => { disposeVideo(clip); card.classList.remove('is-playing'); });
-   else if (clip.decode) clip.decode().then(show, show);
+   if (clip.tagName === 'VIDEO') {
+    if (clip.readyState < 2) host?.classList.add('evMediaWait');
+    clip.addEventListener('playing', clearWait, { once: true });
+    clip.addEventListener('canplay', clearWait, { once: true });
+    clip.addEventListener('error', clearWait, { once: true });
+    clip.play().then(show, () => { clearWait(); disposeVideo(clip); card.classList.remove('is-playing'); });
+   } else if (clip.decode) clip.decode().then(show, show);
    else show();
   };
   const stop = card => {
    card?.classList.remove('is-playing');
+   card?.querySelector('.evMediaWait')?.classList.remove('evMediaWait');
+   card?.classList.remove('evMediaWait');
    const clip = card?.querySelector?.('.stAnim');
    if (!clip) return;
    clip.classList.remove('show');

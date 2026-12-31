@@ -1029,9 +1029,16 @@ html.themeLight #load .ldMark svg{fill:none}
 html.themeLight #load .ldBase{stroke:rgba(15,23,42,.22)}
 html.themeLight #load .ldTrace{stroke:#141821}
 html.themeLight #load .ldTitle{color:#141821}
-html.themeLight #load .ldRail{background:rgba(15,23,42,.054)}
+html.themeLight #load .ldRail{background:rgba(15,23,42,.08)}
 html.themeLight #load .ldRail i{background:linear-gradient(90deg,transparent,#1c2230,transparent)}
-html.themeLight #load .ldCap{color:#5f697b}
+html.themeLight #load.ldDet .ldRail i{background:#1c2230}
+html.themeLight #load .ldCap{color:#525d70}
+html.themeLight #load .ldSub{color:#7c8698}
+html.themeLight #load .ldRetry{background:#f4f6f9;color:#141821;border-color:rgba(15,23,42,.14)}
+html.themeLight #load .ldRetry:hover{background:#e9edf3;border-color:rgba(15,23,42,.24)}
+html.themeLight #load.ldErr .ldBase{stroke:rgba(15,23,42,.38)}
+html.themeLight #load.ldErr .ldCap{color:#1c2230}
+html.themeLight #load.ldErr .ldSub{color:#687387}
 /* ---- mirrored from closeup.css ---- */
 html.themeLight #pip{border-color:rgba(15,23,42,.095);background:#ffffff}
 html.themeLight #pip:hover,html.themeLight #pip.menuOpen{border-color:rgba(15,23,42,.179)}

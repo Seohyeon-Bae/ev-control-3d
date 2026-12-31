@@ -108,7 +108,6 @@ if args.web:
  for d in ('photos','thumbs','sheets'):
   if (w/d).exists():
    dst=site/d
-   if dst.exists(): shutil.rmtree(dst)
-   shutil.copytree(w/d,dst)
+   shutil.copytree(w/d,dst,dirs_exist_ok=True)
  for f in ('EV_Circuit.pdf','vercel.json','patch_notes.html'):
   if (w/f).exists(): shutil.copy2(w/f,site/f)

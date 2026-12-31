@@ -868,7 +868,7 @@ $('help').onclick=()=>dialog('Guide',`
 <tr><td>Flasher</td><td>Drag knob or open Flasher (300–1600 ms, default 805 ms)</td></tr>
 </table>
 <p class="guideNote">Right turn: P0002A → Turn relay 6 · Current / protection / RPM curves are educational approximations.</p>`);
-init().catch(e=>{console.error(e);$('load').textContent='WebGL error: '+e.message});
+init().catch(e=>{if(typeof window._evShowLoadError==='function')window._evShowLoadError(e);else{console.error(e);$('load').textContent='WebGL error: '+e.message}});
 
 // Double-click (mouse) or double-tap (touch) on empty space returns to the overview.
 let lastTap=null;

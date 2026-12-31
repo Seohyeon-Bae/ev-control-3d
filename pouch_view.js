@@ -111,27 +111,46 @@ async function hall(gl,coarse,dead){
  const waitTxt=dlg?.querySelector('.pvWait span:last-child');
  const setWait=msg=>{if(waitTxt&&!dead())waitTxt.textContent=msg};
  const ko=typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
- const load=async s=>{const i=new Image();i.src=s;await i.decode();return i;},[A,N]=await Promise.all([load(POUCH_ROOM[0]),load(POUCH_ROOM[1])]);if(dead())return null;
- let b;
- if(POUCH_ROOM[2].startsWith('data:')){const s=atob(POUCH_ROOM[2].slice(POUCH_ROOM[2].indexOf(',')+1));b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);}
- else{
-  setWait(ko?'공구 파우치 불러오는 중…':'Loading tool roll…');
-  const r=await fetch(POUCH_ROOM[2]);if(!r.ok)throw new Error('Pouch room load failed: '+r.status);
+ const label=p=>ko?`파우치 3D 불러오는 중 · ${p}%`:`Loading tool roll · ${p}%`;
+ const streamUrl=async(u,onByte)=>{
+  const r=await fetch(u);if(!r.ok)throw new Error('Pouch asset load failed: '+r.status);
   const total=+(r.headers.get('content-length')||0);
   if(r.body&&r.body.getReader&&total>0){
-   const rd=r.body.getReader(),cs=[];let got=0,lt=0;
+   const rd=r.body.getReader(),cs=[];let got=0;
    for(;;){
     const {done,value}=await rd.read();if(done)break;
     if(dead()){rd.cancel().catch(()=>{});return null;}
-    cs.push(value);got+=value.byteLength;
-    const now=performance.now();
-    if(now-lt>80||got>=total){lt=now;const pct=Math.min(100,Math.round(got/total*100));setWait(ko?`공구 파우치 불러오는 중… ${pct}%`:`Loading tool roll… ${pct}%`);}
+    cs.push(value);got+=value.byteLength;onByte(got,total);
    }
-   b=new Uint8Array(got);let o=0;for(const c of cs){b.set(c,o);o+=c.byteLength;}
-  }else{b=new Uint8Array(await r.arrayBuffer());}
-  if(dead())return null;
-  setWait(ko?'장면 구성 중…':'Preparing scene…');
- }
+   const out=new Uint8Array(got);let o=0;for(const c of cs){out.set(c,o);o+=c.byteLength;}
+   return out;
+  }
+  const ab=await r.arrayBuffer();onByte(ab.byteLength,ab.byteLength);return new Uint8Array(ab);
+ };
+ const loadImg=async(s,idx,onByte)=>{
+  if(s.startsWith('data:')){const i=new Image();i.src=s;await i.decode();onByte(idx,1,1);return i;}
+  const bytes=await streamUrl(s,(g,t)=>onByte(idx,g,t));if(!bytes||dead())return null;
+  const blobUrl=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+  try{const i=new Image();i.src=blobUrl;await i.decode();return i;}finally{URL.revokeObjectURL(blobUrl);}
+ };
+ const got=[0,0,0],tot=[1934044,485842,3500624];let lt=0;
+ const onByte=(idx,g,t)=>{
+  got[idx]=g;if(t>0)tot[idx]=t;
+  const now=performance.now();
+  if(now-lt>70||got.reduce((a,b)=>a+b,0)>=tot.reduce((a,b)=>a+b,0)){
+   lt=now;
+   const pct=Math.min(99,Math.round(got.reduce((a,b)=>a+b,0)/Math.max(1,tot.reduce((a,b)=>a+b,0))*100));
+   setWait(label(pct));
+  }
+ };
+ setWait(ko?'파우치 3D 불러오는 중…':'Loading tool roll…');
+ const loadBin=async()=>{
+  if(POUCH_ROOM[2].startsWith('data:')){const s=atob(POUCH_ROOM[2].slice(POUCH_ROOM[2].indexOf(',')+1));const out=new Uint8Array(s.length);for(let i=0;i<out.length;i++)out[i]=s.charCodeAt(i);onByte(2,out.length,out.length);return out;}
+  return streamUrl(POUCH_ROOM[2],(g,t)=>onByte(2,g,t));
+ };
+ const [A,N,b]=await Promise.all([loadImg(POUCH_ROOM[0],0,onByte),loadImg(POUCH_ROOM[1],1,onByte),loadBin()]);
+ if(dead()||!A||!N||!b)return null;
+ setWait(ko?'장면 구성 중…':'Preparing scene…');
  const len=new Uint32Array(b.buffer,0,1)[0],R=JSON.parse(new TextDecoder().decode(b.subarray(4,4+len))),at=4+len,k=coarse?.5:1,an=Math.min(8,gl.capabilities.getMaxAnisotropy());
  const slice=(img,c,q,srgb)=>{const n=Math.round(c[2]*q*k),v=document.createElement('canvas');v.width=v.height=n;v.getContext('2d').drawImage(img,c[0]*q,c[1]*q,c[2]*q,c[2]*q,0,0,n,n);const t=new T.CanvasTexture(v);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=an;if(srgb)t.colorSpace=T.SRGBColorSpace;return t;};
  const o=new T.Group(),side={},mats={};
@@ -721,7 +740,21 @@ function open(kind){
  dlg.showModal();openedAt=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>dlg.classList.add('is-visible')));
  dlg.querySelector('.pvClose').onclick=close;
  const me=view={dead:false};dlg.tabIndex=-1;dlg.focus({preventScroll:true});
- setTimeout(()=>{if(!me.dead)run(me,fromBench).catch(err=>{console.error('[pouch view]',err);if(!me.dead)dlg.querySelector('.pvWait').textContent='WebGL error';});},calmMotion()?30:250);
+ const launch=()=>{
+  const w=dlg.querySelector('.pvWait');
+  if(w){w.classList.remove('pvErr','pvGone');w.hidden=false;w.innerHTML='<span class="pvSpin" aria-hidden="true"></span><span>'+esc(say('Loading…'))+'</span>';}
+  run(me,fromBench).catch(err=>{
+   console.error('[pouch view]',err);
+   if(me.dead)return;
+   const ko=typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
+   const w2=dlg?.querySelector('.pvWait');
+   if(!w2)return;
+   w2.classList.add('pvErr');
+   w2.innerHTML='<span>'+esc(ko?'파우치 3D를 불러오지 못했습니다':'Failed to load tool roll')+'</span><button type="button" class="pvRetry">'+esc(ko?'다시 시도':'Retry')+'</button>';
+   w2.querySelector('.pvRetry').onclick=()=>launch();
+  });
+ };
+ setTimeout(()=>{if(!me.dead)launch();},calmMotion()?30:250);
 }
 function close(){
  if(!dlg?.open||dlg.classList.contains('is-closing'))return;

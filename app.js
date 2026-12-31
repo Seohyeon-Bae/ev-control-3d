@@ -102,43 +102,161 @@ function creaseNormals(geom,deg){
  geom.setAttribute('normal',new T.BufferAttribute(nor.slice(0,3*n),3));
  geom.setIndex(new T.BufferAttribute(out,1))
 }
+function _sheetUrls(){
+ const out=[],seen=new Set(),sv=typeof SHEET_VER==='object'&&SHEET_VER?SHEET_VER:{};
+ const add=(f,overview)=>{
+  if(!f||seen.has(f))return;
+  seen.add(f);
+  const q=sv[f]?'?v='+encodeURIComponent(sv[f]):'';
+  out.push({url:'./sheets/'+encodeURIComponent(f)+q,overview:!!overview});
+ };
+ if(typeof CATALOG_SHEETS==='object'&&CATALOG_SHEETS){
+  for(const v of Object.values(CATALOG_SHEETS.overview||{}))add(v?.img,true);
+  for(const s of CATALOG_SHEETS.sheets||[])add(s?.img,false);
+ }
+ return out;
+}
+function _preloadSheets(onProgress){
+ const list=_sheetUrls();
+ if(!list.length||location.protocol==='file:')return Promise.resolve({done:0,total:0});
+ window._evSheetCache=window._evSheetCache||[];
+ let done=0,idx=0;
+ const total=list.length;
+ const worker=async()=>{
+  while(idx<total){
+   const item=list[idx++];
+   try{
+    if(item.overview){
+     await new Promise(res=>{
+      const im=new Image();im.decoding='async';
+      im.onload=()=>{if(im.decode)im.decode().then(res,res);else res()};
+      im.onerror=()=>res();
+      im.src=item.url;
+      window._evSheetCache.push(im);
+     });
+    }else{
+     await fetch(item.url,{credentials:'same-origin'});
+    }
+   }catch{}
+   done++;
+   onProgress?.(done,total);
+  }
+ };
+ const run=Promise.all(Array.from({length:Math.min(4,total)},worker)).then(()=>({done,total}));
+ return Promise.race([run,new Promise(r=>setTimeout(()=>r({done,total}),12000))]);
+}
+function _startBgPreload(){
+ if(location.protocol==='file:')return;
+ try{if(navigator.connection?.saveData)return}catch{}
+ const ko=typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
+ const queue=[],seen=new Set();
+ const addUrl=u=>{if(typeof u==='string'&&u&&!u.startsWith('data:')&&!seen.has(u)){seen.add(u);queue.push(u)}};
+ // Wave 1: Current-language Guide/Settings static WebP previews
+ if(typeof GUIDE_MEDIA==='object'&&GUIDE_MEDIA){
+  const keys=Object.keys(GUIDE_MEDIA);
+  const picked=new Set();
+  for(const k of keys){
+   if(k.endsWith('_ko'))continue;
+   const u=(ko&&GUIDE_MEDIA[k+'_ko'])||GUIDE_MEDIA[k];
+   if(typeof u==='string'&&!u.endsWith('.mp4')&&!/\.mp4(\?|$)/.test(u)){addUrl(u);picked.add(k)}
+  }
+  // Wave 2: Tool Roll 3D assets
+  if(typeof POUCH_THUMB==='string')addUrl(POUCH_THUMB);
+  if(Array.isArray(POUCH_DESK))for(const u of POUCH_DESK)addUrl(u);
+  if(Array.isArray(POUCH_ROOM))for(const u of POUCH_ROOM)addUrl(u);
+  // Wave 3 (desktop only): Current-language Guide MP4 clips
+  if(!compact){
+   for(const k of keys){
+    if(k.endsWith('_ko')||picked.has(k))continue;
+    const u=(ko&&GUIDE_MEDIA[k+'_ko'])||GUIDE_MEDIA[k];
+    if(typeof u==='string'&&/\.mp4(\?|$)/.test(u))addUrl(u);
+   }
+  }
+ }
+ if(!queue.length)return;
+ let i=0;
+ const nextIdle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,80);
+ const pump=async()=>{
+  while(i<queue.length){
+   const u=queue[i++];
+   try{await fetch(u,{credentials:'same-origin',priority:'low'})}catch{}
+   await new Promise(r=>nextIdle(r));
+  }
+ };
+ setTimeout(()=>{for(let w=0;w<2;w++)pump()},800);
+}
+window._evShowLoadError=function(err){
+ const ldEl=$('load'),ldCap=ldEl?.querySelector('.ldCap'),ldSub=ldEl?.querySelector('.ldSub'),ldRetry=$('ldRetry');
+ if(!ldEl)return;
+ const ko=(typeof EV_I18N==='object'&&EV_I18N?EV_I18N.getLang():document.documentElement.lang)==='ko';
+ ldEl.hidden=false;ldEl.style.display='';
+ ldEl.classList.remove('ldDet');ldEl.classList.add('ldErr');
+ if(ldCap)ldCap.textContent=ko?'3D 제어반을 불러오지 못했습니다':'Failed to load 3D bench';
+ if(ldSub)ldSub.textContent=ko?'네트워크 연결을 확인해 주세요':'Check your network connection';
+ if(ldRetry){
+  ldRetry.textContent=ko?'다시 시도':'Retry';
+  ldRetry.hidden=false;
+  ldRetry.onclick=()=>location.reload();
+ }
+ if(err)console.error('[EV load]',err);
+};
 async function init(){
  const yieldInit=()=>new Promise(r=>setTimeout(r,0));
- const ldEl=$('load'),ldCap=ldEl?.querySelector('.ldCap'),ldBar=ldEl?.querySelector('.ldRail i');
+ const ldEl=$('load'),ldCap=ldEl?.querySelector('.ldCap'),ldSub=ldEl?.querySelector('.ldSub'),ldBar=ldEl?.querySelector('.ldRail i');
  const isKo=()=>typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko';
- const setLd=(pct,msg)=>{if(!ldEl)return;if(pct!=null){ldEl.classList.add('ldDet');if(ldBar)ldBar.style.setProperty('--p',Math.max(2,Math.min(100,pct))+'%')}if(ldCap&&msg)ldCap.textContent=msg};
- let data;
+ let lastPct=0;
+ const setLd=(pct,msg,sub)=>{
+  if(!ldEl||ldEl.classList.contains('ldErr'))return;
+  if(pct!=null){
+   lastPct=Math.max(lastPct,Math.min(100,Math.round(pct)));
+   ldEl.classList.add('ldDet');
+   if(ldBar)ldBar.style.setProperty('--p',Math.max(2,lastPct)+'%');
+  }
+  if(ldCap&&msg)ldCap.textContent=pct!=null?`${msg} · ${lastPct}%`:msg;
+  if(ldSub&&sub!==undefined)ldSub.textContent=sub;
+ };
+ let data,sheetRes={done:0,total:0};
  if(typeof DATA==='string'&&DATA.startsWith('url:')){
-  setLd(4,isKo()?'3D 모델 불러오는 중…':'Loading 3D scene…');
+  setLd(3,isKo()?'3D 제어반 불러오는 중':'Loading 3D bench','');
+  let shDone=0,shTotal=0,sceneGot=0,sceneTotal=0,lastTick=0;
+  const paintDl=(force=false)=>{
+   const now=performance.now();
+   if(!force&&now-lastTick<65)return;
+   lastTick=now;
+   const sFrac=sceneTotal>0?Math.min(1,sceneGot/sceneTotal):0;
+   const cFrac=shTotal>0?Math.min(1,shDone/shTotal):1;
+   const pct=4+Math.round((sFrac*0.91+cFrac*0.09)*52);
+   const mbTxt=sceneTotal>0?`${(sceneGot/1048576).toFixed(1)} / ${((sceneTotal+1803550)/1048576).toFixed(1)} MB`:'';
+   setLd(pct,isKo()?'3D 제어반 불러오는 중':'Loading 3D bench',mbTxt);
+  };
+  const sheetsJob=_preloadSheets((d,t)=>{shDone=d;shTotal=t;paintDl(false)});
   const resp=await fetch(DATA.slice(4));
   if(!resp.ok)throw new Error('Scene load failed: '+resp.status);
-  const total=+(resp.headers.get('content-length')||0);
-  if(resp.body&&resp.body.getReader&&total>0){
-   const reader=resp.body.getReader(),chunks=[];let got=0,lastTick=0;
+  sceneTotal=+(resp.headers.get('content-length')||0);
+  if(resp.body&&resp.body.getReader&&sceneTotal>0){
+   const reader=resp.body.getReader(),chunks=[];
    for(;;){
     const {done,value}=await reader.read();
     if(done)break;
-    chunks.push(value);got+=value.byteLength;
-    const now=performance.now();
-    if(now-lastTick>70||got>=total){
-     lastTick=now;
-     const p=Math.min(76,Math.round(got/total*76)),pct=Math.min(100,Math.round(got/total*100));
-     setLd(p,isKo()?`3D 모델 불러오는 중… ${pct}% (${(got/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`:`Loading 3D scene… ${pct}% (${(got/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`);
-    }
+    chunks.push(value);sceneGot+=value.byteLength;
+    paintDl(sceneGot>=sceneTotal);
    }
-   data=new Uint8Array(got);let off=0;for(const c of chunks){data.set(c,off);off+=c.byteLength}
+   data=new Uint8Array(sceneGot);let off=0;for(const c of chunks){data.set(c,off);off+=c.byteLength}
   }else{
    data=new Uint8Array(await resp.arrayBuffer());
   }
-  setLd(84,isKo()?'3D 제어반 구성 중…':'Building 3D control bench…');
+  sheetRes=await sheetsJob;
+  const shNote=sheetRes.total>0?(isKo()?`도면 ${sheetRes.done}장 준비 완료`:`${sheetRes.done} sheets ready`):'';
+  setLd(60,isKo()?'모델 데이터 해제 중':'Unpacking model',shNote);
  }else{
+  setLd(20,isKo()?'모델 데이터 해제 중':'Unpacking model','');
   const raw=Uint8Array.fromBase64?null:atob(DATA);
   data=raw?new Uint8Array(raw.length):Uint8Array.fromBase64(DATA);
   if(raw)for(let i=0;i<data.length;i++)data[i]=raw.charCodeAt(i);
  }
  const isGz=data.length>=2&&data[0]===0x1f&&data[1]===0x8b;
  const buf=isGz?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);
- setLd(94,isKo()?'재질 및 셰이더 준비 중…':'Preparing materials & shaders…');
+ setLd(64,isKo()?'부품 · 배선 구성 중':'Building parts',`0 / ${META.length}`);
  await yieldInit();
  renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -160,8 +278,10 @@ async function init(){
  };
  window._evSyncWorkbench();
  softShadows();preparePost();studioLight();await yieldInit();
- let offset=0,tSlice=performance.now();
+ let offset=0,tSlice=performance.now(),mi=0;
+ const metaN=META.length;
  for(const [tag,mat,c,n,m] of META){
+  mi++;
   const q=new Int16Array(buf.slice(offset,offset+=6*n)),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++)pos[i]=q[i]/24;
   const idx=new Uint32Array(buf.slice(offset,offset+=4*m));
   const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(pos,3));geom.setIndex(new T.BufferAttribute(idx,1));
@@ -174,15 +294,21 @@ async function init(){
   if(!meshTag&&mat==='ruby'){geom.computeBoundingBox();const bc=geom.boundingBox.getCenter(V());if(Math.abs(bc.x-235)<12&&Math.abs(bc.y+1122)<15)meshTag='ctrlLed'}
   if(!G[meshTag]){const g=G[meshTag]=new T.Group();scene.add(g);base[meshTag]=V(...(pts[meshTag]||[0,0,0]));g.position.copy(base[meshTag])}
   mesh.position.copy(base[meshTag]).negate();G[meshTag].add(mesh);
-  if(performance.now()-tSlice>16){await yieldInit();tSlice=performance.now()}
+  if(performance.now()-tSlice>22){
+   setLd(64+Math.round(mi/metaN*22),isKo()?'부품 · 배선 구성 중':'Building parts',`${mi} / ${metaN}`);
+   await yieldInit();tSlice=performance.now();
+  }
  }
  if(offset!==buf.byteLength)throw Error('Model length mismatch');
+ setLd(88,isKo()?'부품 · 배선 구성 중':'Building parts',`${metaN} / ${metaN}`);
  await yieldInit();
  table();
  const key=new T.DirectionalLight(0xfff8ef,1.81);key.position.set(-620,-1250,1970);key.target.position.set(480,-370,0);key.castShadow=true;Object.assign(key.shadow.camera,{left:-1130,right:1130,top:1130,bottom:-1130,near:100,far:4300});key.shadow.camera.updateProjectionMatrix();key.shadow.mapSize.set(compact?1792:3584,compact?1792:3584);key.shadow.normalBias=.95;key.shadow.bias=-.00016;
  const fill=new T.DirectionalLight(0xe4efff,.46);fill.position.set(8,3,6);const hemi=new T.HemisphereLight(0xffffff,0xe3e5ed,.94);scene.add(key,key.target,fill,hemi);window._evLights={key,fill,hemi};
  prepareLedLights();
- operatorSet=createOperatorLibrary(T,{brushed,satin}).mount(OPERATORS,{G,base,scene,catalog});lamp=key;await yieldInit();
+ operatorSet=createOperatorLibrary(T,{brushed,satin}).mount(OPERATORS,{G,base,scene,catalog});lamp=key;
+ setLd(92,isKo()?'셰이더 · 조명 준비 중':'Preparing shaders','');
+ await yieldInit();
  // Gently tuck the 3 stacked PLC OUT upper red leads (wire40/48/53) 0.55 mm under the closed plcOut cover lip (z=52.5)
  for(const tag of ['wire40','wire48','wire53']){
   for(const m of G[tag]?.children||[]){
@@ -195,9 +321,13 @@ async function init(){
    a.needsUpdate=true;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();
   }
  }
- batchWires();qualityMode();startCompile();await yieldInit();
+ batchWires();qualityMode();startCompile();
+ setLd(96,isKo()?'셰이더 · 조명 준비 중':'Preparing shaders',isKo()?'첫 화면 렌더링':'Warming first frame');
+ await yieldInit();
  prepareBodies();prepareBoxes();initCovers();syncNet();prepareHoses();window._evPolishHardware?.();prepareRail();applyLeads();prepareBlur();prepareBurns();batchBoxes();prepareDuctLids();await yieldInit();
- scene.matrixWorldAutoUpdate=false;viewAt('all',true);resize();new ResizeObserver(resize).observe(stage);addEventListener('orientationchange',()=>{resize();setTimeout(resize,120)});window.visualViewport?.addEventListener('resize',resize);warmPasses();openSound();tick(performance.now());if(quality)startSight();initFuseFx();initCloseUp();initMobileUi();if(typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko'){EV_I18N.applyDom();if(typeof update==='function')update()}const _ld=$('load');_ld.hidden=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)_ld.style.display='none';else setTimeout(()=>{if(_ld.hidden)_ld.style.display='none'},340);prepareFirstUse()
+ scene.matrixWorldAutoUpdate=false;viewAt('all',true);resize();new ResizeObserver(resize).observe(stage);addEventListener('orientationchange',()=>{resize();setTimeout(resize,120)});window.visualViewport?.addEventListener('resize',resize);warmPasses();openSound();tick(performance.now());if(quality)startSight();initFuseFx();initCloseUp();initMobileUi();if(typeof EV_I18N==='object'&&EV_I18N&&EV_I18N.getLang()==='ko'){EV_I18N.applyDom();if(typeof update==='function')update()}
+ setLd(100,isKo()?'셰이더 · 조명 준비 중':'Preparing shaders','');
+ const _ld=$('load');_ld.hidden=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)_ld.style.display='none';else setTimeout(()=>{if(_ld.hidden)_ld.style.display='none'},340);prepareFirstUse();_startBgPreload()
 }
 const captions={dial:'Flasher',breaker:'Breaker',start:'Start',brake:'Brake',pedal:'Throttle',D:'Drive',N:'Neutral',R:'Reverse',light:'Headlights',turn:'Turn',hazard:'Hazard',mc:'Contactor',ssr:'SSR'};
 /*LEGENDS*/
